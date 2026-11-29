@@ -1,0 +1,12 @@
+{
+  "block-factorization.svg": {
+    "source": "https://arxiv.org/abs/2503.09573",
+    "description": "Original course illustration of the block factorization in Eq. (4). The same six words are grouped into blocks of one, three, or six tokens.",
+    "sha256": "c48a8a8ecda8a0cf0df574aa3c7c3775a8da61e8405b2fbd51a554de5e4701e7"
+  },
+  "block-sampling.svg": {
+    "source": "https://arxiv.org/abs/2503.09573",
+    "description": "Original course illustration of masked block sampling in Algorithm 2. One possible trajectory shows two tokens revealed in the same update and the completed block joining the prefix.",
+    "sha256": "bf645738faefc5b22cfd1c8934cdd4dbc1b9dceaed6bdfba80f35fb3ba1e79ce"
+  }
+}

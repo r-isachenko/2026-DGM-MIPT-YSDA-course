@@ -1,0 +1,7 @@
+{
+  "trilemma.png": {
+    "source": "https://arxiv.org/abs/2112.07804",
+    "description": "Generative learning trilemma diagram from Xiao, Kreis, and Vahdat (2021) comparing sampling speed, sample quality, and mode coverage.",
+    "sha256": "403c0b39d0c5e20b86dbb7b04142dfe3dfe62a19353ebe3515a0c13d337ebf5c"
+  }
+}

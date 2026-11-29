@@ -59,9 +59,9 @@ The course is supported by seminars and hands-on assignments that help build int
 | 11 | November, 26 | <b>Lecture 11:</b><ul><li>Flow Matching (FM)</li><li>Conditional Flow Matching (CFM)<ul><li>CFM Objective</li><li>Conditional Probability Paths</li></ul></li><li>One-Sided Conditioning</li></ul> | [PDF](lectures/lecture11/Lecture11.pdf) |
 |  |  | <b>Seminar 11:</b> Evolution of Stable Diffusion: SD1.5 → SDXL → SD3.5 → FLUX → FluxKontext → NanoBanana | [slides](seminars/seminar11/seminar11.ipynb) <a href="https://colab.research.google.com/github/r-isachenko/2026-DGM-AIMasters-course/blob/main/seminars/seminar11/seminar11.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> |
 |  |  | <b>Seminar 12:</b> Video Diffusion: from 3D U-Net and temporal attention to DiT-based models (Sora, CogVideoX, HunyuanVideo, Wan, LTX) and autoregressive video | [slides](seminars/seminar12/seminar12.ipynb) <a href="https://colab.research.google.com/github/r-isachenko/2026-DGM-AIMasters-course/blob/main/seminars/seminar12/seminar12.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> |
-| 13 | December, 10 | <b>Lecture 13:</b><ul><li>Discrete Diffusion<ul><li>From Token to Sequence</li><li>Absorbing Diffusion</li><li>Continuous Time Formulation</li></ul></li><li>Course Overview</li></ul> | [PDF](lectures/lecture13/Lecture13.pdf) |
+| 13 | December, 10 | <b>Lecture 13:</b><ul><li>Discrete Diffusion<ul><li>From Token to Sequence</li><li>Absorbing Diffusion</li><li>Continuous Time Formulation</li><li>Block Diffusion</li></ul></li></ul> | [PDF](lectures/lecture13/Lecture13.pdf) |
 |  |  | <b>Seminar 13:</b> – | |
-| 14 | December, 17 | <b>Lecture 14:</b><ul><li>Consistency Models</li><li>Distribution Matching Distillation</li></ul> | [PDF](lectures/lecture14/Lecture14.pdf) |
+| 14 | December, 17 | <b>Lecture 14:</b><ul><li>Consistency Models</li><li>Distribution Matching Distillation</li><li>Course Overview</li></ul> | [PDF](lectures/lecture14/Lecture14.pdf) |
 |  |  | <b>Seminar 14:</b> The Final Recap| [slides](seminars/seminar14/seminar14.ipynb) |
 -->
 

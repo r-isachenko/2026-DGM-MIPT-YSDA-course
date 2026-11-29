@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="244" viewBox="0 0 1060 244" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">The same six positions, grouped into different conditional distributions</title>
+  <desc id="desc">With block size one, each word is a separate conditional. With block size three, We flew to and New York City form two blocks. Full-sequence MDLM models all six positions in one block. Each outline marks one factor in the chain rule.</desc>
+  <metadata>Original course illustration with example token states. Model reference: M. Arriola et al., Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models, ICLR 2025. https://arxiv.org/abs/2503.09573</metadata>
+  <rect width="1060" height="244" fill="white" />
+  <text x="8" y="33" font-size="22" font-weight="700" text-anchor="start" fill="#17324d">Token autoregression</text>
+  <text x="8" y="57" font-size="20" font-weight="400" text-anchor="start" fill="#52697a">s = 1</text>
+  <rect x="282" y="10" width="104" height="56" rx="7" fill="#f7fafb" stroke="#96aab6" stroke-width="1.5" />
+  <text x="334" y="46" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">We</text>
+  <path d="M 390 38 h 15 m -5 -5 l 5 5 -5 5" fill="none" stroke="#52697a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="410" y="10" width="104" height="56" rx="7" fill="#f7fafb" stroke="#96aab6" stroke-width="1.5" />
+  <text x="462" y="46" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">flew</text>
+  <path d="M 518 38 h 15 m -5 -5 l 5 5 -5 5" fill="none" stroke="#52697a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="538" y="10" width="104" height="56" rx="7" fill="#f7fafb" stroke="#96aab6" stroke-width="1.5" />
+  <text x="590" y="46" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">to</text>
+  <path d="M 646 38 h 15 m -5 -5 l 5 5 -5 5" fill="none" stroke="#52697a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="666" y="10" width="104" height="56" rx="7" fill="#f7fafb" stroke="#96aab6" stroke-width="1.5" />
+  <text x="718" y="46" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">New</text>
+  <path d="M 774 38 h 15 m -5 -5 l 5 5 -5 5" fill="none" stroke="#52697a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="794" y="10" width="104" height="56" rx="7" fill="#f7fafb" stroke="#96aab6" stroke-width="1.5" />
+  <text x="846" y="46" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">York</text>
+  <path d="M 902 38 h 15 m -5 -5 l 5 5 -5 5" fill="none" stroke="#52697a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="922" y="10" width="104" height="56" rx="7" fill="#f7fafb" stroke="#96aab6" stroke-width="1.5" />
+  <text x="974" y="46" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">City</text>
+  <text x="8" y="112" font-size="22" font-weight="700" text-anchor="start" fill="#007f82">Masked block diffusion</text>
+  <text x="8" y="136" font-size="20" font-weight="400" text-anchor="start" fill="#52697a">s = 3</text>
+  <rect x="282" y="89" width="360" height="56" rx="7" fill="#eaf5f4" stroke="#007f82" stroke-width="2" />
+  <text x="334" y="125" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">We</text>
+  <line x1="398" y1="102" x2="398" y2="132" stroke="#c2d7d9" stroke-width="1" />
+  <text x="462" y="125" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">flew</text>
+  <line x1="526" y1="102" x2="526" y2="132" stroke="#c2d7d9" stroke-width="1" />
+  <text x="590" y="125" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">to</text>
+  <path d="M 646 117 h 15 m -5 -5 l 5 5 -5 5" fill="none" stroke="#007f82" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="666" y="89" width="360" height="56" rx="7" fill="#eaf5f4" stroke="#007f82" stroke-width="2" />
+  <text x="718" y="125" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">New</text>
+  <line x1="782" y1="102" x2="782" y2="132" stroke="#c2d7d9" stroke-width="1" />
+  <text x="846" y="125" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">York</text>
+  <line x1="910" y1="102" x2="910" y2="132" stroke="#c2d7d9" stroke-width="1" />
+  <text x="974" y="125" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">City</text>
+  <text x="8" y="191" font-size="22" font-weight="700" text-anchor="start" fill="#17324d">Full-sequence MDLM</text>
+  <text x="8" y="215" font-size="20" font-weight="400" text-anchor="start" fill="#52697a">s = m = 6</text>
+  <rect x="282" y="168" width="744" height="56" rx="7" fill="#f7fafb" stroke="#96aab6" stroke-width="1.5" />
+  <text x="334" y="204" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">We</text>
+  <line x1="398" y1="181" x2="398" y2="211" stroke="#c2d7d9" stroke-width="1" />
+  <text x="462" y="204" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">flew</text>
+  <line x1="526" y1="181" x2="526" y2="211" stroke="#c2d7d9" stroke-width="1" />
+  <text x="590" y="204" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">to</text>
+  <line x1="654" y1="181" x2="654" y2="211" stroke="#c2d7d9" stroke-width="1" />
+  <text x="718" y="204" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">New</text>
+  <line x1="782" y1="181" x2="782" y2="211" stroke="#c2d7d9" stroke-width="1" />
+  <text x="846" y="204" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">York</text>
+  <line x1="910" y1="181" x2="910" y2="211" stroke="#c2d7d9" stroke-width="1" />
+  <text x="974" y="204" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">City</text>
+</svg>
