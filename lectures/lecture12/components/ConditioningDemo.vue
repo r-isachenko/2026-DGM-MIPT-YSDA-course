@@ -3,10 +3,11 @@ import { computed } from 'vue'
 import { useNav } from '@slidev/client'
 import { pathMoments, quantiles } from '../lib/demos.mjs'
 import { pathState as state } from '../lib/demo-state'
-const props = withDefaults(defineProps<{ compare?: boolean }>(), { compare: false })
+const props = defineProps<{ compare?: boolean; staticView?: boolean }>()
 const { isPrintMode } = useNav()
-const t = computed(() => isPrintMode.value ? .5 : state.t)
-const sigma = computed(() => isPrintMode.value ? .35 : state.sigma)
+const fixedView = computed(() => props.staticView || isPrintMode.value)
+const t = computed(() => fixedView.value ? 0.5 : state.t)
+const sigma = computed(() => fixedView.value ? 0.35 : state.sigma)
 const panels = computed(() => props.compare
   ? [{ x0: -1.5, x1: 1.5, one: true, label: 'One-sided · width = 1 − t' }, { x0: -1.5, x1: 1.5, one: false, label: 'Two-sided · width = σ' }]
   : [{ x0: -1.5, x1: 1.5, one: false, label: '−1.5 → 1.5' }, { x0: 1.5, x1: -1.5, one: false, label: '1.5 → −1.5' }, { x0: .8, x1: .8, one: false, label: '0.8 → 0.8' }])
@@ -20,7 +21,7 @@ function reset() { state.t = .5; state.sigma = .35 }
 </script>
 <template>
 <DemoPanel data-demo="conditioning" :data-t="t" :data-sigma="sigma" :data-compare="compare">
-  <div class="demo-controls" v-if="!isPrintMode">
+  <div class="demo-controls" v-if="!fixedView">
     <label>Time <input aria-label="Path time" type="range" min="0" max="1" step=".01" v-model.number="state.t"/><output>{{t.toFixed(2)}}</output></label>
     <button v-for="v in [0,.5,1]" :key="v" @click="state.t=v">{{v}}</button>
     <label>σ <input aria-label="Smoothing scale" type="range" min="0" max=".7" step=".05" v-model.number="state.sigma"/><output>{{sigma.toFixed(2)}}</output></label>

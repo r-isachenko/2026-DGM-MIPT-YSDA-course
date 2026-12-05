@@ -237,16 +237,18 @@ class: theorems
 
 <div class="block">
 
-## Algorithm: Masked Diffusion Language Model (MDLM)
+## Masked diffusion language model (MDLM)
 
-For $\lambda\sim U(0,1)$, multiply the **sum of masked-token cross-entropies** by $1/\lambda$.
+Draw $\bX_0\sim\pd$, $\lambda\sim\Uniform(0,1)$. Mask each token independently with probability $\lambda$ to obtain $\bX_\lambda$.
+
+The optimal clean-token predictor only needs the visible tokens and their positions.
 
 $$
-\cL={\color{#8854c0}\frac{1}{\lambda}}\sum_{i=1}^m[\bx_{{\color{#8854c0}\lambda}}^i=\be_m]\,\big[-\log\pt(\bx_0^i|\bX_{{\color{#8854c0}\lambda}})\big].
+\cL_{\mathrm{MDLM}}=
+\bbE_{\bX_0,\,\lambda,\,\bX_\lambda}\!\left[
+\frac{1}{\lambda}\sum_{i:\,\bx_\lambda^i=\be_m}
+\big[-\log\pt(\bx_0^i\mid\bX_\lambda)\big]\right].
 $$
-
-Later steps condition on revealed tokens, allowing dependent choices.
-The absorbing sampler keeps revealed tokens fixed.
 
 </div>
 <div class="block">
@@ -255,11 +257,19 @@ The absorbing sampler keeps revealed tokens fixed.
 
 With independent masking and a **time-independent predictor**, the continuous masked-diffusion objective equals the average autoregressive loss over **uniformly random token orders**.
 
-The predictor uses visible tokens and their positions, without a separate time input.
+$$
+\cL_{\mathrm{MDLM}}=
+\bbE_{\bX_0,\,\pi}\sum_{j=1}^{m}
+\big[-\log\pt(\bx_0^{\pi_j}\mid\bX_0^{\pi_{<j}})\big].
+$$
+
+$\bX_0^{\pi_{<j}}$ contains the tokens revealed before step $j$ together with their original positions.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and effective masked diffusion language models, 2024</a> <a href="https://arxiv.org/abs/2406.03736">Ou J. et al. Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data, 2024</a></div>
+On a step from $\lambda$ to $\lambda'<\lambda$, the absorbing sampler reveals each mask with probability $1-\lambda'/\lambda$. LLaDA uses confidence to choose which positions to fill next.
+
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024, Secs. 3.3–3.5.</a> <a href="https://arxiv.org/abs/2406.03736">Ou J. et al. Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data, 2024, Secs. 3.1, 3.3.</a> <a href="https://arxiv.org/abs/2502.09992">Nie S. et al. Large Language Diffusion Models, 2025, Sec. 2.4 and Appendix B.4, Table 9.</a></div>
 
 ---
 clicks: 0
@@ -273,7 +283,7 @@ class: theorems
 
 ## Autoregression over Blocks
 
-Split the $m$ tokens into $B$ consecutive blocks of size $s$. For block $I_b$, the clean prefix is $\bX_0^{<b}$.
+Split $m$ positions into $B$ consecutive blocks $I_b$ of size $s$. The tokens $\bX_0^{I_b}$ follow the clean prefix $\bX_0^{<b}$.
 
 $$
 \pt(\bX_0)=\prod_{b=1}^{B}
@@ -285,13 +295,28 @@ $$
 
 ## Sampling
 
-1. Initialize the prefix with the prompt. Fill the next block with $s$ masks.
-2. Denoise with MDLM given the prefix. Predict masked tokens in parallel and copy visible tokens.
-3. Append the completed block and repeat. Stop at the end-of-sequence token or the length limit.
+1. Place $s$ masks after the prompt. For $t=T,\ldots,1$, predict in parallel from the prefix and noisy block.
+2. Fill masks independently with probability $\rho_t$. Draw tokens from their predictions. Copy visible tokens.
+3. Append the completed block to the prefix. Repeat until the end-of-sequence token or the length limit.
 
 </div>
 
 <div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models, 2025.</a></div>
+
+---
+clicks: 0
+id: outline
+---
+
+# Outline
+
+<div class="course-outline">
+
+<div class="outline-item"><span>01</span><div>Consistency Models</div></div>
+<div class="outline-item"><span>02</span><div>Distribution Matching Distillation</div></div>
+<div class="outline-item"><span>03</span><div>Course Overview</div></div>
+
+</div>
 
 ---
 clicks: 3
@@ -356,21 +381,6 @@ Both reuse a pretrained score $\bs_{\bphi}$ as a teacher.
 </div>
 
 <div class="source"><a href="https://arxiv.org/abs/2303.01469">Song Y. et al. Consistency Models, 2023</a></div>
-
----
-clicks: 0
-id: outline
----
-
-# Outline
-
-<div class="course-outline">
-
-<div class="outline-item"><span>01</span><div>Consistency Models</div></div>
-<div class="outline-item"><span>02</span><div>Distribution Matching Distillation</div></div>
-<div class="outline-item"><span>03</span><div>Course Overview</div></div>
-
-</div>
 
 ---
 clicks: 0
@@ -856,353 +866,509 @@ section: "Course Overview"
 </div>
 
 ---
-clicks: 0
+clicks: 2
 id: course-overview-problem-statement
 class: theorems
 ---
 
-# Course Overview: Problem Statement
+# How many probabilities does it take to model a digit?
 
-<div class="block">
+We observe a finite sample $\bx_1,\ldots,\bx_n$ from an unknown distribution $\pd$. We want to draw **new** digits from a model $\pt$ that captures how real digits vary.
 
-## Goal
+<div class="block" v-click="1">
 
-Learn a generative model $\pt(\bx)$ that matches the data distribution $\pd(\bx)$.
+## A histogram of binary images
 
-</div>
-<div class="block">
+| Image size | Possible images | Free probabilities |
+|---|---:|---:|
+| One pixel | $2$ | $1$ |
+| $2\times2$ pixels | $2^4=16$ | $15$ |
+| $28\times28$ pixels | $2^{784}$ | $2^{784}-1$ |
 
-## Three lenses on the same problem
-
-- **Divergence minimization** (L1, L5):
-
-$$
-\min_{\btheta}D\left(\pd\,\|\,\pt\right)\qquad(\text{KL, JS, Wasserstein, }\dots)
-$$
-
-- **Likelihood-based** (L1–L4, L7–L8): maximize $\log\pt(\bx)$<br>(AR, NF, VAE, diffusion as hierarchical VAE).
-- **Score-based** (L6–L10): learn $\nabla_{\bx}\log p(\bx)$<br>(SM / NCSN, DDPM, score-based SDE).
+A histogram assigns a separate bin to each complete image. Seeing one digit tells it nothing about a slightly different digit.
 
 </div>
+<div class="takeaway" v-click="2">
+
+**What can we learn from the examples that we can reuse to generate a whole new sample?**
+
+</div>
 
 ---
-clicks: 0
-id: course-roadmap
----
-
-# Course Roadmap
-
-<TaxonomyDiagram class="taxonomy" />
-
----
-clicks: 0
-id: likelihood-based-exact-approximate-density-l1-l4
+clicks: 2
+id: overview-divergence-minimization
 class: theorems
 ---
 
-# Likelihood-based: Exact & Approximate Density (L1–L4)
+# From distribution matching to a training objective
 
-<div class="block">
-
-## Autoregressive (L1)
+We want $\pt$ to be close to $\pd$. A divergence turns that goal into an optimization problem.
 
 $$
-\pt(\bx)=\prod_{j=1}^m\pt(x_j|\bx_{1:j-1})\qquad\text{exact likelihood, sequential sampling}
+\min_{\btheta} D(\pd\|\pt)
+$$
+
+<div class="block" v-click="1">
+
+## Forward KL gives maximum likelihood
+
+$$
+\KL(\pd\|\pt)
+=\underbrace{\bbE_{\pd}[\log\pd(\bx)]}_{\text{independent of }\btheta}
+-\bbE_{\pd}[\log\pt(\bx)].
+$$
+
+Replacing the expectation by a sample mean gives an objective we can compute on the training set.
+
+$$
+\max_{\btheta}\;\frac{1}{n}\sum_{i=1}^{n}\log\pt(\bx_i).
 $$
 
 </div>
-<div class="block">
+<div class="takeaway" v-click="2">
 
-## Normalizing Flows (L2)
-
-$$
-\bx=\bff_{\btheta}(\bz),\qquad\log\pt(\bx)=\log p(\bz)+\log\!\left|\det\frac{\partial\bz}{\partial\bx}\right|
-$$
-
-</div>
-<div class="block">
-
-## VAE / VQ-VAE (L3–L4)
-
-$$
-\log\pt(\bx)\ge\bbE_{q_{\bphi}(\bz|\bx)}\log\pt(\bx|\bz)-\KL\bigl(q_{\bphi}(\bz|\bx)\,\|\,p(\bz)\bigr)
-$$
-
-- Amortized inference + reparametrization trick.
-- ELBO surgery $\Rightarrow$ optimal prior; VQ-VAE with discrete latents.
+To use this objective directly, we need to compute the probability or density of an observed sample. How can we do that for a whole sequence?
 
 </div>
 
 ---
-clicks: 0
-id: implicit-score-based-foundations-l5-l6
+clicks: 2
+id: overview-autoregression
 class: theorems
 ---
 
-# Implicit & Score-based Foundations (L5–L6)
+# Autoregression generates one token at a time
 
-<div class="block">
-
-## GAN / WGAN (L5)
-
-- Implicit $\pt$, adversarial min-max
+The chain rule gives the exact probability of a sequence in a fixed order.
 
 $$
-\min_{\btheta}\max_{\bphi}\;\bbE_{\pd}\log D_{\bphi}(\bx)+\bbE_{p(\bz)}\log\bigl(1-D_{\bphi}(G_{\btheta}(\bz))\bigr)
+\pt(\bx)=\prod_{j=1}^{m}\pt(x_j\mid\bx_{1:j-1}).
 $$
 
-- Optimal discriminator $\Rightarrow$ JSD; WGAN uses Wasserstein distance via Kantorovich–Rubinstein duality.
-- Evaluation tools: FID, Precision/Recall, CLIP score, human eval.
+<div class="block" v-click="1">
+
+## What does one sentence teach the model?
+
+<div class="token-sequence" style="grid-template-columns:repeat(6,1fr)"><span>We</span><span>flew</span><span>to</span><span>New</span><span>York</span><span>City</span></div>
+
+After “We flew to”, the observed target is **New**. After “We flew to New”, it is **York**. The same network learns from every prefix in the data.
 
 </div>
-<div class="block">
+<div class="takeaway" v-click="2">
 
-## Score Matching / NCSN (L6)
-
-- Learn $\bs_{\btheta}(\bx)\approx\nabla_{\bx}\log\pd(\bx)$ via denoising SM.
-- Sample with (annealed) Langevin dynamics over multiple noise scales.
+At generation time, sample the next token and append it to the prefix. Each draw supplies the context for the next one.
 
 </div>
 
 ---
-clicks: 0
+clicks: 1
+id: overview-normalizing-flows
+class: theorems
+---
+
+# Normalizing flows learn an invertible change of coordinates
+
+An invertible map $\bz=\bff_{\btheta}(\bx)$ sends data to a simple base distribution. The change in volume tells us how to convert densities.
+
+$$
+\log\pt(\bx)=\log p(\bz)+\log\left|\det\frac{\partial\bff_{\btheta}(\bx)}{\partial\bx}\right|.
+$$
+
+<div v-click="1">
+
+<img class="figure-bottom" src="/figs/flows_how2.png" alt="Two interlocking half-moons map to a Gaussian cloud. Applying the inverse to new Gaussian samples recreates the two arcs." />
+
+Fit the map by maximum likelihood. To generate a point on one of the arcs, draw $\bz\sim p(\bz)$ and apply **the same map in reverse**, $\bx=\bff_{\btheta}^{-1}(\bz)$.
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/1605.08803">Dinh L. et al. Density Estimation Using Real NVP, 2016.</a></div>
+
+---
+clicks: 2
+id: overview-variational-autoencoders
+class: theorems
+---
+
+# A VAE learns latent explanations for an observation
+
+Draw a latent code $\bz\sim p(\bz)$, then draw $\bx\sim\pt(\bx\mid\bz)$ from a decoder. Many codes can explain the same $\bx$. Its likelihood adds up their contributions.
+
+$$
+\pt(\bx)=\int p(\bz)\,\pt(\bx\mid\bz)\,d\bz.
+$$
+
+<div class="block" v-click="1">
+
+## The encoder makes a lower bound trainable
+
+The encoder $q_{\bphi}(\bz\mid\bx)$ proposes codes for the observed example. The encoder and decoder maximize the **ELBO** together.
+
+$$
+\log\pt(\bx)\;\ge\;
+\underbrace{\bbE_{q_{\bphi}(\bz\mid\bx)}[\log\pt(\bx\mid\bz)]}_{\text{reconstruction}}
+-\underbrace{\KL\bigl(q_{\bphi}(\bz\mid\bx)\|p(\bz)\bigr)}_{\text{regularization toward the prior}}.
+$$
+
+Reparametrizing an encoder draw lets the reconstruction gradient reach the encoder.
+
+</div>
+<div class="takeaway" v-click="2">
+
+To generate a new example, start at the prior and use the decoder. The encoder was needed to learn from observed examples.
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D. P. and Welling M. Auto-Encoding Variational Bayes, 2013.</a></div>
+
+---
+clicks: 2
+id: overview-vector-quantization
+class: theorems
+---
+
+# VQ-VAE turns an image into a sequence modeling problem
+
+A tokenizer represents each location in the encoder output by its nearest codebook entry. The decoder learns to reconstruct an image from the resulting grid of codes.
+
+<img class="figure-top" src="/figs/vqvae.png" alt="An encoder maps image regions to vectors, the quantizer looks up their nearest codebook entries, and a decoder reconstructs the image." />
+
+<div class="block" v-click="1">
+
+## Which code grids should we sample?
+
+Freeze the tokenizer. Its code grids give samples from the **aggregated posterior**. Fit an autoregressive prior to those grids in a fixed order.
+
+$$
+p_{\bpsi}(\bc)=\prod_{j=1}^{M}p_{\bpsi}(c_j\mid c_1,\ldots,c_{j-1}).
+$$
+
+</div>
+<div class="takeaway" v-click="2">
+
+For a new image, sample a grid from the prior, look up its code vectors, and decode it. The next-token model now predicts **image codes**.
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/1711.00937">van den Oord A. et al. Neural Discrete Representation Learning, 2017.</a></div>
+
+---
+clicks: 2
+id: overview-adversarial-models
+class: theorems
+---
+
+# GANs learn by comparing real and generated samples
+
+A generator turns a noise draw into a sample, $\bx=\bG_{\btheta}(\bz)$, $\bz\sim p(\bz)$. How can we fit it when we can draw from $\pt$ but cannot evaluate $\pt(\bx)$?
+
+<div class="block" v-click="1">
+
+## Learn a test from the two sets of samples
+
+| Model | What distinguishes the samples? | What does the generator try to reduce? |
+|---|---|---|
+| GAN | A discriminator predicts real or generated. | With the optimal discriminator, the minimax objective is $2\JSD(\pd\|\pt)-2\log 2$. |
+| WGAN | A 1-Lipschitz critic assigns a score to each sample. | The largest gap between mean scores over all such critics is the Wasserstein-1 distance. |
+
+</div>
+<div class="takeaway" v-click="2">
+
+A generator that draws only convincing sevens may achieve high **precision** and low **recall**. Evaluating a generator requires checking which parts of the data it covers.
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/1406.2661">Goodfellow I. et al. Generative Adversarial Nets, 2014.</a> · <a href="https://arxiv.org/abs/1701.07875">Arjovsky M. et al. Wasserstein GAN, 2017.</a><br><a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi T. et al. Improved Precision and Recall Metric for Assessing Generative Models, 2019.</a></div>
+
+---
+clicks: 2
+id: overview-score-matching
+class: theorems
+---
+
+# Score matching learns which way density increases
+
+The **score** is a local direction, the gradient of log density. Adding Gaussian noise to data gives us a target for learning it at each noise level.
+
+$$
+\bx_\sigma=\bx+\sigma\bepsilon,\qquad
+\bx\sim\pd,\quad\bepsilon\sim\cN(0,\bI).
+$$
+
+<div v-click="1">
+
+Regress on $-\bepsilon/\sigma$ given $\bx_\sigma$. The best squared-error prediction averages over clean examples that could have produced the observation.
+
+$$
+\bbE\!\left[-\frac{\bepsilon}{\sigma}\,\middle|\,\bx_\sigma\right]
+=\nabla_{\bx_\sigma}\log q(\bx_\sigma).
+$$
+
+</div>
+<div v-click="2">
+
+<img class="figure-top" style="height:145px" src="/figs/multi_scale.jpg" alt="Two clusters become increasingly blurred as Gaussian noise increases from left to right." />
+
+To sample, read the figure **right to left**. Annealed Langevin dynamics combines the learned score with fresh noise at each step and gradually lowers the noise level.
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/1907.05600">Song Y. and Ermon S. Generative Modeling by Estimating Gradients of the Data Distribution, 2019.</a> · <a href="https://yang-song.net/blog/2021/score/">Figure from Song Y., score-model tutorial, 2021.</a></div>
+
+---
+clicks: 2
 id: diffusion-models-l7-l8
 class: theorems
 ---
 
-# Diffusion Models (L7–L8)
+# Gaussian diffusion turns generation into denoising
 
-<div class="block">
-
-## Gaussian diffusion (L7)
-
-- Forward $q(\bx_t|\bx_{t-1})$, direct sampling $q(\bx_t|\bx_0)=\cN(\sqrt{\bar\alpha_t}\bx_0,(1-\bar\alpha_t)\bI)$.
-- Diffusion as hierarchical VAE; ELBO splits into reconstruction $+$ prior KL $+$ $\sum_t\cL_t$.
-
-</div>
-<div class="block">
-
-## DDPM (L8)
+Start with data $\bx_0$. A fixed forward chain gradually removes its signal. A single noise draw gives a training example at any chosen step $t$.
 
 $$
-\cL_{\text{simple}}=\bbE_{t,\bx_0,\bepsilon}\,\bigl\|\bepsilon-\bepsilon_{\btheta}(\bx_t,t)\bigr\|^2,\qquad\bepsilon_{\btheta}\propto-\sigma_t\bs_{\btheta}
+\bx_t=\sqrt{\bar\alpha_t}\,\bx_0+\sqrt{1-\bar\alpha_t}\,\bepsilon,
+\qquad \bepsilon\sim\cN(0,\bI).
 $$
 
-- Equivalent to score-based generative modeling (NCSN-style).
+<div class="block" v-click="1">
 
-</div>
-<div class="block">
+## What does the network predict?
 
-## Guidance (L8)
+The noisy states are the latents of a **hierarchical VAE** with a fixed encoder. Its ELBO trains the reverse transitions. The DDPM simple loss drops the ELBO weights and trains the network to predict the added noise.
 
 $$
-\hat{\bepsilon}_{\btheta}(\bx_t,t,\by)=(1-\gamma)\,\bepsilon_{\btheta}(\bx_t,t,\varnothing)+\gamma\,\bepsilon_{\btheta}(\bx_t,t,\by)
+\cL_{\text{simple}}=\bbE_{t,\bx_0,\bepsilon}
+  \bigl\|\bepsilon-\bepsilon_{\btheta}(\bx_t,t)\bigr\|^2.
 $$
 
 </div>
+<div class="takeaway" v-click="2">
+
+Rescaling the prediction by $-1/\sqrt{1-\bar\alpha_t}$ estimates the noisy-data score. Starting from Gaussian noise, DDPM uses its denoiser to set the mean of each Gaussian reverse step.
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020.</a></div>
 
 ---
-clicks: 0
+clicks: 2
+id: overview-denoiser-sampling
+class: theorems
+---
+
+# What can we change with a trained denoiser?
+
+At each noise level the network predicts $\bepsilon_{\btheta}(\bx_t,t)$. We can choose how to step from that prediction and, for a conditional model, how strongly to use a prompt.
+
+<div class="block" v-click="1">
+
+## DDIM changes the step
+
+From $\bx_t$, use the DDPM network to estimate the clean sample $\hat{\bx}_0$ and noise $\hat{\bepsilon}$. Deterministic DDIM recombines these estimates at a chosen lower noise level $s<t$.
+
+$$
+\bx_s=\sqrt{\bar\alpha_s}\,\hat{\bx}_0+\sqrt{1-\bar\alpha_s}\,\hat{\bepsilon}.
+$$
+
+A shorter grid of noise levels needs fewer denoiser calls.
+
+</div>
+<div class="block" v-click="2">
+
+## Classifier-free guidance changes the prediction
+
+For a denoiser trained with condition dropout, $\gamma$ controls how we combine predictions with and without the prompt $\by$.
+
+$$
+\hat{\bepsilon}_{\btheta}
+=\bepsilon_{\btheta}(\bx_t,t,\varnothing)
++\gamma\bigl[\bepsilon_{\btheta}(\bx_t,t,\by)-\bepsilon_{\btheta}(\bx_t,t,\varnothing)\bigr].
+$$
+
+At $\gamma=1$ we recover the conditional prediction. At $\gamma>1$ we amplify the change due to the prompt.
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2010.02502">Song J. et al. Denoising Diffusion Implicit Models, 2020.</a> · <a href="https://arxiv.org/abs/2207.12598">Ho J. and Salimans T. Classifier-Free Diffusion Guidance, 2022.</a></div>
+
+---
+clicks: 1
+id: overview-continuous-normalizing-flows
+class: theorems
+---
+
+# Continuous normalizing flows move probability with a velocity field
+
+Recall the invertible map in a normalizing flow. A smooth velocity field can build that map from many small movements.
+
+$$
+\frac{d\bx(t)}{dt}=\bv_{\btheta}(\bx(t),t),
+\qquad
+\frac{d}{dt}\log p_t(\bx(t))=-\diver\bv_{\btheta}(\bx(t),t).
+$$
+
+<img class="figure-bottom" src="/figs/cnf_flow.png" alt="Trajectories transport a cloud of probability from its initial density to a final density with three peaks." />
+
+<div class="takeaway" v-click="1">
+
+Integrate the velocity to generate a sample. Track the divergence along the same trajectory to evaluate the change in log density and fit the flow by likelihood.
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018.</a> · <a href="https://arxiv.org/abs/1810.01367">Grathwohl W. et al. FFJORD, 2018.</a></div>
+
+---
+clicks: 1
 id: continuous-dynamics-sde-l9-l10
 class: theorems
 ---
 
-# Continuous Dynamics & SDE (L9–L10)
+# A diffusion and an ODE can follow the same densities
 
-<div class="block">
+The forward SDE $d\bx=\bff(\bx,t)\,dt+g(t)\,d\bw$ includes the VE process for NCSN and the VP limit of DDPM. To generate, move from noise at $T$ to data at $0$ using $\bs=\nabla_{\bx}\log p_t(\bx)$.
 
-## Neural ODE / continuous-time NF (L9)
+<div class="columns">
+<div>
+
+## Reverse SDE
 
 $$
-\frac{d\bx(t)}{dt}=\bv_{\btheta}(\bx(t),t),\qquad\frac{d}{dt}\log p_t(\bx(t))=-\tr\!\left(\frac{\partial\bv_{\btheta}}{\partial\bx}\right)
+d\bx=[\bff-g^2\bs]\,dt+g\,d\bar{\bw}
 $$
+
+Fresh noise at each step.
 
 </div>
-<div class="block">
+<div>
 
-## Forward SDE (L9–L10)
+## Probability flow ODE
 
 $$
-d\bx=\bff(\bx,t)\,dt+g(t)\,d\bw
+d\bx=\bigl[\bff-\tfrac12 g^2\bs\bigr]\,dt
 $$
 
-- KFP equation; VE / VP SDEs unify NCSN and DDPM.
+One trajectory per initial point.
 
 </div>
-<div class="block">
+</div>
 
-## Reverse SDE & Probability flow ODE (L10)
+<div v-click="1">
 
-$$
-d\bx=\bigl[\bff(\bx,t)-g^2(t)\,\bs_{\btheta}(\bx,t)\bigr]dt+g(t)\,d\bar{\bw}
-$$
+<img class="figure-top" style="height:235px" src="/figs/probability_flow.png" alt="Smooth white ODE paths and jagged colored SDE paths over the same time-dependent density." />
 
-$$
-\frac{d\bx}{dt}=\bff(\bx,t)-\tfrac12g^2(t)\,\bs_{\btheta}(\bx,t)\quad(\text{deterministic equivalent})
-$$
+With the exact score and the same terminal distribution $p_T$, both give the same marginal $p_t$ at each time. The probability flow ODE connects **score-based diffusion** to **continuous normalizing flows**.
 
 </div>
+
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020.</a></div>
+
+<!-- The SDE uses the forward drift f(x,t), scalar diffusion coefficient g(t) and a reverse-time Wiener process. The sign convention is dt < 0 for both backward solves. In the figure, data are on the left at time zero. -->
 
 ---
-clicks: 0
+clicks: 2
 id: flow-matching-l10-l11
 class: theorems
 ---
 
-# Flow Matching
+# Flow matching learns the velocity directly
 
-<div class="block">
-
-## Conditional Flow Matching
-
-$$
-\cL_{\text{CFM}}=\bbE_{t,p(\bz),p_t(\bx|\bz)}\,\bigl\|\bv_{\btheta}(\bx,t)-\bv(\bx,\bz,t)\bigr\|^2
-$$
-
-- $\nabla_{\btheta}\cL_{\text{FM}}=\nabla_{\btheta}\cL_{\text{CFM}}$: learn the marginal field using tractable conditional targets.
-- Condition on an endpoint $\bz=\bx_1$ or an endpoint pair $\bz=(\bx_0,\bx_1)$.
-
-</div>
-<div class="block">
-
-## Linear interpolation
+The probability flow ODE gets its velocity from a score. **Conditional flow matching** uses paths with known velocities as training examples. For rectified flow, pair independent noise $\bx_0\sim\cN(0,\bI)$ and data $\bx_1\sim\pd$. Time now runs from noise to data.
 
 $$
 \bx_t=(1-t)\bx_0+t\bx_1
-\qquad\Rightarrow\qquad
-\text{training target: }\bx_1-\bx_0.
+\qquad\Longrightarrow\qquad
+\frac{d\bx_t}{dt}=\bx_1-\bx_0.
 $$
 
-Straight training paths do not imply straight sampling trajectories.
+<div class="block" v-click="1">
+
+## One pair supplies one regression target
+
+Fit $\bv_{\btheta}(\bx_t,t)$ to $\bx_1-\bx_0$. Different pairs can pass through the same region. The best squared-error prediction is their average velocity at the current state.
+
+$$
+\bv^*(\bx,t)=\bbE[\bx_1-\bx_0\mid\bx_t=\bx].
+$$
 
 </div>
-<div class="block">
+<div class="takeaway" v-click="2">
 
-## Connection to score-based diffusion
-
-VE / VP diffusion paths are Gaussian-path choices; their probability-flow ODE velocities can be expressed through the score.
+The target is available without an ODE solve during training. To generate, draw fresh noise and integrate the learned field. Its trajectories can curve even though the training pairs follow straight lines.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y. et al. Flow Matching for Generative Modeling, 2022</a><br><a href="https://arxiv.org/abs/2209.03003">Liu X. et al. Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow, 2022</a></div>
-
-<!--
-Overview bridge: the preceding slide recalls probability-flow ODEs; this slide
-recalls how CFM learns a marginal velocity via conditional targets and relates
-Gaussian paths back to VE/VP diffusion; the next slide changes to discrete states.
-The linear-interpolation target is a sampled path derivative. Under endpoint
-conditioning with an independent Gaussian source, it evaluates the conditional
-field along the sampled path; under pair conditioning it is the pairwise target.
-The learned marginal field averages these targets at the current state, so its
-sampling trajectories need not be straight. Comparing FM and diffusion uses the
-same probability path and consistent time orientation, not arbitrary objectives.
--->
+<div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y. et al. Flow Matching for Generative Modeling, 2022.</a> · <a href="https://arxiv.org/abs/2209.03003">Liu X. et al. Flow Straight and Fast, 2022.</a></div>
 
 ---
-clicks: 0
+clicks: 2
 id: discrete-diffusion-l12-l13
 class: theorems
 ---
 
-# Discrete Diffusion
+# Discrete diffusion learns to restore tokens
 
-<div class="block">
+Replace Gaussian noise with a **categorical transition**. A matrix $\bQ_t$ can replace a token at random or send it to an absorbing mask. The reverse model predicts from the whole corrupted sequence.
 
-## General discrete diffusion
+<div class="block" v-click="1">
 
-- Transition matrices $\bQ_t$ define corruption: **uniform** replacement or **absorbing** masking.
-- The forward posterior $q(\bx_{t-1}|\bx_t,\bx_0)$ is known analytically; the ELBO trains the reverse model via categorical KL terms.
+## A masked example supplies its own targets
 
-</div>
-<div class="block">
+<div class="token-sequence" style="grid-template-columns:repeat(6,1fr)"><span>We</span><span>flew</span><span>to</span><span class="masked-token">[MASK]</span><span>York</span><span class="masked-token">[MASK]</span></div>
 
-## Absorbing diffusion / MDLM
-
-- Copy visible tokens and match the posterior unmasking probability: the ELBO becomes a weighted **masked-token cross-entropy**.
-- **Training:** sample $\lambda\sim U(0,1)$, independently mask tokens with probability $\lambda$, and multiply their summed cross-entropies by $1/\lambda$.
-- **Sampling:** start fully masked and reveal tokens in stages. Later predictions use revealed context; visible tokens stay fixed.
+The clean targets are **New** and **City**. In masked diffusion (MDLM), copying visible tokens and matching the unmasking probability turns the ELBO into weighted cross-entropy on the masked positions.
 
 </div>
+<div class="takeaway" v-click="2">
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a><br><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
+Start fully masked. Predict at every masked position, reveal some tokens, then predict again. A word revealed in one step becomes context for the next.
 
-<!--
-Overview bridge: after continuous dynamics, recall discrete transitions and their
-categorical ELBO, then specialize to absorbing diffusion and MDLM. This completes
-the family overview before the existing trilemma comparison.
-The masked-CE reduction also assumes the clean-token predictor assigns zero
-probability to the mask, as in the earlier absorbing reverse-model derivation.
-The weight 1/lambda applies to the sum over masked positions, not an average over
-their random count. Staged unmasking uses revealed context; it does not guarantee
-the correct joint distribution for arbitrary parallel updates. This summary
-describes the absorbing ancestral sampler, not remasking or corrective samplers.
--->
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021.</a> · <a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024.</a></div>
 
 ---
-clicks: 0
-id: generative-learning-trilemma
-class: figure-slide
+clicks: 1
+id: course-roadmap
 ---
 
-# Generative Learning Trilemma
+# What replaced the table of joint probabilities?
 
-<img class="hero" src="/figs/trilemma.png" alt="The generative learning trilemma between fast sampling, high-quality samples and mode coverage" />
+| What the model learns | What supplies the training signal? | How do we draw a complete sample? |
+|---|---|---|
+| **Conditional probabilities** | The next token given a prefix (AR), or hidden tokens given visible ones (masked diffusion). | Draw tokens in stages. Each draw adds context. |
+| **A map or decoder** | Exact likelihood (normalizing flow), a lower bound (VAE), or a discriminator comparing samples (GAN). | Draw a latent code and transform or decode it. |
+| **A score or velocity field** | The noise added to a data point (DDPM), or the displacement from noise to data (rectified flow). | Start from noise. Use the score in reverse dynamics or integrate the velocity. |
 
-A historical view of typical trade-offs, not a fundamental impossibility.
+<div class="block" v-click="1">
 
-<div class="source"><a href="https://arxiv.org/abs/2112.07804">Xiao Z., Kreis K., Vahdat A. Tackling the generative learning trilemma with denoising diffusion GANs, 2021</a></div>
+These choices can work together. In **VQ-VAE**, an autoregressive model draws the codes that a decoder turns into an image. How could two methods work together to generate a sentence?
 
-<!--
-After the family overview, use this historical figure to introduce the three
-evaluation axes: sample quality, mode coverage, and sampling cost. Its family
-placements illustrate typical trade-offs at the time of the cited work; they
-are not an impossibility theorem or an immutable classification. The next slide
-explains how to interpret and improve those trade-offs without promising that
-distillation resolves them universally. Preserve the original attributed figure.
--->
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/1711.00937">VQ-VAE example from van den Oord A. et al. Neural Discrete Representation Learning, 2017.</a></div>
 
 ---
-clicks: 0
-id: generative-learning-trilemma-2
+clicks: 2
+id: overview-block-diffusion-synthesis
 class: theorems
 ---
 
-# Generative Learning Trilemma
+# How should we generate these six words?
 
-<div class="block">
+<img src="/figs/block-factorization.svg" alt="We flew to New York City, grouped into six one-token factors, two three-token factors, or one six-token factor." style="display:block;width:100%;max-width:1060px;margin:12px auto" />
 
-## Quality and coverage are different
+<div class="block" v-click="1">
 
-Realistic samples do not guarantee that a model captures the full diversity of the data.
-
-</div>
-<div class="block">
-
-## Sampling cost depends on the model and sampler
-
-Both the number of sequential steps and the cost per step matter. A model family's name alone does not determine sampling speed.
+In the middle row, **autoregression** supplies the prefix “We flew to”. **Masked diffusion** fills the next block using both the prefix and any words already visible inside that block.
 
 </div>
-<div class="block">
+<div class="takeaway" v-click="2">
 
-## The trade-off can improve
-
-Better probability paths, sampling algorithms, and distillation can reduce sampling cost. Quality and coverage still need to be evaluated.
+We began with $2^{784}$ possible images. A generative model can represent such a joint distribution by **a rule for drawing one sample**. Choose the rule so that observed examples tell us how to fit it.
 
 </div>
 
-**Can we retain sample quality and diversity with only a few generation steps?**
-
-<div class="source"><a href="https://arxiv.org/abs/2112.07804">Xiao Z. et al. Tackling the Generative Learning Trilemma with Denoising Diffusion GANs, 2021</a><br><a href="https://arxiv.org/abs/2210.02747">Lipman Y. et al. Flow Matching for Generative Modeling, 2022</a><br><a href="https://arxiv.org/abs/2303.01469">Song Y. et al. Consistency Models, 2023</a></div>
-
-<!--
-Read the preceding historical triangle through its three original axes rather
-than assigning fixed strengths or weaknesses to every model family. Likelihood
-tractability and discrete state spaces are separate properties, not additional
-vertices of this triangle. Return to consistency models and distribution matching distillation.
-Ask which measurements would show whether a few-step generator preserved both
-sample quality and mode coverage.
--->
+<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models, 2025.</a></div>
 
 ---
 clicks: 0
@@ -1217,4 +1383,4 @@ class: summary
 - LCM extends CD to latent SD with guided distillation and skipping-step.
 - **DMD**: match generator and data *distributions* via the score-difference gradient; two score networks (frozen real, online fake) in alternating optimization. DMD2 adds GAN, drops regression, adds multi-step.
 - Tradeoffs: CM is more principled, DMD currently delivers the best $1$-step quality.
-- Compare generative models on sample quality, mode coverage, and sampling cost. Better paths, samplers, and distillation can improve this trade-off.
+- A model can represent a high-dimensional distribution by learning how to draw a sample. Block diffusion generates blocks in order and denoises the tokens within each block.

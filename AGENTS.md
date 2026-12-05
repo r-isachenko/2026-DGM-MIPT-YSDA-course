@@ -28,6 +28,9 @@ the style guide when reporting the slide edit.
   Each lecture has one fully revealed `LectureN.pdf`; keep browser reveals.
 - All lectures share the approved Slidev Lecture 1 style. Commands and artifact
   paths are in `lectures/README.md`.
+- Use the [fast Slidev preview](CLAUDE.md#validation-and-presentation) after
+  every lecture edit. Reserve the full build for affected lectures before a
+  commit or push.
 - Use `.agents/skills/lecture-audit` for a full audit and the notation-lint,
   recap-sync, summary-sync and readme-sync skills for focused checks.
   Read the selected skill and shared context before checking.

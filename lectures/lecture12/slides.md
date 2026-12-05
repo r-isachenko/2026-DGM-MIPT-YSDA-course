@@ -1325,6 +1325,71 @@ In discrete diffusion, $\cL_t$ is the **expected cross-entropy** between the for
 <div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
 
 ---
+clicks: 1
+id: discrete-diffusion-training-and-sampling
+class: theorems
+---
+
+# Discrete Diffusion for a Single Token
+
+<div class="columns">
+<section>
+
+## Training
+
+1. Sample $\bx_0\sim\pd$, $t\sim\Uniform\{1,\ldots,T\}$.
+2. Sample the noisy token $\bx_t\sim\Cat(\bQ_{1:t}\bx_0)$.
+3. Compute the target probabilities for $\bx_{t-1}$.
+
+$$
+\bq=\begin{cases}
+\bx_0, & t=1,\\[4pt]
+\dfrac{\bQ_t^\top\bx_t\odot\bQ_{1:t-1}\bx_0}{\bx_t^\top\bQ_{1:t}\bx_0}, & t=2,\ldots,T.
+\end{cases}
+$$
+
+4. Predict $\bp=\bpi_{\btheta}(\bx_t,t)$.
+5. Update $\btheta$ by SGD on the cross-entropy.
+
+$$
+\cL=\operatorname{mean}_{\text{batch}}\!\left[-\sum_{k=1}^K q_k\log p_k\right].
+$$
+
+</section>
+<section v-click="1">
+
+## Sampling
+
+1. Initialize $\bx_T$ from the terminal prior.
+
+$$
+\begin{aligned}
+\bx_T&\sim\Cat(\bone/K) &&\text{(uniform diffusion)},\\
+\bx_T&=\be_m &&\text{(absorbing diffusion)}.
+\end{aligned}
+$$
+
+2. Sample the previous token for $t=T,\ldots,1$.
+
+$$
+\bx_{t-1}\sim\Cat\bigl(\bpi_{\btheta}(\bx_t,t)\bigr).
+$$
+
+3. Return the generated token $\bx_0$.
+
+</section>
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
+
+<!--
+At $t=1$, $\Ent(\bx_0,\bp)=-\log\pt(\bx_0|\bx_1)$ is the reconstruction loss.
+Uniform time sampling averages the $T$ terms. Multiplying by $T$ recovers their
+sum. The prior KL and posterior entropies are constant in $\btheta$ for a fixed
+forward schedule and prior. For the all-mask prior, choose $\bar\alpha_T=0$.
+-->
+
+---
 clicks: 0
 id: summary
 class: summary

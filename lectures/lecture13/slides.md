@@ -46,7 +46,7 @@ class: theorems
 Let us choose $\bz=(\bx_0,\bx_1)$. Start with independent endpoints: $p(\bz)=p_0(\bx_0)p_1(\bx_1)$.
 
 A **coupling** $p(\bx_0,\bx_1)$ pairs endpoints while keeping marginals $p_0$ and $p_1$.
-Two-sided conditioning supports independent pairs, paired data and minibatch OT couplings.
+Two-sided conditioning supports independent pairs, paired data and minibatch OT couplings. The coupling changes pair sampling while preserving the interpolation and velocity target.
 
 Desired conditional endpoints:
 
@@ -78,6 +78,10 @@ id: recap-of-previous-lecture-2
 class: theorems
 ---
 
+<script setup>
+import ConditioningDemo from '../lecture12/components/ConditioningDemo.vue'
+</script>
+
 # Recap of Previous Lecture
 
 Straight conditional paths with constant Gaussian smoothing $\sigma>0$:
@@ -100,9 +104,9 @@ $$
 
 The resulting target also applies in the deterministic limit.
 
-<img src="/figs/linear_paths.png" alt="Straight conditional paths between paired endpoints" style="width:100%;height:230px;object-fit:contain" />
+<ConditioningDemo static-view />
 
-<div class="source"><a href="https://arxiv.org/abs/2302.00482">Tong A. et al. Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport, 2023.</a><br><a href="https://dl.heeere.com/conditional-flow-matching/blog/conditional-flow-matching">Image: A Visual Dive into Conditional Flow Matching.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y. et al. Flow Matching for Generative Modeling, 2022.</a><br><a href="https://arxiv.org/abs/2302.00482">Tong A. et al. Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport, 2023.</a></div>
 
 ---
 clicks: 0
@@ -110,70 +114,76 @@ id: recap-of-previous-lecture-3
 class: theorems
 ---
 
+<div class="columns balanced" style="grid-template-columns: 1.8fr 1fr">
+<section>
+
 # Recap of Previous Lecture
 
-## Training Objective
+## Flow Matching vs Score-Based SDE Models
 
 $$
 \bbE_{\pd(\bx(0))}\bbE_{t\sim U[0,1]}\bbE_{q(\bx(t)|\bx(0))}
 \bigl\|\bs_{\btheta}(\bx(t),t)-{\color{teal}\nabla_{\bx(t)}\log q(\bx(t)|\bx(0))}\bigr\|_2^2
 $$
 
-Flow matching runs from noise to the same data point $\bx_1$, so its time $t$ corresponds to diffusion time $1-t$.
+Flow matching time $t$ corresponds to diffusion time $1-t$, so $p_t(\bx|\bx_1)=q_{1-t}(\bx|\bx_0=\bx_1)$.
 
-$$
-p_t(\bx|\bx_1)=q_{1-t}(\bx|\bx_0=\bx_1)
-$$
-
-<div class="columns mt-4 mb-6 text-center">
-<section>
-
-## VE (NCSN)
-
-$$
-p_t(\bx|\bx_1)=\cN\left(\bx_1,\sigma_{1-t}^2\bI\right)
-$$
+Fix a data point $\bx_1$ and a noise draw $\bepsilon\sim\cN(\bzero,\bI)$. For $0\le t<1$,
 
 </section>
-<section>
-
-## VP (DDPM)
-
-$$
-p_t(\bx|\bx_1)=\cN\left(\alpha_{1-t}\bx_1,\left(1-\alpha_{1-t}^2\right)\bI\right)
-$$
-
-</section>
+<img src="/figs/trajectories.png" alt="Flow matching, VE and VP trajectories" style="width:100%;height:215px;object-fit:contain" />
 </div>
 
-<img src="/figs/trajectories.png" alt="Flow matching, VE and VP trajectories" style="width:100%;height:215px;object-fit:contain" />
+| Gaussian path | $p_t(\bx\vert\bx_1)$ | Trajectory $\bx_t$ | Conditional velocity $\bv(\bx_t,\bx_1,t)$ |
+|---|---|---|---|
+| VE (NCSN) | $\cN\left(\bx_1,\sigma_{1-t}^2\bI\right),\quad\sigma(0)=0$ | $\bx_1+\sigma_{1-t}\bepsilon$ | $-\dfrac{\sigma'_{1-t}}{\sigma_{1-t}}(\bx_t-\bx_1)=-\sigma'_{1-t}\bepsilon$ |
+| VP (DDPM) | $\cN\left(\alpha_{1-t}\bx_1,\left(1-\alpha_{1-t}^2\right)\bI\right)$<br>$\alpha(t)=e^{-\frac{1}{2}\int_0^t\beta(s)ds}$ | $\alpha_{1-t}\bx_1+\sqrt{1-\alpha_{1-t}^2}\,\bepsilon$ | $\dfrac{\alpha'_{1-t}}{1-\alpha_{1-t}^2}(\alpha_{1-t}\bx_t-\bx_1)$ |
+| Straight FM | $\cN\left(t\bx_1,(1-t)^2\bI\right)$ | $(1-t)\bx_0+t\bx_1,\quad \bx_0=\bepsilon$ | $\dfrac{\bx_1-\bx_t}{1-t}=\bx_1-\bx_0$ |
+
+With the usual VE and VP schedules, $\bx_t$ is **nonlinear in $t$** and its velocity varies along the path.
 
 <div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y., et al. Flow Matching for Generative Modeling, 2022</a></div>
 
 ---
 clicks: 0
-id: recap-of-previous-lecture-4
+id: recap-cfm-training-and-sampling
 class: theorems
 ---
 
 # Recap of Previous Lecture
 
-Fix a data point $\bx_1$ and a noise draw $\bepsilon\sim\cN(\bzero,\bI)$. For $0\le t<1$,
+## CFM with Two-Sided Conditioning: Training and Sampling
 
-| Gaussian path | Trajectory $\bx_t$ | Conditional velocity $\bv(\bx_t,\bx_1,t)$ |
-|---|---|---|
-| VE | $\bx_1+\sigma_{1-t}\bepsilon$ | $-\dfrac{\sigma'_{1-t}}{\sigma_{1-t}}(\bx_t-\bx_1)=-\sigma'_{1-t}\bepsilon$ |
-| VP | $\alpha_{1-t}\bx_1+\sqrt{1-\alpha_{1-t}^2}\,\bepsilon$ | $\dfrac{\alpha'_{1-t}}{1-\alpha_{1-t}^2}(\alpha_{1-t}\bx_t-\bx_1)$ |
-| Straight FM | $(1-t)\bx_0+t\bx_1,\quad \bx_0=\bepsilon$ | $\dfrac{\bx_1-\bx_t}{1-t}=\bx_1-\bx_0$ |
+From now on, use the deterministic limit $\sigma=0$:
 
-<div class="takeaway">
+$$
+\bx_t=t\bx_1+(1-t)\bx_0,\qquad p_t(\bx|\bx_0,\bx_1)=\delta\bigl(\bx-\bx_t\bigr).
+$$
 
-With the usual VE and VP schedules, $\bx_t$ is **nonlinear in $t$** and its velocity varies along the path.<br>
-Flow matching can use either Gaussian path or a **linear interpolation** with **constant velocity** $\bx_1-\bx_0$.
+<div class="block">
+
+## Training
+
+1. Sample ${\color{teal}(\bx_0,\bx_1)\sim p(\bx_0,\bx_1)}$, $t\sim U[0,1]$.
+2. Compute noisy image $\bx_t=t\bx_1+(1-t)\bx_0$.
+3. Compute loss $\cL=\left\|(\bx_1-\bx_0)-\bv_{\btheta}(\bx_t,t)\right\|^2$.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y., et al. Flow Matching for Generative Modeling, 2022</a></div>
+<div class="block">
+
+## Sampling
+
+1. Sample $\bx_0\sim {\color{teal}p_0(\bx)}$.
+2. Solve the ODE to obtain $\bx_1$:
+
+$$
+\bx_1=\bpsi_1(\bx_0)=\ODESolve_v(\bx_0,\btheta,t_0=0,t_1=1).
+$$
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y., et al. Flow Matching for Generative Modeling, 2022</a> · <a href="https://arxiv.org/abs/2302.00482">Tong A. et al. Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport, 2023.</a></div>
 
 ---
 clicks: 0
@@ -351,6 +361,73 @@ In discrete diffusion, $\cL_t$ is the **expected cross-entropy** between the for
 
 ---
 clicks: 0
+id: recap-discrete-diffusion-training-and-sampling
+class: theorems
+---
+
+# Recap of Previous Lecture
+
+## Discrete Diffusion for a Single Token
+
+<div class="columns">
+<section>
+
+## Training
+
+1. Sample $\bx_0\sim\pd$, $t\sim\Uniform\{1,\ldots,T\}$.
+2. Sample the noisy token $\bx_t\sim\Cat(\bQ_{1:t}\bx_0)$.
+3. Compute the target probabilities for $\bx_{t-1}$.
+
+$$
+\bq=\begin{cases}
+\bx_0, & t=1,\\[4pt]
+\dfrac{\bQ_t^\top\bx_t\odot\bQ_{1:t-1}\bx_0}{\bx_t^\top\bQ_{1:t}\bx_0}, & t=2,\ldots,T.
+\end{cases}
+$$
+
+4. Predict $\bp=\bpi_{\btheta}(\bx_t,t)$.
+5. Update $\btheta$ by SGD on the cross-entropy.
+
+$$
+\cL=\operatorname{mean}_{\text{batch}}\!\left[-\sum_{k=1}^K q_k\log p_k\right].
+$$
+
+</section>
+<section>
+
+## Sampling
+
+1. Initialize $\bx_T$ from the terminal prior.
+
+$$
+\begin{aligned}
+\bx_T&\sim\Cat(\bone/K) &&\text{(uniform diffusion)},\\
+\bx_T&=\be_m &&\text{(absorbing diffusion)}.
+\end{aligned}
+$$
+
+2. Sample the previous token for $t=T,\ldots,1$.
+
+$$
+\bx_{t-1}\sim\Cat\bigl(\bpi_{\btheta}(\bx_t,t)\bigr).
+$$
+
+3. Return the generated token $\bx_0$.
+
+</section>
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
+
+<!--
+At $t=1$, $\Ent(\bx_0,\bp)=-\log\pt(\bx_0|\bx_1)$ is the reconstruction loss.
+Uniform time sampling averages the $T$ terms. Multiplying by $T$ recovers their
+sum. The prior KL and posterior entropies are constant in $\btheta$ for a fixed
+forward schedule and prior. For the all-mask prior, choose $\bar\alpha_T=0$.
+-->
+
+---
+clicks: 0
 id: outline
 ---
 
@@ -358,7 +435,7 @@ id: outline
 
 <div class="course-outline">
 
-<div class="outline-item"><span>01</span><div>Discrete Diffusion<div class="outline-sub">From Token to Sequence<br>Absorbing Diffusion<br>Continuous Time Formulation<br>Block Diffusion</div></div></div>
+<div class="outline-item"><span>01</span><div>Discrete Diffusion<div class="outline-sub">From Token to Sequence<br>Absorbing Diffusion<br>Block Diffusion<br>Training and Sampling in Masked Diffusion Language Models</div></div></div>
 
 </div>
 
@@ -372,7 +449,7 @@ section: "Discrete Diffusion"
 
 <div class="course-outline">
 
-<div class="outline-item current"><span>01</span><div>Discrete Diffusion<div class="outline-sub">From Token to Sequence<br>Absorbing Diffusion<br>Continuous Time Formulation<br>Block Diffusion</div></div></div>
+<div class="outline-item current"><span>01</span><div>Discrete Diffusion<div class="outline-sub">From Token to Sequence<br>Absorbing Diffusion<br>Block Diffusion<br>Training and Sampling in Masked Diffusion Language Models</div></div></div>
 
 </div>
 
@@ -386,7 +463,7 @@ section: "From Token to Sequence"
 
 <div class="course-outline">
 
-<div class="outline-item current"><span>01</span><div>Discrete Diffusion<div class="outline-sub"><strong>From Token to Sequence</strong><br>Absorbing Diffusion<br>Continuous Time Formulation<br>Block Diffusion</div></div></div>
+<div class="outline-item current"><span>01</span><div>Discrete Diffusion<div class="outline-sub"><strong>From Token to Sequence</strong><br>Absorbing Diffusion<br>Block Diffusion<br>Training and Sampling in Masked Diffusion Language Models</div></div></div>
 
 </div>
 
@@ -525,7 +602,7 @@ section: "Absorbing Diffusion"
 
 <div class="course-outline">
 
-<div class="outline-item current"><span>01</span><div>Discrete Diffusion<div class="outline-sub">From Token to Sequence<br><strong>Absorbing Diffusion</strong><br>Continuous Time Formulation<br>Block Diffusion</div></div></div>
+<div class="outline-item current"><span>01</span><div>Discrete Diffusion<div class="outline-sub">From Token to Sequence<br><strong>Absorbing Diffusion</strong><br>Block Diffusion<br>Training and Sampling in Masked Diffusion Language Models</div></div></div>
 
 </div>
 
@@ -805,48 +882,49 @@ class: theorems
 
 <li>
 
-Sample $\bX_0\sim\pd(\bX)$, $t\sim U\{1,\ldots,T\}$.
+Sample $\bX_0\sim\pd$, $t\sim\Uniform\{1,\ldots,T\}$.
 
 </li>
 
 <li>
 
-Sample the corrupted sequence by independent masking:
+Sample the noisy sequence $\bX_t$ by masking each token independently with probability $1-\bar\alpha_t$.
+
+</li>
+
+<li>
+
+Compute the weight of the clean token in the posterior for $\bx_{t-1}^i$ at a masked position.
 
 $$
-\bx_t^i=\begin{cases}
-\be_m,&\text{with prob. }1-\bar\alpha_t,\\
-\bx_0^i,&\text{with prob. }\bar\alpha_t,
-\end{cases}\qquad i=1,\dots,m.
+\rho_t=\frac{\beta_t\bar\alpha_{t-1}}{1-\bar\alpha_t},\qquad
+\bq^i=\rho_t\bx_0^i+(1-\rho_t)\be_m \quad (\bx_t^i=\be_m).
 $$
 
 </li>
 
 <li>
 
-Predict logits $\ell_{ki}$ for each non-mask token $k$ at every position $i$ in one pass (include $t$ if time-conditioned).
+Predict the clean-token probabilities at all positions in one pass (include $t$ if time-conditioned).
 
 $$
-(\bX_t,t)
+\bX_t
 \xrightarrow{\NN_{\btheta}}
 [\ell_{ki}]
 \xrightarrow{\text{column-wise }\softmax}
-\bP\in[0,1]^{(K-1)\times m}.
-$$
-
-$$
-P_{ki}=\pt(\bx_0^i=\be_k\mid\bX_t),\qquad
-\pt(\bX_0|\bX_t)=\prod_{i=1}^m\pt(\bx_0^i|\bX_t).
+\bP\in[0,1]^{(K-1)\times m},\qquad
+P_{ki}=\pt(\bx_0^i=\be_k\mid\bX_t),\quad \be_k\ne\be_m.
 $$
 
 </li>
 
 <li>
 
-Compute the weighted cross-entropy at masked positions, using the original token $\bx_0^i$ as the target.
+Update $\btheta$ by SGD on the weighted cross-entropy at masked positions.
 
 $$
-\cL=\rho_t\sum_{i=1}^m[\bx_t^i=\be_m]\,\big[-\log\pt(\bx_0^i|\bX_t)\big].
+\cL=\operatorname{mean}_{\text{batch}}\!\left[
+\rho_t\sum_{i:\,\bx_t^i=\be_m}\big[-\log\pt(\bx_0^i\mid\bX_t)\big]\right].
 $$
 
 </li>
@@ -856,6 +934,13 @@ $$
 </div>
 
 <div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and effective masked diffusion language models, 2024</a></div>
+
+<!--
+At a masked position the full reverse cross-entropy equals
+$\Ent(\Bern(\rho_t))-\rho_t\log\pt(\bx_0^i\mid\bX_t)$. The binary entropy
+depends only on the schedule. Copying a visible token gives zero loss.
+At $t=1$, $\rho_1=1$ gives the reconstruction term.
+-->
 
 ---
 clicks: 0
@@ -873,38 +958,40 @@ class: theorems
 
 <li>
 
-Initialize $\bX_T\leftarrow\be_m\bone^\top$ (fully masked).
+Initialize $\bX_T=\be_m\bone^\top$ from the all-mask terminal prior ($\bar\alpha_T=0$).
 
 </li>
 
 <li>
 
-Iterate for $t=T,T-1,\ldots,1$:
+Sample the previous sequence $\bX_{t-1}$ given $\bX_t$ for $t=T,\ldots,1$.
 
 <ol>
 
 <li>
 
-Predict $\pt(\bx_0^i|\bX_t)$ for all positions.
+Predict the clean-token probabilities $P_{ki}=\pt(\bx_0^i=\be_k\mid\bX_t)$ for all positions in one pass.
 
 </li>
 
 <li>
 
-For each masked position ($\bx_t^i=\be_m$):
+Fill each mask independently with probability $\rho_t$, drawing its token from column $i$ of $\bP$.
 
 $$
-\bx_{t-1}^i=\begin{cases}
-\hat{\bx}_0^i\sim\pt(\bx_0^i|\bX_t),&\text{with prob. }\rho_t,\\
-\be_m,&\text{with prob. }1-\rho_t.
+\bx_{t-1}^i\sim\Cat(\bp^i),\qquad p_k^i=\pt(\bx_{t-1}^i=\be_k\mid\bX_t)=
+\begin{cases}
+1-\rho_t,&\be_k=\be_m,\\
+\rho_t P_{ki},&\be_k\ne\be_m,
 \end{cases}
+\qquad \rho_t=\frac{\beta_t\bar\alpha_{t-1}}{1-\bar\alpha_t}.
 $$
 
 </li>
 
 <li>
 
-For each unmasked position: $\bx_{t-1}^i=\bx_t^i$.
+Copy each visible token, $\bx_{t-1}^i=\bx_t^i$.
 
 </li>
 
@@ -914,7 +1001,7 @@ For each unmasked position: $\bx_{t-1}^i=\bx_t^i$.
 
 <li>
 
-Return the final sequence $\bX_0$ (fully unmasked).
+Return the fully unmasked sequence $\bX_0$ ($\rho_1=1$).
 
 </li>
 
@@ -967,322 +1054,6 @@ The absorbing sampler keeps revealed tokens fixed.
 
 ---
 clicks: 0
-id: outline-4
-section: "Continuous Time Formulation"
----
-
-# Outline
-
-<div class="course-outline">
-
-<div class="outline-item current"><span>01</span><div>Discrete Diffusion<div class="outline-sub">From Token to Sequence<br>Absorbing Diffusion<br><strong>Continuous Time Formulation</strong><br>Block Diffusion</div></div></div>
-
-</div>
-
----
-clicks: 3
-id: from-discrete-time-to-mask-rate
-class: theorems
----
-
-# From Discrete Time to Mask Rate
-
-In absorbing diffusion, the forward process is
-
-$$
-q(\bx_t|\bx_0)=\bar\alpha_t[\bx_t=\bx_0]+(1-\bar\alpha_t)[\bx_t=\be_m].
-$$
-
-<div v-click="1">
-
-- The distribution depends on $t$ only through the scalar
-
-$$
-\lambda_t=1-\bar\alpha_t\in[0,1].
-$$
-
-</div>
-<div v-click="2">
-
-- We can therefore reparameterize the corruption level by
-
-$$
-t\quad\Rightarrow\quad\lambda\in[0,1].
-$$
-
-</div>
-<div v-click="3">
-
-- We directly define a family of corrupted distributions indexed by a continuous mask rate $\lambda$:
-
-$$
-q(\bx_\lambda|\bx_0)=(1-\lambda)[\bx_\lambda=\bx_0]+\lambda[\bx_\lambda=\be_m].
-$$
-
-</div>
-
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and effective masked diffusion language models, 2024</a></div>
-
----
-clicks: 2
-id: discrete-elbo-revisited
-class: theorems
----
-
-# Discrete ELBO Revisited
-
-With $\lambda_t=1-\bar\alpha_t$, let $\Delta\lambda_t=\lambda_t-\lambda_{t-1}$. The per-step weight is
-
-$$
-\rho_t=\frac{\beta_t\bar\alpha_{t-1}}{1-\bar\alpha_t}
-=\frac{\bar\alpha_{t-1}-\bar\alpha_t}{1-\bar\alpha_t}
-={\color{#8854c0}\frac{\Delta\lambda_t}{\lambda_t}}.
-$$
-
-<div v-click="1">
-
-Sum the per-step losses and refine the mask-rate grid: $\Delta\lambda_t$ becomes $d\lambda$.
-
-$$
-\cL=\int_0^1{\color{#8854c0}\frac{1}{\lambda}}\bbE_{q_\lambda(\bX_\lambda|\bX_0)}\sum_{i=1}^m[\bx_\lambda^i=\be_m]\left[-\log\pt(\bx_0^i|\bX_\lambda)\right]d\lambda.
-$$
-
-</div>
-<div class="block" v-click="2">
-
-## The ELBO fixes the weight
-
-For $\lambda\sim U(0,1)$, multiply the **sum of masked-token cross-entropies** by $1/\lambda$.
-
-</div>
-
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and effective masked diffusion language models, 2024</a></div>
-
-<!--
-Keep this bridge brief (about one minute): the finite-step identity gives
-rho_t = Delta lambda_t / lambda_t; summing the weighted masked-CE terms gives
-a Riemann sum, hence the continuous weight 1/lambda. Do not introduce a new
-auxiliary loss symbol or a separate derivation slide.
-
-The displayed objective is the model-dependent negative-ELBO objective, averaged
-over clean data during training. It uses the existing reverse parameterization:
-copy visible tokens, match the posterior unmasking probability, and assign zero
-clean-token probability to the mask. Take lambda_0=0 and lambda_T=1; the first
-step contains reconstruction (rho_1=1), and the fully masked prior is fixed.
-The continuum limit refines the mask-rate grid, with the usual integrability
-conditions. At lambda=0 interpret the integral as a limit; sample lambda>0.
-For finite conditional CE, the probability lambda that a position is masked
-compensates the 1/lambda factor in the expectation, not in each sampled loss.
-The sum of masked-token CEs must not silently become an average over the random
-number of masked positions. Averaging over the fixed sequence length is only
-a constant rescaling. In discrete-time Training, uniform t estimates the sum
-up to the constant factor T, which is omitted there as a loss-scale convention.
-These details are speaker notes, not additional material to explain in class.
--->
-
----
-clicks: 0
-id: algorithm-masked-diffusion-language-model-mdlm
-class: theorems
----
-
-# Algorithm: Masked Diffusion Language Model (MDLM)
-
-<div class="block">
-
-## Training
-
-<ol>
-
-<li>
-
-Sample $\bX_0\sim\pd(\bX)$, ${\color{#8854c0}\lambda\sim U(0,1)}$.
-
-</li>
-
-<li>
-
-Sample the corrupted sequence by independent masking:
-
-$$
-\bx_{{\color{#8854c0}\lambda}}^i=\begin{cases}
-\be_m,&\text{with prob. }{\color{#8854c0}\lambda},\\
-\bx_0^i,&\text{with prob. }{\color{#8854c0}1-\lambda},
-\end{cases}\qquad i=1,\dots,m.
-$$
-
-</li>
-
-<li>
-
-Predict token distributions in parallel:
-
-$$
-\pt(\bX_0|\bX_{{\color{#8854c0}\lambda}})=\prod_{i=1}^m\pt(\bx_0^i|\bX_{{\color{#8854c0}\lambda}}).
-$$
-
-</li>
-
-<li>
-
-Compute masked-CE loss:
-
-$$
-\cL={\color{#8854c0}\frac{1}{\lambda}}\sum_{i=1}^m[\bx_{{\color{#8854c0}\lambda}}^i=\be_m]\,\big[-\log\pt(\bx_0^i|\bX_{{\color{#8854c0}\lambda}})\big].
-$$
-
-</li>
-
-</ol>
-
-</div>
-
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and effective masked diffusion language models, 2024</a></div>
-
----
-clicks: 0
-id: algorithm-masked-diffusion-language-model-mdlm-2
-class: theorems
----
-
-# Algorithm: Masked Diffusion Language Model (MDLM)
-
-<div class="block">
-
-## Sampling
-
-<ol>
-
-<li>
-
-Initialize $\bX_{{\color{#8854c0}\lambda_1}}\leftarrow\be_m\bone^\top$ (fully masked).
-
-</li>
-
-<li>
-
-Iterate for $\ell=1,\ldots,L-1$ over a decreasing schedule ${\color{#8854c0}1=\lambda_1>\lambda_2>\cdots>\lambda_L=0}$:
-
-<ol>
-
-<li>
-
-Predict $\pt(\bx_0^i|\bX_{{\color{#8854c0}\lambda_\ell}})$ for all positions.
-
-</li>
-
-<li>
-
-For each masked position ($\bx_{{\color{#8854c0}\lambda_\ell}}^i=\be_m$):
-
-$$
-\bx_{{\color{#8854c0}\lambda_{\ell+1}}}^i=\begin{cases}
-\hat{\bx}_0^i\sim\pt(\bx_0^i|\bX_{{\color{#8854c0}\lambda_\ell}}),&\text{with prob. }{\color{#8854c0}1-\tfrac{\lambda_{\ell+1}}{\lambda_\ell}},\\
-\be_m,&\text{with prob. }{\color{#8854c0}\tfrac{\lambda_{\ell+1}}{\lambda_\ell}}.
-\end{cases}
-$$
-
-</li>
-
-<li>
-
-For each unmasked position: $\bx_{{\color{#8854c0}\lambda_{\ell+1}}}^i=\bx_{{\color{#8854c0}\lambda_\ell}}^i$.
-
-</li>
-
-</ol>
-
-</li>
-
-<li>
-
-Return the final sequence $\bX_{{\color{#8854c0}\lambda_L}}$ (fully unmasked).
-
-</li>
-
-</ol>
-
-</div>
-
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and effective masked diffusion language models, 2024</a></div>
-
----
-clicks: 0
-id: algorithm-masked-diffusion-language-model-mdlm-3
-class: theorems
----
-
-# Algorithm: Masked Diffusion Language Model (MDLM)
-
-**Note:** Once unmasked, a token stays unmasked. So for a currently masked token:
-
-$$
-\bbP(\bx_{\lambda_{\ell+1}}^i=\be_m\mid\bx_{\lambda_\ell}^i=\be_m)=\frac{\lambda_{\ell+1}}{\lambda_\ell}.
-$$
-
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and effective masked diffusion language models, 2024</a></div>
-
----
-clicks: 3
-id: masked-diffusion-and-any-order-autoregression
-class: theorems
----
-
-# Masked Diffusion and Any-Order Autoregression
-
-Reveal one token at a time, conditioning on all visible tokens.
-
-<div v-click="1">
-
-<code>[M, M, M]</code> → <code>[M, A, M]</code> → <code>[M, A, B]</code> → <code>[C, A, B]</code>
-
-Here <code>M</code> denotes a mask. The generation order is **2 → 3 → 1**.
-
-This is **autoregressive generation in the chosen order**.
-
-</div>
-<div class="block" v-click="2">
-
-## A connection between training objectives
-
-With independent masking and a **time-independent predictor**, the continuous masked-diffusion objective equals the average autoregressive loss over **uniformly random token orders**.
-
-The predictor uses visible tokens and their positions, without a separate time input.
-
-</div>
-<div v-click="3">
-
-Unmasking several tokens independently in one step is a different sampling procedure.
-
-</div>
-
-<div class="source"><a href="https://arxiv.org/abs/2406.03736">Ou J. et al. Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data, 2024</a></div>
-
-<!--
-Narrative: the preceding MDLM Sampling fixes revealed tokens; this slide considers
-one-token updates, reconnects them to autoregressive generation, and states the
-objective equivalence. Next, fix the left-to-right order of whole blocks and
-allow parallel predictions within each block. The letters illustrate a possible
-sample, not an assumed data distribution. Token positions stay fixed; only the
-order of revealing changes.
-
-No proof in the presentation. The equality uses the already introduced objective:
-independent, token-independent masking at rate lambda over the full interval
-(0,1), weight 1/lambda, and a sum of masked-token cross-entropies. Use the same
-clean-token predictor without explicit time conditioning in both objectives.
-The AR objective averages the sum of negative log conditionals over uniformly
-random permutations, each conditional evaluated on the previously revealed
-tokens and their original positions. It is an average of order-specific NLLs,
-not the negative log of the average order-specific probability. Learned
-conditionals need not define the same joint distribution for every order.
-Time independence describes the clean-token predictor, not the schedule-dependent
-unmasking probability or a general discrete score. The result does not identify
-arbitrary parallel, confidence-based, or remasking samplers with serial AR.
-MaskGIT and practical samplers are reserved for the separately agreed discussion.
--->
-
----
-clicks: 0
 id: outline-block-diffusion
 section: "Block Diffusion"
 ---
@@ -1291,7 +1062,7 @@ section: "Block Diffusion"
 
 <div class="course-outline">
 
-<div class="outline-item current"><span>01</span><div>Discrete Diffusion<div class="outline-sub">From Token to Sequence<br>Absorbing Diffusion<br>Continuous Time Formulation<br><strong>Block Diffusion</strong></div></div></div>
+<div class="outline-item current"><span>01</span><div>Discrete Diffusion<div class="outline-sub">From Token to Sequence<br>Absorbing Diffusion<br><strong>Block Diffusion</strong><br>Training and Sampling in Masked Diffusion Language Models</div></div></div>
 
 </div>
 
@@ -1307,7 +1078,7 @@ Can we keep extending a sequence while predicting several tokens in parallel?
 
 <div v-click="1">
 
-Split the $m$ tokens into $B$ consecutive blocks of size $s$. For block $I_b$, the clean prefix is $\bX_0^{<b}$.
+Split $m$ positions into $B$ consecutive blocks $I_b$ of size $s$. The tokens $\bX_0^{I_b}$ follow the clean prefix $\bX_0^{<b}$.
 
 $$
 \pt(\bX_0)=\prod_{b=1}^{B}
@@ -1319,9 +1090,9 @@ $$
 
 <img src="/figs/block-factorization.svg" alt="The same six words grouped into six one-token blocks, two three-token blocks, or one full-sequence block." style="display:block;width:100%;max-width:1060px;margin:12px auto" />
 
-Each box is one factor. At $s=1$ we recover token autoregression. At $s=m$ we recover full-sequence MDLM.
+Each box is one factor. We generate token by token at $s=1$ and denoise the full sequence at $s=m$.
 
-One BD3-LM run on OpenWebText used $B=m/s=64$ blocks of $s=16$ tokens per window ($m=1024$).
+One OpenWebText experiment split each window of $m=1024$ tokens into $B=64$ blocks of $s=16$ tokens.
 
 </div>
 
@@ -1344,35 +1115,41 @@ class: theorems
 
 | Clean prefix | Noisy block | Prediction targets |
 |---|---|---|
-| <code>We flew to</code> | <code>[M] York [M]</code> | <code>New</code> and <code>City</code> |
+| <code>We flew to</code> | <code>[MASK] York [MASK]</code> | <code>New</code> and <code>City</code> |
 
 <div class="block" v-click="1">
 
 ## Training
 
-1. Sample $\bX_0\sim\pd(\bX)$, then draw independent mask rates $\lambda_b\sim U(0,1)$ for all blocks.
-2. Mask tokens in $I_b$ independently at rate $\lambda_b$. With $s=16$ and $\lambda_b=0.5$, expect 8 masks.
-3. Predict the masked tokens from the noisy block and clean prefix. Compute their weighted cross-entropy.
+1. Sample $\bX_0\sim\pd$, then draw a step $t_b\sim\Uniform\{1,\ldots,T\}$ independently for each block.
+2. Mask each token in $I_b$ independently with probability $1-\bar\alpha_{t_b}$.
+3. Update $\btheta$ by SGD on $\cL$.
 
 $$
-\cL=\sum_{b=1}^{B}\frac{1}{\lambda_b}\sum_{i\in I_b}
-[\bx_{\lambda_b}^i=\be_m]\,
+\cL=\operatorname{mean}_{\text{batch}}\!\left[
+\sum_{b=1}^{B}\rho_{t_b}\sum_{i\in I_b}
+[\bx_{t_b}^i=\be_m]\,
 \Bigl[-\log\pt\Bigl(\bx_0^i\mid
 \underbrace{\bX_0^{<b}}_{\text{clean prefix}},
-\underbrace{\bX_{\lambda_b}^{I_b}}_{\text{noisy block}}
-\Bigr)\Bigr].
+\underbrace{\bX_{t_b}^{I_b}}_{\text{noisy block}}
+\Bigr)\Bigr]\right].
 $$
+
+Concatenate the noisy and clean copies ($2m$ tokens) for **one forward pass over all blocks**. The attention mask lets each noisy block see only itself and the preceding clean blocks.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion, 2025, Eq. (8).</a> <a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion, 2025, Sec. 3.2 and Appendix B.3, Eq. (16).</a></div>
 
 <!--
 In this training example, “New” can use “York” on its right and “We flew to”
 on its left. Both masked positions contribute to the sum. Each term uses
 the clean prefix from the data, even when training on many blocks in parallel.
 Future blocks and the clean version of the target block are hidden from its
-denoiser. The formula is one sampled training loss for uniform mask rates.
+denoiser. At masking probability $1/2$, a 16-token block has 8 masks on average.
+Each block uses the same discrete-time loss as a full sequence.
+Sampling one step uniformly averages the $T$ step losses. As in the
+full-sequence training algorithm, the constant factor $T$ is omitted.
 -->
 
 ---
@@ -1387,9 +1164,9 @@ class: theorems
 
 ## Sampling
 
-1. Initialize the prefix with the prompt. Fill the next block with $s$ masks.
-2. Denoise with MDLM given the prefix. Predict masked tokens in parallel and copy visible tokens.
-3. Append the completed block and repeat. Stop at the end-of-sequence token or the length limit.
+1. Place $s$ masks after the prompt. For $t=T,\ldots,1$, predict in parallel from the prefix and noisy block.
+2. Fill masks independently with probability $\rho_t$. Draw tokens from their predictions. Copy visible tokens.
+3. Append the completed block to the prefix. Repeat until the end-of-sequence token or the length limit.
 
 </div>
 
@@ -1409,8 +1186,331 @@ class: theorems
 
 <!--
 “New” and “City” are sampled on the same update. Both predictions use
-the preceding state, [M] York [M]. In the last row, the next block can use
+the preceding state, [MASK] York [MASK]. In the last row, the next block can use
 all six words in “We flew to New York City” as its prefix.
+-->
+
+---
+clicks: 0
+id: outline-4
+section: "Training and Sampling in Masked Diffusion Language Models"
+---
+
+# Outline
+
+<div class="course-outline">
+
+<div class="outline-item current"><span>01</span><div>Discrete Diffusion<div class="outline-sub">From Token to Sequence<br>Absorbing Diffusion<br>Block Diffusion<br><strong>Training and Sampling in Masked Diffusion Language Models</strong></div></div></div>
+
+</div>
+
+---
+clicks: 2
+id: what-does-the-denoiser-need-to-know
+class: theorems
+---
+
+# What Does the Denoiser Need to Know?
+
+Mask each continuation token independently with probability $\lambda$. At step $t$, this **mask rate** is $\lambda_t=1-\bar\alpha_t$.
+
+<div class="columns">
+<div>
+
+| Mask rate | Observed input $\bX_{\mathrm{obs}}$ |
+|---|---|
+| $\lambda_{t_1}=0.2$ | <code>We flew to [MASK] York [MASK]</code> |
+| $\lambda_{t_2}=0.8$ | <code>We flew to [MASK] York [MASK]</code> |
+
+Should the chance of **New** in the first slot change?
+
+</div>
+<div v-click="1">
+
+| Clean continuation after “We flew to” | Count |
+|---|---:|
+| <code>New York City</code> | 60 |
+| <code>North York yesterday</code> | 20 |
+| <code>Los Angeles yesterday</code> | 20 |
+
+</div>
+</div>
+<div v-click="1">
+
+Only the first two phrases contain **York**. From either phrase, the displayed input has probability
+
+$$
+w=\underbrace{\lambda}_{\text{mask 1}}\cdot
+\underbrace{(1-\lambda)}_{\text{keep 2}}\cdot
+\underbrace{\lambda}_{\text{mask 3}}.
+$$
+
+Given this input, **New** has probability $60w/(60w+20w)=3/4$ at both steps.
+The optimal clean-token predictor only needs the visible tokens and their positions.
+
+</div>
+<div class="takeaway" v-click="2">
+
+$$
+\underbrace{\bbP(\bx_0^i=\be_k\mid\bX_{\mathrm{obs}},t)
+=\bbP(\bx_0^i=\be_k\mid\bX_{\mathrm{obs}})}_{\text{denoiser can omit the time embedding}}
+\qquad
+\underbrace{\bbP(\bx_{t-1}^i\ne\be_m\mid\bx_t^i=\be_m)
+=\rho_t}_{\text{sampler uses the schedule at step }t}.
+$$
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2406.03736">Ou J. et al. Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data, 2024, Secs. 3.1–3.2.</a></div>
+
+<!--
+Return to the state just before New and City were filled together in the block
+example. Treat the three words after the fixed prompt as three token positions.
+The masking decisions are independent of the text as well as of one another.
+
+For either compatible clean continuation, the likelihood of this particular
+observation is 0.032 at a mask rate of 0.2 and 0.128 at a rate of 0.8.
+The likelihood changes with the rate but is common to the two continuations
+at each rate. In Bayes' rule this common factor cancels: their posterior
+probabilities are 3/4 and 1/4. The incompatible continuation has probability
+zero. In this corpus only the first continuation starts with New. In general
+sum over all compatible continuations whose first word is New.
+The mask rate is the cumulative probability of being masked at the chosen
+level. In three positions the realized number of masks can be zero, one,
+two or three at either rate in the table.
+
+In the left equality, draw the step $t$ independently of the clean text,
+as in training. Let $\bX_{\mathrm{obs}}=\bX_t$ denote the token array seen
+by the network. The same array can occur at either step in the table.
+
+The discrete training algorithm allowed an optional time input. Independent,
+content-blind masking justifies using the masked sequence alone to predict
+clean tokens. During training the rate controls how inputs are corrupted.
+During sampling the schedule controls the probability of opening each mask.
+If a step opens zero masks, the next step receives the same sequence.
+A time-independent network's token predictions can then be reused with
+the new step's reveal probability.
+-->
+
+---
+clicks: 2
+id: discrete-elbo-revisited
+class: theorems
+---
+
+# How Should We Weight Different Mask Rates?
+
+The mask rate $\lambda_t=1-\bar\alpha_t$ falls during generation. The ELBO weight for each masked token is
+
+$$
+\rho_t=\frac{\beta_t\bar\alpha_{t-1}}{1-\bar\alpha_t}
+=\frac{\bar\alpha_{t-1}-\bar\alpha_t}{1-\bar\alpha_t}
+=\frac{\overbrace{\lambda_t-\lambda_{t-1}}^{\text{interval width }\Delta\lambda_t}}{\lambda_t}.
+$$
+
+<div v-click="1">
+
+Sum the step losses over a grid from $0$ to $1$. Refining any such grid gives the same integration measure $d\lambda/\lambda$.
+
+</div>
+<div class="block" v-click="2">
+
+## Masked diffusion language model (MDLM)
+
+Draw $\bX_0\sim\pd$, $\lambda\sim\Uniform(0,1)$. Mask each token independently with probability $\lambda$ to obtain $\bX_\lambda$.
+
+$$
+\cL_{\mathrm{MDLM}}=
+\bbE_{\bX_0,\,\lambda,\,\bX_\lambda}\!\left[
+\frac{1}{\lambda}\sum_{i:\,\bx_\lambda^i=\be_m}
+\big[-\log\pt(\bx_0^i\mid\bX_\lambda)\big]\right].
+$$
+
+At $\lambda=0.1$, each position is a target with probability $0.1$ and receives weight $10$ when masked.
+
+<div class="takeaway">
+
+Draw one mask rate per training example. To generate, choose decreasing rates from $1$ to $0$.
+
+</div>
+
+The same model can take two steps ($1\to0.3\to0$) or three ($1\to0.6\to0.3\to0$).
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024, Secs. 3.3–3.5.</a></div>
+
+<!--
+Start with the finite-step loss from absorbing diffusion. It sums the clean-token
+cross-entropies over masked positions, multiplied by rho_t. The numerator of
+rho_t is the increase in the probability of being masked since the last grid
+point. This turns the sum over time into a Riemann sum over mask rates.
+
+For any monotone schedule covering the full interval, refining the grid gives
+the same integral for this time-independent predictor. Sampling a uniform mask
+rate gives a Monte Carlo estimate of that integral. The weight multiplies the
+sum over masked positions. The cancellation with the probability of being
+masked is in expectation. Interpret the endpoint at zero by a limit.
+The objective uses the absorbing reverse model that copies visible tokens
+and matches the posterior unmasking probability.
+
+Generation starts with every continuation token masked at $\lambda=1$
+and ends with all tokens filled at $\lambda=0$. Each arrow is one reverse
+step. On the step from $0.6$ to $0.3$, each remaining mask opens with
+probability $1-0.3/0.6=1/2$. The next prediction can use the tokens just revealed.
+-->
+
+---
+clicks: 2
+id: masked-diffusion-and-any-order-autoregression
+class: theorems
+---
+
+# What If We Reveal One Token at a Time?
+
+For <code>New York City</code>, training scores both missing words from <code>[MASK] York [MASK]</code> in one pass. If we fill **City** now, what context will the next pass use to predict **New**?
+
+<div v-click="1">
+
+Draw a uniform permutation $\pi$ of the $m$ positions. With the prompt fixed, reveal **one token per model call**.
+
+| Start | Reveal position 2 | Reveal position 3 | Reveal position 1 |
+|---|---|---|---|
+| <code>[MASK] [MASK] [MASK]</code> | <code>[MASK] York [MASK]</code> | <code>[MASK] York City</code> | <code>New York City</code> |
+
+This is autoregression in the order $2\to3\to1$. When predicting **New**, the model already sees **York City**.
+
+</div>
+<div class="block" v-click="2">
+
+## A connection between training objectives
+
+With independent masking and a **time-independent predictor**, the continuous masked-diffusion objective equals the average autoregressive loss over **uniformly random token orders**.
+
+$$
+\cL_{\mathrm{MDLM}}=
+\bbE_{\bX_0,\,\pi}\sum_{j=1}^{m}
+\big[-\log\pt(\bx_0^{\pi_j}\mid\bX_0^{\pi_{<j}})\big].
+$$
+
+$\bX_0^{\pi_{<j}}$ contains the tokens revealed before step $j$ together with their original positions.
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2406.03736">Ou J. et al. Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data, 2024, Sec. 3.3.</a></div>
+
+<!--
+Relate the random order to any-order ImageGPT. The predictor sees the revealed
+values at their original positions. A fixed prompt is extra context throughout.
+Both orders $2\to3\to1$ and $2\to1\to3$ visit the input with only York
+visible. Training scores both missing words from that input. During generation,
+accepting one word changes the context for predicting the other.
+
+For a two-token check, follow one target position. Both positions are masked
+with probability lambda squared. With the weight 1/lambda, its prediction
+from empty context has coefficient $\int_0^1\lambda\,d\lambda=1/2$.
+Only the target is masked with probability lambda times (1-lambda). Its
+prediction given the other token has coefficient $\int_0^1(1-\lambda)\,d\lambda=1/2$.
+These are exactly the probabilities of predicting that token first or second
+in a uniformly random order. The equality averages losses for the same
+time-independent predictor. Parallel updates and confidence-based selection
+use other sampling rules.
+-->
+
+---
+clicks: 2
+id: algorithm-masked-diffusion-language-model-mdlm-2
+class: theorems
+---
+
+# How Many Masks Does One Step Reveal?
+
+Choose a reverse step from mask rate $\lambda$ to $\lambda'$, with $0\leq\lambda'<\lambda\leq1$.
+On a forward absorbing trajectory, a token masked at $\lambda'$ is also masked at $\lambda$.
+
+<div v-click="1">
+
+$$
+\underbrace{\bbP(\bx_{\lambda'}^i=\be_m\mid\bx_\lambda^i=\be_m)}_{\text{stay masked}}
+=\frac{\lambda'}{\lambda},
+\qquad
+\underbrace{\bbP(\bx_{\lambda'}^i\ne\be_m\mid\bx_\lambda^i=\be_m)}_{\text{reveal}}
+=1-\frac{\lambda'}{\lambda}.
+$$
+
+At $0.6\to0.3$, each mask in <code>[MASK] York [MASK]</code> opens independently with probability $1/2$.
+We expect **one** reveal. A single pass can reveal zero, one or both tokens.
+
+</div>
+<div v-click="2">
+
+| Sampling decision | Input used to predict the last word |
+|---|---|
+| Reveal **New** and **City** together | <code>We flew to [MASK] York [MASK]</code> |
+| Reveal **New**, then predict again | <code>We flew to New York [MASK]</code> |
+
+<div class="takeaway">
+
+A coarser grid saves model calls by drawing more tokens per pass from the same context.
+
+</div>
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024, Sec. 4.</a></div>
+
+<!--
+A mask at the smaller rate is one of the masks at the larger rate. Their
+probabilities are lambda' and lambda, which gives the conditional ratio.
+The sampler copies every visible token. When a mask opens, it draws a
+clean token from the corresponding distribution predicted on this pass.
+Two independent fair reveal decisions give probabilities 1/4, 1/2 and 1/4
+for zero, one and two reveals. Recall the AA/BB example: drawing both
+positions independently gave probability 1/2 to pairs absent from the data.
+-->
+
+---
+clicks: 2
+id: llada-confidence-based-unmasking
+class: theorems
+---
+
+# Which Masked Position Should We Fill Next?
+
+The denoiser sees <code>We flew to [MASK] York [MASK]</code>. Suppose this step must fill **one** position.
+
+| Masked position | Candidate | Model probability (illustrative) |
+|---|---|---|
+| Before <code>York</code> | <code>New</code> | 0.94 |
+| After <code>York</code> | <code>City</code> | 0.55 |
+
+<div v-click="1">
+
+A random choice gives each position probability $1/2$. **Low-confidence remasking** keeps the more confident candidate, **New**. The next pass predicts the last word from <code>We flew to New York [MASK]</code>.
+
+</div>
+<div class="block" v-click="2">
+
+## Does the choice of position matter?
+
+LLaDA-8B Base, a masked diffusion language model, generated 256 tokens in 256 steps with each rule.
+
+| Position selection | GSM8K accuracy |
+|---|---:|
+| Random | 21.3% |
+| Confidence-based | **70.0%** |
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2502.09992">Nie S. et al. Large Language Diffusion Models, 2025, Sec. 2.4 and Appendix B.4, Table 9.</a></div>
+
+<!--
+The probability beside each candidate is the model's probability of that token
+at that position. The example uses a fixed quota so that the two policies
+differ only in which slot is filled. LLaDA keeps accepted tokens and leaves
+low-confidence proposals masked for a fresh prediction on the next pass.
+The toy scores above are illustrative. The GSM8K accuracies below come from
+the same checkpoint and step budget in Table 9. They illustrate the effect
+of the decoder's choice of positions in that experiment.
 -->
 
 ---
@@ -1423,5 +1523,7 @@ class: summary
 
 - For sequences, the forward process factorizes over tokens. The reverse model uses the whole corrupted sequence to predict the tokens at step $t-1$ in parallel.
 - With a reverse model that copies visible tokens and matches the unmasking probability, the absorbing ELBO weights the cross-entropy for each masked position's original token by $\rho_t$.
-- MDLM reveals tokens in stages to capture dependencies that independent one-step sampling can miss even with correct marginals. Masked block diffusion generates blocks from left to right and uses the completed prefix at every denoising step.
+- Masked block diffusion generates blocks from left to right and uses the completed prefix at every denoising step.
+- For $\lambda\sim\Uniform(0,1)$, MDLM weights the sum of masked-token cross-entropies by $1/\lambda$.
 - With independent masking and a time-independent predictor, the continuous masked-diffusion objective equals the average AR loss over uniformly random token orders.
+- On a step from $\lambda$ to $\lambda'<\lambda$, the absorbing sampler reveals each mask with probability $1-\lambda'/\lambda$. LLaDA uses confidence to choose which positions to fill next.

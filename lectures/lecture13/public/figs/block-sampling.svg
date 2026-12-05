@@ -15,11 +15,11 @@
   <line x1="362.66666666666663" y1="47" x2="362.66666666666663" y2="75" stroke="#c8dcdd" stroke-width="1" />
   <text x="407.33333333333337" y="69" font-size="23" font-weight="400" text-anchor="middle" fill="#17324d">to</text>
   <rect x="479" y="38" width="268" height="46" rx="7" fill="#f7f2fb" stroke="#7848a8" stroke-width="1.75" />
-  <text x="523.6666666666666" y="69" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[M]</text>
+  <text x="523.6666666666666" y="69" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[MASK]</text>
   <line x1="568.3333333333334" y1="47" x2="568.3333333333334" y2="75" stroke="#d9d1e3" stroke-width="1" />
-  <text x="613.0" y="69" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[M]</text>
+  <text x="613.0" y="69" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[MASK]</text>
   <line x1="657.6666666666666" y1="47" x2="657.6666666666666" y2="75" stroke="#d9d1e3" stroke-width="1" />
-  <text x="702.3333333333334" y="69" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[M]</text>
+  <text x="702.3333333333334" y="69" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[MASK]</text>
   <line x1="893" y1="62" x2="922" y2="62" stroke="#bccad2" stroke-width="2" stroke-linecap="round" />
   <text x="8" y="125" font-size="21" font-weight="400" text-anchor="start" fill="#17324d">Denoise</text>
   <rect x="184" y="93" width="268" height="46" rx="7" fill="#eaf5f4" stroke="#80b2b5" stroke-width="1.75" />
@@ -29,11 +29,11 @@
   <line x1="362.66666666666663" y1="102" x2="362.66666666666663" y2="130" stroke="#c8dcdd" stroke-width="1" />
   <text x="407.33333333333337" y="124" font-size="23" font-weight="400" text-anchor="middle" fill="#17324d">to</text>
   <rect x="479" y="93" width="268" height="46" rx="7" fill="#f7f2fb" stroke="#7848a8" stroke-width="1.75" />
-  <text x="523.6666666666666" y="124" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[M]</text>
+  <text x="523.6666666666666" y="124" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[MASK]</text>
   <line x1="568.3333333333334" y1="102" x2="568.3333333333334" y2="130" stroke="#d9d1e3" stroke-width="1" />
   <text x="613.0" y="124" font-size="23" font-weight="700" text-anchor="middle" fill="#17324d">York</text>
   <line x1="657.6666666666666" y1="102" x2="657.6666666666666" y2="130" stroke="#d9d1e3" stroke-width="1" />
-  <text x="702.3333333333334" y="124" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[M]</text>
+  <text x="702.3333333333334" y="124" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[MASK]</text>
   <line x1="893" y1="117" x2="922" y2="117" stroke="#bccad2" stroke-width="2" stroke-linecap="round" />
   <text x="8" y="180" font-size="21" font-weight="400" text-anchor="start" fill="#17324d">Denoise</text>
   <rect x="184" y="148" width="268" height="46" rx="7" fill="#eaf5f4" stroke="#80b2b5" stroke-width="1.75" />
@@ -63,15 +63,15 @@
   <line x1="657.6666666666666" y1="212" x2="657.6666666666666" y2="240" stroke="#c8dcdd" stroke-width="1" />
   <text x="702.3333333333334" y="234" font-size="23" font-weight="400" text-anchor="middle" fill="#17324d">City</text>
   <rect x="774" y="203" width="268" height="46" rx="7" fill="#f7f2fb" stroke="#7848a8" stroke-width="1.75" />
-  <text x="818.6666666666666" y="234" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[M]</text>
+  <text x="818.6666666666666" y="234" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[MASK]</text>
   <line x1="863.3333333333334" y1="212" x2="863.3333333333334" y2="240" stroke="#d9d1e3" stroke-width="1" />
-  <text x="908.0" y="234" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[M]</text>
+  <text x="908.0" y="234" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[MASK]</text>
   <line x1="952.6666666666666" y1="212" x2="952.6666666666666" y2="240" stroke="#d9d1e3" stroke-width="1" />
-  <text x="997.3333333333334" y="234" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[M]</text>
+  <text x="997.3333333333334" y="234" font-size="23" font-weight="400" text-anchor="middle" fill="#52697a">[MASK]</text>
   <line x1="8" y1="265" x2="1042" y2="265" stroke="#dce5eb" stroke-width="1" />
   <rect x="184" y="280" width="22" height="15" rx="3" fill="#eaf5f4" stroke="#80b2b5" stroke-width="1.8" />
   <text x="216" y="294" font-size="19" font-weight="400" text-anchor="start" fill="#17324d">Fixed prefix</text>
   <rect x="479" y="280" width="22" height="15" rx="3" fill="#f7f2fb" stroke="#7848a8" stroke-width="1.8" />
   <text x="511" y="294" font-size="19" font-weight="400" text-anchor="start" fill="#17324d">Current block</text>
-  <text x="774" y="294" font-size="19" font-weight="400" text-anchor="start" fill="#52697a">[M] = mask</text>
+  <text x="774" y="294" font-size="19" font-weight="400" text-anchor="start" fill="#52697a">[MASK] = masked token</text>
 </svg>

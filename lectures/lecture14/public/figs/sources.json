@@ -3,5 +3,35 @@
     "source": "https://arxiv.org/abs/2112.07804",
     "description": "Generative learning trilemma diagram from Xiao, Kreis, and Vahdat (2021) comparing sampling speed, sample quality, and mode coverage.",
     "sha256": "403c0b39d0c5e20b86dbb7b04142dfe3dfe62a19353ebe3515a0c13d337ebf5c"
+  },
+  "flows_how2.png": {
+    "source": "https://arxiv.org/abs/1605.08803",
+    "description": "Real NVP maps two half-moons to Gaussian latent coordinates and maps fresh Gaussian draws back into data space.",
+    "sha256": "c2856c40b96c04210c70a2bc3116500b5ee7423bc92e118e9aadeea386f9c476"
+  },
+  "vqvae.png": {
+    "source": "https://arxiv.org/abs/1711.00937",
+    "description": "VQ-VAE encoder, nearest-code lookup and decoder from van den Oord et al., Figure 1.",
+    "sha256": "1fc8167579f810d85e2e87a16057cce63fa1bd9b9e1d2670c1d4831687234e89"
+  },
+  "multi_scale.jpg": {
+    "source": "https://yang-song.net/blog/2021/score/",
+    "description": "Gaussian perturbations of a two-mode data distribution at increasing noise scales, from Yang Song’s score-model tutorial.",
+    "sha256": "051e1a8e3a1a1f678acfded26bfec1abb9b285fdca1d3a080fa5f249f95028e0"
+  },
+  "cnf_flow.png": {
+    "source": "https://arxiv.org/abs/1810.01367",
+    "description": "FFJORD figure showing continuous trajectories connecting the initial and final densities.",
+    "sha256": "2485f9b7208f4834e0fd62f1bf6af7cf72fb606fd94887e5e20901bd022f0137"
+  },
+  "probability_flow.png": {
+    "source": "https://arxiv.org/abs/2011.13456",
+    "description": "Stochastic trajectories and probability flow ODE trajectories over the same evolving densities, from Song et al.",
+    "sha256": "1870e962ba3ca79c400a47af581a4e9a0692878653e7f23eca4bf4e9f535c8ad"
+  },
+  "block-factorization.svg": {
+    "source": "https://arxiv.org/abs/2503.09573",
+    "description": "Original course illustration of the block factorization in Eq. (4). The same six words are grouped into blocks of one, three, or six tokens.",
+    "sha256": "c022c153b6a62e95aa920624250034e793aacf9a5b755ab8d909ffd7eaf5aea7"
   }
 }

@@ -36,6 +36,8 @@ in `public/figs/sources.json`. Resources and fonts must work without network acc
 
 - **Build on what the audience already knows.** Introduce a method through
   the problem it solves. Return to that problem when the result answers it.
+  When an unfamiliar model serves as an example, title the slide with the
+  question students can already ask and introduce the model in the example.
   When continuing a derivation, start from the equation in the form students
   actually saw and show the change of form. Describe each step using terms
   already defined for the audience. In a plan, name what will be chosen,
@@ -44,6 +46,8 @@ in `public/figs/sources.json`. Resources and fonts must work without network acc
   students can follow with the tools introduced so far. When proposing or
   reviewing a new slide, identify what leads into it, the step it contributes
   and what follows. Check the neighbors across Outline transitions too.
+  When moving a topic earlier, rewrite its formulas, algorithm steps and
+  figure labels using the notation and methods students have seen by then.
 - **Make the reasoning readable aloud.** Keep the precise statement and its
   assumptions visible. Group equations by mathematical operation and explain
   the step a student would otherwise have to guess. When a question,
@@ -76,13 +80,17 @@ in `public/figs/sources.json`. Resources and fonts must work without network acc
   can often fit beside the method it qualifies. In a Recap, select the exact
   results students need to recall. Build the Summary around the lecture's main
   ideas and the steps that connect them. Use formulas or examples to make those
-  steps concrete.
+  steps concrete. In a course overview, return to the original modeling
+  problem. Give students a recognizable result for each major method,
+  show how the methods connect, and close with one idea they can carry
+  across the course.
 
 ## Course structure and terminology
 
 - Lecture content is English. Refer to earlier concepts by topic, not lecture number.
 - Place a topic where its prerequisites are available and its result will be used.
-- Outline slides contain only the agenda, never definitions or teaching content.
+- Place the full Outline immediately after the Recap, before any setup slides.
+  Keep all Outline slides limited to the agenda.
 - Root `README.md` is the schedule: Materials bullets mirror ordered sections and
   subsections. Update it with section changes, preserving dates and publication
   comment wrappers. The Slidev README is the source/PDF catalog.
@@ -91,11 +99,12 @@ in `public/figs/sources.json`. Resources and fonts must work without network acc
 
 ## Moving topics between lectures
 
-A requested topic move includes the necessary dependent Recap, Summary, Outline,
-README and artifact updates, unless the user limits the scope. Apply the
+A requested topic move includes the necessary dependent Recap, Summary, Outline
+and README edits unless the user limits the scope. Apply the
 [topic-transfer procedure](.agents/skills/recap-sync/references/topic-transfer.md)
-before declaring completion, not only before a commit or push. Track the disposition
-of removed recap material; repeated formulas alone do not establish coverage.
+to the affected sources in the same edit. Track where each removed recap item
+went and verify coverage of its statements, assumptions and formulas. Follow
+the [validation schedule](#validation-and-presentation) for preview and PDF export.
 
 ## Shared visual style and reveals
 
@@ -119,6 +128,8 @@ Use canonical block titles `Training` and `Sampling`, with optional algorithm
 names in parentheses, not Procedure/Inference or model names. Use ordered steps,
 even for two items. Each step uses an imperative verb and final period: Sample,
 Compute, Solve, Update, Denoise, Reparametrize, Predict, Initialize, Return.
+When a Training step has a displayed formula, use the list to name the action
+and specify any choices the formula leaves implicit.
 Separate independent samples with a comma. Use `\cL` for batch loss and `\btheta`
 (or `\bphi, \btheta`) for parameters; preserve full ELBO and DDPM simple-loss names.
 Reveal each algorithm as a whole block, with a pause between Training and Sampling.
@@ -147,25 +158,27 @@ Refer unresolved choices of emphasis to the author.
 
 ## Validation and presentation
 
-Treat successive small edits to one lecture as one session across messages.
-For a wording fix, reread the changed passage in context. When a change can
-affect rendering (math, layout, figures or reveals), reuse the lecture’s Slidev
-dev server and inspect the affected slide and click states after hot reload.
-Resolve preview errors in the same iteration. Use `npm run check -- N` for
-changes to slide metadata, sections, asset references or shared macros. Test
-changed demo logic with its own tests. For shared changes, check the lectures
-that use the affected theme, component or macro.
+Use the fast Slidev preview for every lecture edit, including a single wording
+fix. Reuse the lecture’s dev server or start it from `lectures/` with
+`npm run dev -- N`. After Slidev compiles the change, inspect the affected
+slides in context and check the relevant click states. For a shared theme,
+component or macro edit, preview representative slides in each affected lecture.
+Run `npm run check -- N` for changes to slide metadata, sections, asset
+references or shared macros. Run the relevant demo tests when demo logic changes.
 
-If the author asks for a PDF mid-session, run `npm run export -- N` and inspect
-the edited pages. When the author finishes the series, requests a final build,
-or asks to commit or push lecture changes, validate the accumulated edits once
-per affected lecture. `npm run finalize -- N` covers the source check, demo
-tests, web build and fully revealed PDF. If some stages already passed for the
-same inputs, run just the outstanding stages. Review all pages of the final
-PDF, dense pages at full size, and the affected browser states. Apply the
-semantic and artifact checks in `.codex/project-context.md` before commit and
-push. Regenerate PDFs when their inputs change the rendered lecture. Follow
-the [Slidev README](lectures/README.md) for server handling and build/export order.
+Run the full build only before committing or pushing lecture changes. Validate
+the accumulated edits for each affected lecture, including outgoing commits
+before a push. `npm run finalize -- N` runs the source check, demo tests, web
+build and fully revealed PDF export. Review every PDF page, dense pages at
+full size, and the affected browser states. Apply the semantic and artifact
+checks in `.codex/project-context.md`. Reuse a completed stage when its inputs
+and artifacts match the revision being committed or pushed. If the author
+explicitly requests a PDF during editing, run `npm run export -- N` and
+inspect the edited pages. Follow the [Slidev README](lectures/README.md) for
+server handling and build/export order.
+
+Report a preview, check or build failure when it occurs. Identify the lecture
+and the failing slide or command, and resolve it before completing that step.
 
 Keep the shared pen panel and room for annotations. Drawings belong to logical
 slides and preserve coordinates through reveals/navigation; exclude them from PDFs.

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1060" height="244" viewBox="0 0 1060 244" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
   <title id="title">The same six positions, grouped into different conditional distributions</title>
-  <desc id="desc">With block size one, each word is a separate conditional. With block size three, We flew to and New York City form two blocks. Full-sequence MDLM models all six positions in one block. Each outline marks one factor in the chain rule.</desc>
+  <desc id="desc">With block size one, each word is a separate conditional. With block size three, We flew to and New York City form two blocks. With block size six, the model denoises the whole sequence as one block. Each outline marks one factor in the chain rule.</desc>
   <metadata>Original course illustration with example token states. Model reference: M. Arriola et al., Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models, ICLR 2025. https://arxiv.org/abs/2503.09573</metadata>
   <rect width="1060" height="244" fill="white" />
   <text x="8" y="33" font-size="22" font-weight="700" text-anchor="start" fill="#17324d">Token autoregression</text>
@@ -38,7 +38,7 @@
   <text x="846" y="125" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">York</text>
   <line x1="910" y1="102" x2="910" y2="132" stroke="#c2d7d9" stroke-width="1" />
   <text x="974" y="125" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">City</text>
-  <text x="8" y="191" font-size="22" font-weight="700" text-anchor="start" fill="#17324d">Full-sequence MDLM</text>
+  <text x="8" y="191" font-size="22" font-weight="700" text-anchor="start" fill="#17324d">Full-sequence diffusion</text>
   <text x="8" y="215" font-size="20" font-weight="400" text-anchor="start" fill="#52697a">s = m = 6</text>
   <rect x="282" y="168" width="744" height="56" rx="7" fill="#f7fafb" stroke="#96aab6" stroke-width="1.5" />
   <text x="334" y="204" font-size="24" font-weight="400" text-anchor="middle" fill="#17324d">We</text>
