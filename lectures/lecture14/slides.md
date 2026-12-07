@@ -37,102 +37,6 @@ Roman Isachenko
 
 ---
 clicks: 0
-id: recap-discrete-diffusion-lecture-12
-class: theorems
----
-
-# Recap: Discrete Diffusion (Lecture 12)
-
-<div class="block">
-
-## ELBO
-
-$$
-\begin{aligned}
-\cL_{\bphi,\btheta}(\bx)
-&={\color{olive}\bbE_{q(\bx_1|\bx_0)}\log\pt(\bx_0|\bx_1)}
--{\color{#8854c0}\KL\bigl(q(\bx_T|\bx_0)\|p(\bx_T)\bigr)}\\
-&\quad-{\color{teal}\sum_{t=2}^T\underbrace{\bbE_{q(\bx_t|\bx_0)}\KL\bigl(q(\bx_{t-1}|\bx_t,\bx_0)\|\pt(\bx_{t-1}|\bx_t)\bigr)}_{\cL_t}}
-\end{aligned}
-$$
-
-</div>
-
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al., Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
-
----
-clicks: 0
-id: recap-discrete-diffusion-lecture-12-2
-class: theorems
----
-
-# Recap: Discrete Diffusion (Lecture 12)
-
-<div class="block">
-
-## Discrete conditioned reverse distribution
-
-$$
-q(\bx_{t-1}|\bx_t,\bx_0)
-=\Cat\left(\frac{\bQ_t^\top\bx_t\odot\bQ_{1:t-1}\bx_0}{\bx_t^{\top}\bQ_{1:t}\bx_0}\right).
-$$
-
-</div>
-
-- Both $q(\bx_{t-1}|\bx_t,\bx_0)$ and $q(\bx_t|\bx_0)$ are known analytically from the forward process.
-- The reverse process $\pt(\bx_{t-1}|\bx_t)$ is a learned categorical distribution:
-
-$$
-\pt(\bx_{t-1}|\bx_t)=\Cat\bigl(\bpi_{\btheta}(\bx_t,t)\bigr).
-$$
-
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al., Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
-
----
-clicks: 0
-id: recap-discrete-diffusion-lecture-12-3
-class: theorems
----
-
-# Recap: Discrete Diffusion (Lecture 12)
-
-<div class="block">
-
-## ELBO term
-
-$$
-\cL_t=\bbE_{q(\bx_t|\bx_0)}\KL\bigl(q(\bx_{t-1}|\bx_t,\bx_0)\,\|\,\pt(\bx_{t-1}|\bx_t)\bigr).
-$$
-
-</div>
-<div class="block">
-
-## Categorical KL
-
-$$
-\KL\bigl(\Cat(\bq)\,\|\,\Cat(\bp)\bigr)=\sum_{k=1}^Kq_k\log\frac{q_k}{p_k}=\Ent(\bq,\bp)-\Ent(\bq).
-$$
-
-- $\Ent\bigl(q(\bx_{t-1}|\bx_t,\bx_0)\bigr)$ is a constant w.r.t. $\btheta$.
-- $\Ent(\bq,\bp)=-\sum_kq_k\log p_k$ is a **cross-entropy loss**.
-
-</div>
-
-$$
-\cL_t=\bbE_{q(\bx_t|\bx_0)}\Ent\Bigl(q(\bx_{t-1}|\bx_t,\bx_0),\,\pt(\bx_{t-1}|\bx_t)\Bigr)+\text{const},
-\qquad t=2,\ldots,T.
-$$
-
-<div class="takeaway">
-
-In discrete diffusion, $\cL_t$ is the **expected cross-entropy** between the forward posterior and the reverse model's prediction for the token at step $t-1$, plus a constant independent of $\btheta$.
-
-</div>
-
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al., Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
-
----
-clicks: 0
 id: recap-of-previous-lecture-9
 class: theorems
 ---
@@ -149,11 +53,11 @@ $$
 
 Column $\bx_t^i$ is the one-hot vector for the token at position $i$ in a sequence of length $m$.
 
+We assume that tokens take independent Markov steps given $\bX_{t-1}$ and that all positions share $\bQ_t$.
+
 $$
 q(\bX_t|\bX_{t-1})=\prod_{i=1}^m q(\bx_t^i|\bx_{t-1}^i)=\Cat(\bQ_t\bX_{t-1})
 $$
-
-- We assume that tokens take independent Markov steps given $\bX_{t-1}$ and that all positions share $\bQ_t$.
 
 </div>
 
@@ -166,6 +70,8 @@ $$
 q(\bX_{t-1}|\bX_t,\bX_0)=\prod_{i=1}^m q(\bx_{t-1}^i|\bx_t^i,\bx_0^i).
 $$
 
+Both $q(\bX_t|\bX_0)$ and $q(\bX_{t-1}|\bX_t,\bX_0)$ factorize over positions.
+
 </div>
 
 <div>
@@ -176,12 +82,60 @@ $$
 \pt(\bX_{t-1}|\bX_t)=\prod_{i=1}^m\pt(\bx_{t-1}^i|{\color{#8854c0}\bX_t}).
 $$
 
-- Each factor $\pt(\bx_{t-1}^i|{\color{#8854c0}\bX_t})$ conditions on the entire noisy sequence ${\color{#8854c0}\bX_t}$.
+Each factor $\pt(\bx_{t-1}^i|{\color{#8854c0}\bX_t})$ conditions on the entire noisy sequence ${\color{#8854c0}\bX_t}$.
 
 </div>
 </div>
 
 <div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
+
+---
+clicks: 0
+id: recap-absorbing-diffusion
+class: theorems
+---
+
+# Recap of Previous Lecture
+
+<div class="block">
+
+## Absorbing Diffusion: Forward Process
+
+$$
+\begin{aligned}
+\bQ_t&=(1-\beta_t)\bI+\beta_t\be_m\bone^\top,\qquad\bar\alpha_t=\prod_{s=1}^t(1-\beta_s),\\
+\bQ_{1:t}&=\bar\alpha_t\bI+(1-\bar\alpha_t)\be_m\bone^\top.
+\end{aligned}
+$$
+
+Each position is either still clean or already masked:
+
+$$
+q(\bx_t|\bx_0)=\bar\alpha_t[\bx_t=\bx_0]+(1-\bar\alpha_t)[\bx_t=\be_m]
+$$
+
+</div>
+
+<div class="block">
+
+## Conditioned reverse distribution
+
+Given $\bx_t=\be_m$, the probability that the first mask occurred at step $t$ is
+
+$$
+\rho_t
+=\frac{\bbP(\text{first masked at }t)}{\bbP(\text{masked by }t)}
+=\frac{\beta_t\bar\alpha_{t-1}}{1-\bar\alpha_t}.
+$$
+
+$$
+q(\bx_{t-1}|\bx_t,\bx_0)
+=\Cat\bigl(\rho_t\,\bx_0+(1-\rho_t)\,\bx_t\bigr).
+$$
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin et al. Structured denoising diffusion models, 2021.</a> <a href="https://arxiv.org/abs/2406.07524">Sahoo et al. Simple and effective masked diffusion language models, 2024.</a></div>
 
 ---
 clicks: 0
@@ -208,13 +162,6 @@ $$
 
 ## Masked-token loss from the ELBO
 
-At $t-1$, a fraction $\bar\alpha_{t-1}$ of tokens are still clean. Step $t$ masks a fraction $\beta_t$ of them.
-
-Given $\bx_t=\be_m$, the probability that the first mask occurred at step $t$ is
-$\displaystyle \rho_t=\frac{\beta_t\bar\alpha_{t-1}}{1-\bar\alpha_t}$.
-
-The network uses the entire noisy sequence $\bX_t$ to predict a distribution over non-mask tokens.
-
 With a reverse model that copies visible tokens and matches the unmasking probability, the absorbing ELBO weights the cross-entropy for each masked position's original token by $\rho_t$.
 
 $$
@@ -223,9 +170,45 @@ $$
 \right].
 $$
 
+Training estimates this expectation with one draw of $\bX_t$.
+
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured denoising diffusion models in discrete state-spaces, 2021.</a> <a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and effective masked diffusion language models, 2024</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin et al. Structured denoising diffusion models, 2021, Appendix A.3.</a> <a href="https://arxiv.org/abs/2406.07524">Sahoo et al. Simple and effective masked diffusion language models, 2024.</a></div>
+
+---
+clicks: 0
+id: recap-block-diffusion
+class: theorems
+---
+
+# Recap of Previous Lecture
+
+<div class="block">
+
+## Autoregression over Blocks
+
+Split $m$ positions into $B$ consecutive blocks $I_b$ of size $s$. The tokens $\bX_0^{I_b}$ follow the clean prefix $\bX_0^{<b}$.
+
+$$
+\pt(\bX_0)=\prod_{b=1}^{B}
+\underbrace{\pt\bigl(\bX_0^{I_b}\mid\bX_0^{<b}\bigr)}_{\text{masked diffusion within block }b}
+$$
+
+We generate token by token at $s=1$ and denoise the full sequence at $s=m$.
+
+</div>
+<div class="block">
+
+## Sampling
+
+1. Place $s$ masks after the prompt. For $t=T,\ldots,1$, predict in parallel from the prefix and noisy block.
+2. Fill masks independently with probability $\rho_t$. Draw tokens from their predictions. Copy visible tokens.
+3. Append the completed block to the prefix. Repeat until the end-of-sequence token or the length limit.
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion, 2025, Algorithm 2.</a></div>
 
 ---
 clicks: 0
@@ -267,13 +250,11 @@ $\bX_0^{\pi_{<j}}$ contains the tokens revealed before step $j$ together with th
 
 </div>
 
-On a step from $\lambda$ to $\lambda'<\lambda$, the absorbing sampler reveals each mask with probability $1-\lambda'/\lambda$. LLaDA uses confidence to choose which positions to fill next.
-
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024, Secs. 3.3–3.5.</a> <a href="https://arxiv.org/abs/2406.03736">Ou J. et al. Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data, 2024, Secs. 3.1, 3.3.</a> <a href="https://arxiv.org/abs/2502.09992">Nie S. et al. Large Language Diffusion Models, 2025, Sec. 2.4 and Appendix B.4, Table 9.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024, Secs. 3.3–3.5.</a> <a href="https://arxiv.org/abs/2406.03736">Ou J. et al. Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data, 2024, Secs. 3.1–3.3.</a></div>
 
 ---
 clicks: 0
-id: recap-block-diffusion
+id: recap-mdlm-sampling
 class: theorems
 ---
 
@@ -281,27 +262,40 @@ class: theorems
 
 <div class="block">
 
-## Autoregression over Blocks
+## How Many Masks Does One Step Reveal?
 
-Split $m$ positions into $B$ consecutive blocks $I_b$ of size $s$. The tokens $\bX_0^{I_b}$ follow the clean prefix $\bX_0^{<b}$.
+Choose a reverse step from mask rate $\lambda$ to $\lambda'$, with $0\leq\lambda'<\lambda\leq1$.
 
 $$
-\pt(\bX_0)=\prod_{b=1}^{B}
-\underbrace{\pt\bigl(\bX_0^{I_b}\mid\bX_0^{<b}\bigr)}_{\text{masked diffusion within block }b}
+\underbrace{\bbP(\bx_{\lambda'}^i=\be_m\mid\bx_\lambda^i=\be_m)}_{\text{stay masked}}
+=\frac{\lambda'}{\lambda},
+\qquad
+\underbrace{\bbP(\bx_{\lambda'}^i\ne\be_m\mid\bx_\lambda^i=\be_m)}_{\text{reveal}}
+=1-\frac{\lambda'}{\lambda}.
 $$
+
+A coarser grid saves model calls by drawing more tokens per pass from the same context.
 
 </div>
+
 <div class="block">
 
-## Sampling
+## Which Masked Position Should We Fill Next?
 
-1. Place $s$ masks after the prompt. For $t=T,\ldots,1$, predict in parallel from the prefix and noisy block.
-2. Fill masks independently with probability $\rho_t$. Draw tokens from their predictions. Copy visible tokens.
-3. Append the completed block to the prefix. Repeat until the end-of-sequence token or the length limit.
+LLaDA uses confidence to choose which positions to fill next.
+
+The denoiser sees <code>We flew to [MASK] York [MASK]</code>. Suppose this step must fill **one** position.
+
+| Masked position | Candidate | Model probability (illustrative) |
+|---|---|---|
+| Before <code>York</code> | <code>New</code> | 0.94 |
+| After <code>York</code> | <code>City</code> | 0.55 |
+
+A random choice gives each position probability $1/2$. **Low-confidence remasking** keeps the more confident candidate, **New**. The next pass predicts the last word from <code>We flew to New York [MASK]</code>.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models, 2025.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024, Sec. 4.</a> <a href="https://arxiv.org/abs/2502.09992">Nie S. et al. Large Language Diffusion Models, 2025, Sec. 2.4 and Appendix B.4, Table 9.</a></div>
 
 ---
 clicks: 0
@@ -312,9 +306,23 @@ id: outline
 
 <div class="course-outline">
 
-<div class="outline-item"><span>01</span><div>Consistency Models</div></div>
-<div class="outline-item"><span>02</span><div>Distribution Matching Distillation</div></div>
-<div class="outline-item"><span>03</span><div>Course Overview</div></div>
+<div class="outline-item"><span>01</span><div>Diffusion Model Distillation<div class="outline-sub">Consistency Models<br>Distribution Matching Distillation</div></div></div>
+<div class="outline-item"><span>02</span><div>Course Overview</div></div>
+
+</div>
+
+---
+clicks: 0
+id: outline-diffusion-model-distillation
+section: "Diffusion Model Distillation"
+---
+
+# Outline
+
+<div class="course-outline">
+
+<div class="outline-item current"><span>01</span><div>Diffusion Model Distillation<div class="outline-sub">Consistency Models<br>Distribution Matching Distillation</div></div></div>
+<div class="outline-item"><span>02</span><div>Course Overview</div></div>
 
 </div>
 
@@ -324,36 +332,46 @@ id: setup-where-pf-ode-solvers-floor
 class: theorems
 ---
 
-# Setup: where PF-ODE solvers floor
+# The cost of sampling with the probability flow ODE
 
-<div class="block">
+Forward diffusion $d\bx=\bff(\bx,t)\,dt+g(t)\,d\bw$ gradually transforms data ($p_0=\pd$) into noise ($p_T$).
 
-## Recall: probability flow ODE
+<div class="block" v-click="1">
+
+## From noise back to data with the probability flow ODE
 
 $$
-d\bx=\left[\bff(\bx,t)-\tfrac12g^2(t)\,\bs(\bx,t)\right]dt,\quad\bs(\bx,t)=\nabla_{\bx}\log p_t(\bx).
+d\bx=\left[\bff(\bx,t)-\tfrac12 g^2(t)\,\bs(\bx,t)\right]dt,
+\qquad \bs(\bx,t)=\nabla_{\bx}\log p_t(\bx).
 $$
+
+With the exact score, this deterministic flow has the same density $p_t$ as the diffusion at every time. Draw $\bx_T\sim p_T$ and solve backward to obtain $\bx_0\sim\pd$.
 
 </div>
-<ul>
-<li v-click="1">
 
-Plugging $\bs_{\btheta}$ into the PF-ODE and using a high-order $\ODESolve$ (Heun, RK) brings the number of steps from $100$–$1000$ down to $20$–$50$.
+<div class="block" v-click="2">
 
-</li>
-<li v-click="2">
+## What changes when we take fewer steps?
 
-Each step still costs one network call — truncation error compounds along the trajectory.
+For $N$ equal steps from $T$ to $0$, set $h=T/N$. Euler calls the trained score network once per step.
 
-</li>
-<li v-click="3">
+$$
+\bx_{t-h}\approx\bx_t-h\underbrace{\left[\bff(\bx_t,t)-\tfrac12 g^2(t)\,\bs_{\btheta}(\bx_t,t)\right]}_{\text{velocity at the start of the step}}.
+$$
 
-Can we go further — to **1**–**4** steps?
+Halving $N$ halves the number of network calls and doubles $h$. Euler follows the same tangent for twice as long, so it can miss a bend in the trajectory.
 
-</li>
-</ul>
+A higher-order solver, DPM-Solver, used **10–20 network calls** per CIFAR-10 image.
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+</div>
+
+<div class="takeaway" v-click="3">
+
+Can we learn to generate samples of comparable quality in **1–4 network calls**?
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song et al., Score-Based Generative Modeling through SDEs, 2020.</a> <a href="https://arxiv.org/abs/2206.00927">Lu et al., DPM-Solver, 2022.</a></div>
 
 ---
 clicks: 2
@@ -361,26 +379,72 @@ id: setup-shortcut-networks
 class: theorems
 ---
 
-# Setup: shortcut networks
+# Distilling a diffusion model into a one-step generator
 
-- Idea: **learn a shortcut network** that compresses many ODE-solver steps into one.
-- It maps any $(\bx_t,t)$ directly to the data-side endpoint of the same PF-ODE trajectory — one network call instead of many.
+Draw one noise sample $\bx_T\sim p_T$. The diffusion teacher uses its pretrained score $\bs_{\bphi}$ to follow the PF-ODE from this noise to a sample $\bx^\star$.
 
-<div class="block" v-click="1">
+<table class="shortcut-samplers">
+<thead><tr><th>Sampler</th><th>Input</th><th>Computation</th><th>Output</th></tr></thead>
+<tbody>
+<tr>
+<th>PF-ODE solver</th>
+<td>
 
-## Two approaches in this lecture
+$\bx_T$
 
-- **Consistency Models** — enforce *self-consistency* along PF-ODE trajectories (per-sample mapping).
-- **Distribution Matching Distillation** — match the *distributions* of generator and data via score differences (population-level).
+</td>
+<td>
+
+$\longrightarrow \bx_{T-h} \longrightarrow \bx_{T-2h} \longrightarrow \cdots \longrightarrow$
+
+</td>
+<td>
+
+$\bx^\star$
+
+</td>
+</tr>
+<tr v-click="1">
+<th>Student network</th>
+<td>
+
+$\bx_T$
+
+</td>
+<td>
+
+$\xrightarrow{\qquad\text{one network call}\qquad}$
+
+</td>
+<td>
+
+$\hat{\bx}$
+
+</td>
+</tr>
+</tbody>
+</table>
+
+<div v-click="1">
+
+The student takes the same noise as input and returns a **finished sample** $\hat{\bx}$ directly.
 
 </div>
-<div v-click="2">
 
-Both reuse a pretrained score $\bs_{\bphi}$ as a teacher.
+<div class="block" v-click="2">
+
+## What should the student match?
+
+- **Consistency Models** predict the same endpoint $\bx^\star$ from any point $(\bx_t,t)$ on the teacher's trajectory.
+- **Distribution Matching Distillation** trains the student to match $\pd$ across many noise draws.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song Y. et al. Consistency Models, 2023</a></div>
+<style>
+.shortcut-samplers :is(th, td):nth-child(3) { text-align: center; }
+</style>
+
+<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song et al., Consistency Models, 2023.</a> <a href="https://arxiv.org/abs/2311.18828">Yin et al., One-step Diffusion with Distribution Matching Distillation, 2023.</a></div>
 
 ---
 clicks: 0
@@ -392,14 +456,13 @@ section: "Consistency Models"
 
 <div class="course-outline">
 
-<div class="outline-item current"><span>01</span><div>Consistency Models</div></div>
-<div class="outline-item"><span>02</span><div>Distribution Matching Distillation</div></div>
-<div class="outline-item"><span>03</span><div>Course Overview</div></div>
+<div class="outline-item current"><span>01</span><div>Diffusion Model Distillation<div class="outline-sub"><strong>Consistency Models</strong><br>Distribution Matching Distillation</div></div></div>
+<div class="outline-item"><span>02</span><div>Course Overview</div></div>
 
 </div>
 
 ---
-clicks: 0
+clicks: 2
 id: consistency-function-an-ode-perspective
 class: theorems
 ---
@@ -412,10 +475,34 @@ class: theorems
 
 Learn a one-step generator $f_{\btheta}:(\bx_t,t)\mapsto\bx_{\epsilon}$ that pulls any noisy $\bx_t$ on a PF-ODE trajectory back to its data endpoint $\bx_{\epsilon}$, $t\in[\epsilon,T]$.
 
-</div>
-<div style="color:gray">
+$\epsilon>0$ is a small cutoff for numerical stability near $t=0$. We treat $\bx_{\epsilon}\approx\bx_0$ as the data sample.
 
-$\epsilon>0$ is a small numerical cutoff — the score $\bs(\bx,t)$ blows up as $t\to0$, so we stop one $\epsilon$-step short and treat $\bx_{\epsilon}\approx\bx_0$ as the data sample.
+</div>
+<div class="block" v-click="1">
+
+## Specification: ODE problem along the trajectory
+
+$$
+\underbrace{\frac{d}{dt}\,f_{\btheta}(\bx_t,t)=0}_{\text{constant along the trajectory}},
+\qquad
+\underbrace{f_{\btheta}(\bx_{\epsilon},\epsilon)=\bx_{\epsilon}}_{\text{endpoint at the cutoff}}
+\quad\Longrightarrow\quad
+f_{\btheta}(\bx_t,t)=\bx_\epsilon,\quad t\in[\epsilon,T].
+$$
+
+</div>
+<div class="block" v-click="2">
+
+## The score near zero noise
+
+Suppose all scalar data equal $a$. Adding Gaussian noise with standard deviation $t$ gives
+
+$$
+p_t(x)=\cN(x\mid a,t^2),\qquad
+\frac{d}{dx}\log p_t(x)=-\frac{x-a}{t^2},\qquad t>0.
+$$
+
+At $t=0$ the distribution collapses to a point, so its score is undefined. At $t=\epsilon>0$ the score is defined and the Gaussian has standard deviation only $\epsilon$ around $a$.
 
 </div>
 
@@ -427,46 +514,33 @@ id: consistency-function-an-ode-perspective-2
 class: theorems
 ---
 
-# Consistency function: an ODE perspective
-
-<div class="block">
-
-## Specification: ODE problem along the trajectory
+# From the consistency ODE to a training loss
 
 $$
-\underbrace{\frac{d}{dt}\,f_{\btheta}(\bx_t,t)=0}_{\text{differential form: constant along PF-ODE}},
+\underbrace{\frac{d}{dt}\,f_{\btheta}(\bx_t,t)=0}_{\text{constant along the trajectory}},
 \qquad
-\underbrace{f_{\btheta}(\bx_{\epsilon},\epsilon)=\bx_{\epsilon}}_{\text{boundary: value pinned at }t=\epsilon}.
+\underbrace{f_{\btheta}(\bx_{\epsilon},\epsilon)=\bx_{\epsilon}}_{\text{endpoint at the cutoff}}
+\quad\Longrightarrow\quad
+f_{\btheta}(\bx_t,t)=\bx_\epsilon,\quad t\in[\epsilon,T].
 $$
+
+<div class="columns">
+<div>
+
+<img src="/figs/pfode-fig1.png" alt="Three noisy points on one probability flow ODE trajectory map to the same data endpoint." style="width:100%;height:auto" />
+
+The red arrows point to $\bx_0$. With the cutoff, the shared endpoint is $\bx_\epsilon$.
 
 </div>
 <div v-click="1">
 
-Together the two conditions pin $f_{\btheta}$ uniquely: a function that is constant on each trajectory and equals $\bx_{\epsilon}$ at the data-side end must equal $\bx_{\epsilon}$ *everywhere* on that trajectory.
+## Training plan
+
+1. **Integrate the ODE** between two times on one trajectory. Their endpoint predictions must agree.
+2. **Build in the boundary condition.** At $t=\epsilon$, the network must return its input.
+3. **Train on pairs.** One teacher ODE step gives two neighboring points. Use the distance between their endpoint predictions as the loss.
 
 </div>
-
-<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song Y. et al. Consistency Models, 2023</a></div>
-
----
-clicks: 1
-id: consistency-function-an-ode-perspective-3
-class: theorems
----
-
-# Consistency function: an ODE perspective
-
-$$
-f_{\btheta}(\bx_t,t)=\bx_{\epsilon},\quad t\in[\epsilon,T]
-$$
-
-<img src="/figs/pfode-fig1.png" alt="Consistency function maps points of a probability-flow trajectory to the data-side endpoint" style="width:100%;height:280px;object-fit:contain" />
-
-<div v-click="1">
-
-- To optimize the differential condition $\tfrac{d}{dt}f_{\btheta}(\bx_t,t)=0$ we need a derivative through the network.
-- Integrate it between two times $t,t'$ on the *same* PF-ODE trajectory.
-
 </div>
 
 <div class="source"><a href="https://arxiv.org/abs/2303.01469">Song Y. et al. Consistency Models, 2023</a></div>
@@ -524,21 +598,29 @@ $$
 </div>
 <div v-click="1">
 
-At $t=\epsilon$ the skip term passes $\bx$ through and the network term is killed: $f_{\btheta}(\bx_{\epsilon},\epsilon)=\bx_{\epsilon}$ holds *structurally*, for any $\btheta$.
+## Boundary value at the cutoff
+
+$$
+f_{\btheta}(\bx_{\epsilon},\epsilon)
+=1\cdot\bx_{\epsilon}+0\cdot F_{\btheta}(\bx_{\epsilon},\epsilon)
+=\bx_{\epsilon}.
+$$
+
+The skip connection returns the input at the cutoff for every choice of network parameters.
 
 </div>
 
 <div class="source"><a href="https://arxiv.org/abs/2303.01469">Song Y. et al. Consistency Models, 2023</a></div>
 
 ---
-clicks: 1
+clicks: 2
 id: consistency-distillation-cd
 class: theorems
 ---
 
 # Consistency Distillation (CD)
 
-Enforce $df_{\btheta}/dt=0$ as a *finite difference* on adjacent points of the teacher's PF-ODE trajectory. Discretize $[\epsilon,T]$ as $\epsilon=t_1<\dots<t_N=T$; $\bs_{\bphi}(\bx,t)$ — pretrained teacher score.
+Consistency distillation matches endpoint predictions at two neighboring times on the teacher's PF-ODE trajectory. Choose $\epsilon=t_1<\dots<t_N=T$ and a pretrained teacher score $\bs_{\bphi}(\bx,t)$.
 
 <div class="block" v-click="1">
 
@@ -548,21 +630,11 @@ $$
 \hat\bx_{t_n}^{\bphi}=\bx_{t_{n+1}}+(t_n-t_{n+1})\,\Phi(\bx_{t_{n+1}},t_{n+1};\,\bphi),
 $$
 
-one step of $\ODESolve$ for $d\bx/dt=-t\cdot\bs_{\bphi}(\bx,t)$ (Euler: $\Phi=-t\,\bs_{\bphi}$; Heun: average of two stages). The RHS follows from the VE-SDE PF-ODE with $\sigma(t)=t$ ($\bx_t=\bx_0+t\,\bepsilon$): then $\bff\equiv0$, $g^2(t)=2t$, so $\tfrac12g^2(t)=t$.
+For $\bx_t=\bx_0+t\,\bepsilon$, the VE-SDE has $\bff\equiv0$ and $g^2(t)=2t$, giving $d\bx/dt=-t\,\bs_{\bphi}(\bx,t)$. Euler uses $\Phi=-t\,\bs_{\bphi}$. Heun averages two velocity evaluations.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song Y. et al. Consistency Models, 2023</a></div>
-
----
-clicks: 0
-id: consistency-distillation-cd-2
-class: theorems
----
-
-# Consistency Distillation (CD)
-
-<div class="block">
+<div class="block" v-click="2">
 
 ## CD loss
 
@@ -570,7 +642,9 @@ $$
 \cL_{\text{CD}}(\btheta)=\bbE\left[\lambda(t_n)\,d\bigl(f_{\btheta}(\bx_{t_{n+1}},t_{n+1}),\;f_{\btheta^-}(\hat\bx_{t_n}^{\bphi},t_n)\bigr)\right].
 $$
 
-$\lambda(t_n)>0$ — weighting; $d(\bu,\bv)\in\{\|\bu-\bv\|_2^2,\|\bu-\bv\|_1,\text{LPIPS}\}$; $\btheta^-$ — EMA of $\btheta$ (stop-gradient target, prevents collapse).
+The online network predicts from the noisier point. Its target is the prediction at the teacher's next point, with EMA parameters $\btheta^-$ held fixed for this gradient.
+
+The weight $\lambda(t_n)>0$ scales the squared $\ell_2$, $\ell_1$, or LPIPS distance $d$.
 
 </div>
 
@@ -582,17 +656,20 @@ id: pseudocode-consistency-distillation
 class: theorems
 ---
 
-# Pseudocode (Consistency Distillation)
+# Training a consistency model by distillation
+
+Initialize the target network with $\btheta^-=\btheta$. At each training iteration, use one teacher step to construct a pair of inputs for the student and its target.
 
 <div class="block">
 
 ## Training
 
-1. Sample $\bx_0\sim\pd(\bx)$, $n\sim U\{1,N{-}1\}$, $\bepsilon\sim\cN(0,\bI)$.
+1. Sample $\bx_0\sim\pd(\bx)$, $n\sim\Uniform\{1,\ldots,N{-}1\}$, $\bepsilon\sim\cN(0,\bI)$.
 2. Compute $\bx_{t_{n+1}}=\bx_0+t_{n+1}\,\bepsilon$.
 3. Solve one teacher ODE step $\hat\bx_{t_n}^{\bphi}=\bx_{t_{n+1}}+(t_n-t_{n+1})\,\Phi(\bx_{t_{n+1}},t_{n+1};\bphi)$.
 4. Compute loss $\cL=\lambda(t_n)\,d\bigl(f_{\btheta}(\bx_{t_{n+1}},t_{n+1}),\;f_{\btheta^-}(\hat\bx_{t_n}^{\bphi},t_n)\bigr)$.
-5. Update EMA target $\btheta^-\leftarrow\mu\,\btheta^-+(1-\mu)\,\btheta$.
+5. Update the student $\btheta\leftarrow\btheta-\eta\,\nabla_{\btheta}\cL$ with the target held fixed.
+6. Update the EMA target $\btheta^-\leftarrow\mu\,\btheta^-+(1-\mu)\,\btheta$.
 
 </div>
 
@@ -604,20 +681,30 @@ id: pseudocode-consistency-distillation-2
 class: theorems
 ---
 
-# Pseudocode (Consistency Distillation)
+# One-step and multistep consistency sampling
+
+Choose the number of network calls $M$. For additional calls choose noise levels $T>\tau_1>\dots>\tau_{M-1}>\epsilon$.
 
 <div class="block">
 
 ## Sampling (Multi-step)
 
-1. Sample $\bx_T\sim\cN(0,T^2\bI)$; denoise $\bx_0\leftarrow f_{\btheta}(\bx_T,T)$.
-2. For $i=1,\dots,M{-}1$: sample $\bepsilon\sim\cN(0,\bI)$, compute $\bx_{\tau_i}=\bx_0+\tau_i\,\bepsilon$, denoise $\bx_0\leftarrow f_{\btheta}(\bx_{\tau_i},\tau_i)$.
-3. Return $\bx_0$.
+1. Sample $\bx_T\sim\cN(0,T^2\bI)$ and denoise once to obtain $\hat{\bx}\leftarrow f_{\btheta}(\bx_T,T)$.
+2. Sample fresh $\bepsilon\sim\cN(0,\bI)$ for each $i=1,\dots,M{-}1$, set $\bx_{\tau_i}=\hat{\bx}+\sqrt{\tau_i^2-\epsilon^2}\,\bepsilon$, and denoise again with $\hat{\bx}\leftarrow f_{\btheta}(\bx_{\tau_i},\tau_i)$.
+3. Return $\hat{\bx}$.
 
 </div>
 <div v-click="1">
 
-Multi-step trades a few extra NFEs ($M=2$–$4$) for higher quality; $M=1$ recovers single-step sampling.
+## Two calls with one intermediate noise level
+
+$$
+\bx_T \xrightarrow{f_{\btheta}(\cdot,T)} \hat{\bx}^{(1)}
+\xrightarrow{+\sqrt{\tau_1^2-\epsilon^2}\,\bepsilon} \bx_{\tau_1}
+\xrightarrow{f_{\btheta}(\cdot,\tau_1)} \hat{\bx}^{(2)}.
+$$
+
+A one-call sampler returns $\hat{\bx}^{(1)}$. A second call denoises at the lower noise level $\tau_1$ and can improve sample quality.
 
 </div>
 
@@ -671,9 +758,8 @@ section: "Distribution Matching Distillation"
 
 <div class="course-outline">
 
-<div class="outline-item"><span>01</span><div>Consistency Models</div></div>
-<div class="outline-item current"><span>02</span><div>Distribution Matching Distillation</div></div>
-<div class="outline-item"><span>03</span><div>Course Overview</div></div>
+<div class="outline-item current"><span>01</span><div>Diffusion Model Distillation<div class="outline-sub">Consistency Models<br><strong>Distribution Matching Distillation</strong></div></div></div>
+<div class="outline-item"><span>02</span><div>Course Overview</div></div>
 
 </div>
 
@@ -700,13 +786,20 @@ $$
 G_{\btheta}\#p(\bz)\approx\pd(\bx).
 $$
 
-**Distribution** matching, not per-sample matching.
+Here $G_{\btheta}\#p(\bz)$ is the distribution of outputs when the input noise is drawn from $p(\bz)$.
 
 </div>
-<div v-click="2">
+<div class="block" v-click="2">
 
-- CM ties each $\bz$ to a specific PF-ODE endpoint.
-- DMD lets $G_{\btheta}$ re-organize the noise-to-image map — $\bz$ and $G_{\btheta}(\bz)$ need not lie on a teacher trajectory.
+## Two generators with the same output distribution
+
+Suppose the data take values $-1$ and $+1$ with equal probability. For $z\sim\cN(0,1)$, consider
+
+$$
+G_1(z)=\operatorname{sign}(z),\qquad G_2(z)=-\operatorname{sign}(z).
+$$
+
+Both assign probability $1/2$ to each outcome. At $z=1$ their outputs differ. Matching a particular teacher endpoint would distinguish them.
 
 </div>
 
@@ -718,13 +811,19 @@ id: kl-gradient-via-score-difference
 class: theorems
 ---
 
-# KL gradient via score difference
+# The score difference gives the KL gradient
 
-Diffuse the generator output: $\bx_t=G_{\btheta}(\bz)+\sigma_t\,\bepsilon$. Let $p_{\text{fake},t}$ and $p_{\text{real},t}$ be the corresponding marginals.
+At noise level $t$, add Gaussian noise to real data $\bx_0\sim\pd$ and to a generated sample $G_{\btheta}(\bz)$. In each case $\bepsilon\sim\cN(0,\bI)$ is independent of the clean sample.
+
+$$
+\bx_t^{\text{real}}=\bx_0+\sigma_t\bepsilon\sim p_{\text{real},t},
+\qquad
+\bx_t=G_{\btheta}(\bz)+\sigma_t\bepsilon\sim p_{\text{fake},t}.
+$$
 
 <div class="block" v-click="1">
 
-## Variational score-distillation identity
+## Evaluate both scores at the noisy generated sample
 
 $$
 \begin{aligned}
@@ -734,10 +833,11 @@ $$
 $$
 
 </div>
-<div v-click="2">
+<div class="block" v-click="2">
 
-- Likelihood-free: only score *differences* matter.
-- Integrate over $t$ with weighting $w(t)$ $\Rightarrow$ tractable training signal.
+## Direction of the generator update
+
+Gradient descent uses $\bs_{\text{real},t}-\bs_{\text{fake},t}=\nabla_{\bx_t}\log\bigl(p_{\text{real},t}(\bx_t)/p_{\text{fake},t}(\bx_t)\bigr)$. This points toward higher real-to-generated density ratios. DMD averages the updates over noise levels with weights $w(t)$.
 
 </div>
 
@@ -784,66 +884,103 @@ id: dmd1-total-loss
 class: theorems
 ---
 
-# DMD1: total loss
+# The paired regression loss in DMD
 
 <div class="block">
 
 ## Total objective
 
 $$
-\cL_{\text{DMD}}(\btheta)=\cL_{\text{KL-grad}}(\btheta)+\lambda_{\text{reg}}\,\cL_{\text{reg}}(\btheta).
+\cL_{\text{DMD}}(\btheta)=\cL_{\text{match}}(\btheta)+\lambda_{\text{reg}}\,\cL_{\text{reg}}(\btheta).
 $$
+
+The score difference supplies the gradient of $\cL_{\text{match}}$. The regression term compares the student and teacher outputs for the same noise draw.
 
 </div>
 <div class="block" v-click="1">
 
-## Regression term
+## Two outputs for one noise draw
 
 $$
-\cL_{\text{reg}}(\btheta)=\bbE_{(\bz,\bx^\star)}\|G_{\btheta}(\bz)-\bx^\star\|^2,
+\begin{aligned}
+\text{Teacher}\quad &\bz \xrightarrow{\text{many ODE steps}} \bx^\star
+    &&\text{store the pair }(\bz,\bx^\star)\\
+\text{Student}\quad &\bz \xrightarrow{\text{one network call}} G_{\btheta}(\bz)
+    &&\text{recompute during training}
+\end{aligned}
 $$
-
-on a few hundred precomputed $(\bz,\bx^\star)$ pairs ($\bx^\star$ = teacher's PF-ODE output for $\bz$).
 
 </div>
-<div v-click="2">
+<div class="block" v-click="2">
 
-Interpretation: regression anchors $G_{\btheta}$ near the teacher's deterministic map; the KL-gradient term then re-shapes the *distribution* of outputs.
+## Compare the paired images using a perceptual distance
+
+$$
+\cL_{\text{reg}}(\btheta)=\bbE_{(\bz,\bx^\star)}
+\bigl[\operatorname{LPIPS}\bigl(G_{\btheta}(\bz),\bx^\star\bigr)\bigr].
+$$
+
+For class-conditional CIFAR-10, DMD used 100,000 pairs from an 18-step Heun sampler.
 
 </div>
 
 <div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin T. et al. One-step Diffusion with Distribution Matching Distillation, 2023</a></div>
 
 ---
-clicks: 4
+clicks: 3
 id: dmd2-improvements
 class: theorems
 ---
 
-# DMD2: improvements
+# Distribution matching in DMD2
 
-Three changes over DMD1:
+DMD2 keeps the frozen teacher score and the online score of generated samples.
 
-<ul>
-<li v-click="1">
+<table>
+<thead><tr><th>Training issue</th><th>Change in DMD2</th></tr></thead>
+<tbody>
+<tr>
+<td>
 
-**GAN loss**: a discriminator on real images corrects the bias from an imperfect $\bs_{\bpsi}$.
+Generating paired regression targets takes many teacher calls.
 
-</li>
-<li v-click="2">
+</td>
+<td>
 
-**No regression**: removes the need for precomputed $(\bz,\bx^\star)$ pairs; simpler pipeline.
+Drop paired regression. Update the fake score more often than the generator so it keeps up with the changing samples.
 
-</li>
-<li v-click="3">
+</td>
+</tr>
+<tr v-click="1">
+<td>
 
-**Multi-step generator**: $G_{\btheta}$ becomes a $4$-step network, recovering quality lost at the strict $1$-step setting.
+The teacher only approximates the real-data score.
 
-</li>
-</ul>
-<div v-click="4">
+</td>
+<td>
 
-Closes most of the quality gap between distilled and full-step diffusion.
+Add a GAN loss. A discriminator trained on real and generated images gives the student a signal directly from data.
+
+</td>
+</tr>
+<tr v-click="2">
+<td>
+
+A few-step student sees its own intermediate outputs at sampling time.
+
+</td>
+<td>
+
+Simulate intermediate states with the student during training. This also supports a four-step generator.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+<div class="takeaway" v-click="3">
+
+The **one-step** DMD2 generator achieved FID 1.28 on ImageNet at $64\times64$ resolution.
 
 </div>
 
@@ -859,9 +996,8 @@ section: "Course Overview"
 
 <div class="course-outline">
 
-<div class="outline-item"><span>01</span><div>Consistency Models</div></div>
-<div class="outline-item"><span>02</span><div>Distribution Matching Distillation</div></div>
-<div class="outline-item current"><span>03</span><div>Course Overview</div></div>
+<div class="outline-item"><span>01</span><div>Diffusion Model Distillation<div class="outline-sub">Consistency Models<br>Distribution Matching Distillation</div></div></div>
+<div class="outline-item current"><span>02</span><div>Course Overview</div></div>
 
 </div>
 
@@ -1378,9 +1514,8 @@ class: summary
 
 # Summary
 
-- PF-ODE solvers (Heun, RK) floor at ${\sim}20$ steps; further acceleration requires **learning a shortcut network**.
+- A PF-ODE solver evaluates the score along a trajectory. **Distillation** trains a generator to sample in one or a few network calls.
 - **Consistency Models**: a neural network $f_{\btheta}$ specified by $df_{\btheta}/dt=0$ along PF-ODE $+$ boundary $f_{\btheta}(\bx_{\epsilon},\epsilon)=\bx_{\epsilon}$; CD enforces the differential condition as a finite-difference loss on a teacher's trajectory.
 - LCM extends CD to latent SD with guided distillation and skipping-step.
 - **DMD**: match generator and data *distributions* via the score-difference gradient; two score networks (frozen real, online fake) in alternating optimization. DMD2 adds GAN, drops regression, adds multi-step.
-- Tradeoffs: CM is more principled, DMD currently delivers the best $1$-step quality.
 - A model can represent a high-dimensional distribution by learning how to draw a sample. Block diffusion generates blocks in order and denoises the tokens within each block.

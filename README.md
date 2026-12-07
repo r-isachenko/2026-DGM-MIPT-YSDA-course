@@ -61,7 +61,7 @@ The course is supported by seminars and hands-on assignments that help build int
 |  |  | <b>Seminar 11:</b> Evolution of Stable Diffusion: SD1.5 → SDXL → SD3.5 → FLUX → FluxKontext → NanoBanana | [slides](seminars/seminar11/seminar11.ipynb) <a href="https://colab.research.google.com/github/r-isachenko/2026-DGM-AIMasters-course/blob/main/seminars/seminar11/seminar11.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> |
 |  |  | <b>Seminar 12:</b> Video Diffusion: from 3D U-Net and temporal attention to DiT-based models (Sora, CogVideoX, HunyuanVideo, Wan, LTX) and autoregressive video | [slides](seminars/seminar12/seminar12.ipynb) <a href="https://colab.research.google.com/github/r-isachenko/2026-DGM-AIMasters-course/blob/main/seminars/seminar12/seminar12.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> |
 |  |  | <b>Seminar 13:</b> – | |
-| 14 | December, 17 | <b>Lecture 14:</b><ul><li>Consistency Models</li><li>Distribution Matching Distillation</li><li>Course Overview</li></ul> | [PDF](lectures/lecture14/Lecture14.pdf) |
+| 14 | December, 17 | <b>Lecture 14:</b><ul><li>Diffusion Model Distillation<ul><li>Consistency Models</li><li>Distribution Matching Distillation</li></ul></li><li>Course Overview</li></ul> | [PDF](lectures/lecture14/Lecture14.pdf) |
 |  |  | <b>Seminar 14:</b> The Final Recap| [slides](seminars/seminar14/seminar14.ipynb) |
 -->
 

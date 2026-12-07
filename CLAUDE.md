@@ -36,8 +36,10 @@ in `public/figs/sources.json`. Resources and fonts must work without network acc
 
 - **Build on what the audience already knows.** Introduce a method through
   the problem it solves. Return to that problem when the result answers it.
-  When an unfamiliar model serves as an example, title the slide with the
-  question students can already ask and introduce the model in the example.
+  Give most slides a title that names the central concept or method, or
+  states the main result. Use a question occasionally, when students can
+  already pose it and the slide develops the answer. When an unfamiliar
+  model serves as an example, introduce it through a problem students know.
   When continuing a derivation, start from the equation in the form students
   actually saw and show the change of form. Describe each step using terms
   already defined for the audience. In a plan, name what will be chosen,
@@ -72,8 +74,11 @@ in `public/figs/sources.json`. Resources and fonts must work without network acc
   animating a parallel computation one item at a time can teach the wrong
   dependency. Use a static figure when it already shows the whole point.
 - **Give each idea the space it earns.** In a revision, preserve the parts
-  of the existing explanation that already work. If adjacent slides lead to
-  the same takeaway, combine them and keep the formula or figure that makes it clear.
+  of the existing explanation that already work. Check each content slide
+  at presentation size with all reveals visible. If more than half its working area is empty,
+  rework the slide by combining related steps, giving a figure enough room
+  to read, or working through a concrete example. If adjacent slides lead
+  to the same takeaway, combine them around the formula or figure that makes it clear.
   When combining consecutive steps of a proof on one slide, keep the original
   equations, wording and order. If compression hides a necessary step, use the next slide and carry the
   starting equation or diagram across. A variant that adds one observation
@@ -90,7 +95,8 @@ in `public/figs/sources.json`. Resources and fonts must work without network acc
 - Lecture content is English. Refer to earlier concepts by topic, not lecture number.
 - Place a topic where its prerequisites are available and its result will be used.
 - Place the full Outline immediately after the Recap, before any setup slides.
-  Keep all Outline slides limited to the agenda.
+  Keep Outline slides to the high-level agenda with the current section or
+  subsection highlighted. A short agenda can leave most of the slide open.
 - Root `README.md` is the schedule: Materials bullets mirror ordered sections and
   subsections. Update it with section changes, preserving dates and publication
   comment wrappers. The Slidev README is the source/PDF catalog.
