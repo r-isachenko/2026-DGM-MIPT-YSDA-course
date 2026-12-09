@@ -1,0 +1,8 @@
+{
+  "note": "All Seminar 12 figures are generated locally; none is copied from a paper.",
+  "generated_by": {
+    "plots.py": ["samplers_grid.png", "sde_vs_ode.png", "denoiser_field.png", "ddim_step.png", "fm_paths.png", "order.png", "schedules.png", "curvature.png", "multistep.png", "stochastic.png", "cfg.png", "tokens.png", "attention_masks.png", "shift_snr.png", "shift_schedule.png", "cache.png", "forcing.png"],
+    "diagrams.py + raster.cjs": ["vae3d", "spacetime", "wan_block", "i2v", "wan22", "causvid", "self_forcing", "video_cost"]
+  },
+  "katex": "copied from ../seminar11/assets/katex"
+}
