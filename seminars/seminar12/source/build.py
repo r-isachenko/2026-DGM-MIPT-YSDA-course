@@ -26,9 +26,18 @@ def md_cell(s, i):
     if s['text']:
         text += s['text'].replace('<br>', '\n\n') + '\n\n'
     attachments = {}
-    if s.get('figure'):
-        attachments[s['figure']] = attachment(s['figure'])
-        text += f'![{title}](attachment:{s["figure"]})\n\n'
+    shown = ([(s['figure'], s.get('caption', ''))] if s.get('figure') else []) + list(zip(s.get('figures') or [], s.get('figure_labels') or []))
+    shown += [(s['strip'], '')] if s.get('strip') else []
+    shown += [(n, 'Additional figure: ' + label) for n, label in s.get('extras', [])]
+    for name, label in shown:
+        if name.endswith(('.mp4', '.webm', '.gif')):
+            text += f'[▶ {label or title}](assets/{name})\n\n'
+            continue
+        key = name.replace('/', '_')
+        attachments[key] = attachment(name)
+        text += f'![{label or title}](attachment:{key})\n\n'
+        if label:
+            text += f'*{label}*\n\n'
     for name, body in s.get('steps', []) or []:
         text += f'- **{name}.** {body}\n'
     if s.get('steps'):

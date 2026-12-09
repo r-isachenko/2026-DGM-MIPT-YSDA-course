@@ -1,21 +1,22 @@
-// Rasterise the editable SVG schematics in ../assets to 2x PNGs (same approach as Seminar 11).
-const fs = require('fs'), path = require('path'), { createRequire } = require('module');
-const { pathToFileURL } = require('url');
-const req = createRequire('/Users/matvey/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/package.json');
-(async () => {
-  const { chromium } = req('playwright');
-  const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--disable-gpu'] });
-  const root = path.resolve(__dirname, '../assets');
-  const names = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(root).filter(n => n.endsWith('.svg')).map(n => n.slice(0, -4));
-  for (const name of names) {
-    const file = path.join(root, name + '.svg');
-    const dims = fs.readFileSync(file, 'utf8').match(/viewBox="0 0 (\d+) (\d+)"/);
-    const page = await browser.newPage({ viewport: { width: +dims[1], height: +dims[2] }, deviceScaleFactor: 2 });
-    await page.goto(pathToFileURL(file).href, { waitUntil: 'load' });
-    await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: path.join(root, name + '.png') });
-    await page.close();
-  }
-  await browser.close();
-  console.log('rasterised', names.length);
-})().catch(e => { console.error(e); process.exit(1); });
+// Rasterise assets/diagrams/*.svg to PNG at 2x with headless Chrome (offline).
+const fs=require('fs'),path=require('path');
+const {createRequire}=require('module');
+const req=createRequire('/Users/matvey/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/package.json');
+const dir=path.resolve(__dirname,'../assets/diagrams');
+(async()=>{
+ const {chromium}=req('playwright');
+ const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+ const page=await browser.newPage({deviceScaleFactor:1});
+ await page.route('**/*',r=>r.request().url().startsWith('file:')||r.request().url().startsWith('data:')?r.continue():r.abort());
+ for(const f of fs.readdirSync(dir).filter(f=>f.endsWith('.svg'))){
+  const svg=fs.readFileSync(path.join(dir,f),'utf8');
+  const [w,h]=svg.match(/viewBox="0 0 (\d+) (\d+)"/).slice(1).map(Number);
+  // 2x by enlarging the SVG itself: deviceScaleFactor 2 tiles wide pages in headless Chrome.
+  const big=svg.replace(/width="\d+" height="\d+"/,`width="${2*w}" height="${2*h}"`);
+  await page.setViewportSize({width:2*w,height:2*h});
+  await page.setContent(`<html><body style="margin:0;background:white;overflow:hidden">${big}</body></html>`);
+  await page.locator('svg').screenshot({path:path.join(dir,f.replace('.svg','.png'))});
+  console.log('png',f,w,h);
+ }
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

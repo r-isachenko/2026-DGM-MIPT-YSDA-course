@@ -123,3 +123,35 @@
 .table-slide th{padding:10px 17px!important}
 .layout-focus_formula .focus-visual,.layout-focus_formula .focus-visual figure{height:265px;max-height:265px;flex-basis:265px}
 .layout-focus_formula .focus-visual figure img{max-height:265px!important}
+/* original paper figures: caption under the image, muted */
+.layout-wide figure{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.layout-wide figure img{flex:1 1 0;min-height:0;height:auto!important;width:100%}
+.layout-wide figure figcaption,.layout-focus figure figcaption,.layout-focus_formula figure figcaption,.layout-portrait figure figcaption,.layout-visual figure figcaption{font-size:14px!important;line-height:1.3;color:#6b7f8b;margin-top:6px;padding:0;text-align:center;font-weight:400}
+.layout-focus .focus-visual figure,.layout-focus_formula .focus-visual figure{display:flex;flex-direction:column;align-items:center;height:100%;width:100%}
+.layout-focus .focus-visual figure img,.layout-focus_formula .focus-visual figure img{flex:1 1 0;min-height:0;height:0;width:100%;object-fit:contain}
+.layout-wide video,.focus-visual video,.visual-main video,.figure-pair video{width:100%;height:100%;object-fit:contain;background:#000;border-radius:4px}
+/* video galleries: clips side by side, caption under each */
+.layout-gallery .figure-pair{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:22px!important;height:385px!important;max-height:385px!important;flex:0 0 385px!important}
+.layout-gallery .figure-pair figure{display:flex!important;flex-direction:column;height:385px!important;max-height:385px!important;margin:0;gap:0!important}
+.layout-gallery .figure-pair video{flex:1 1 0;min-height:0;height:0;width:100%;object-fit:contain;background:transparent}
+.layout-gallery .figure-pair figcaption{font-size:19px!important;font-weight:600!important;line-height:1.3!important;text-align:center!important;padding-top:10px!important;grid-column:auto!important;grid-row:auto!important;color:#173047}
+.layout-focus .focus-visual video{flex:1 1 0;min-height:0;height:0;background:transparent}
+
+/* extra figures open in the image viewer from the footer */
+.extra-fig{border:0;background:transparent;color:#206d91;font-size:13px;text-decoration:underline;cursor:pointer;white-space:nowrap;padding:0 4px}
+.footer{gap:10px}
+@media print{.extra-fig{display:none!important}}
+/* gallery with a timeline strip underneath */
+.layout-gallery.has-strip .figure-pair,.layout-gallery.has-strip .figure-pair figure{height:300px!important;max-height:300px!important;flex-basis:300px!important}
+.layout-gallery .strip{height:118px;max-height:118px;flex:0 0 118px;margin:0;display:flex;justify-content:center}
+.layout-gallery .strip img{height:100%;width:auto;max-width:100%;object-fit:contain}
+/* stacked paper rows: wider caption column */
+.layout-paper_rows .figure-pair figure{grid-template-columns:210px 1fr!important}
+.layout-paper_rows .figure-pair figure figcaption{font-size:21px!important}
+.layout-gallery.has-discussion .figure-pair,.layout-gallery.has-discussion .figure-pair figure{height:280px!important;max-height:280px!important;flex-basis:280px!important}
+.footer .extras{display:flex;gap:6px;flex:0 0 auto;border-right:1px solid #cddce3;padding-right:10px}
+.footer .extras+.sources{flex:1 1 auto;max-width:none}
+.extra-fig{padding:0 2px}
+.footer:not(:has(.math-more)) .sources{max-width:1060px!important}
+.layout-gallery.has-strip .figure-pair,.layout-gallery.has-strip .figure-pair figure{height:265px!important;max-height:265px!important;flex-basis:265px!important}
+.layout-gallery .strip{height:165px!important;max-height:165px!important;flex:0 0 165px!important}

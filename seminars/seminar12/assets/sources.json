@@ -1,8 +1,306 @@
 {
-  "note": "All Seminar 12 figures are generated locally; none is copied from a paper.",
+  "note": "Plots are generated locally; papers/ holds original figures and videos/ short clips from the cited papers, repositories and project pages, each shown with a visible citation.",
   "generated_by": {
-    "plots.py": ["samplers_grid.png", "sde_vs_ode.png", "denoiser_field.png", "ddim_step.png", "fm_paths.png", "order.png", "schedules.png", "curvature.png", "multistep.png", "stochastic.png", "cfg.png", "tokens.png", "attention_masks.png", "shift_snr.png", "shift_schedule.png", "cache.png", "forcing.png"],
-    "diagrams.py + raster.cjs": ["vae3d", "spacetime", "wan_block", "i2v", "wan22", "causvid", "self_forcing", "video_cost"]
+    "source/plots_ode.py": [
+      "ode_one_model.png",
+      "ode_denoiser.png",
+      "ode_step.png",
+      "ode_order_grid.png",
+      "ode_multistep.png",
+      "ode_noise_cfg.png"
+    ],
+    "source/plots.py": [
+      "tokens.png",
+      "attention_masks.png",
+      "shift_snr.png",
+      "shift_schedule.png"
+    ]
   },
-  "katex": "copied from ../seminar11/assets/katex"
+  "papers": {
+    "sde_teaser.png": {
+      "citation": "Song et al. 2021, Score-Based Generative Modeling through SDEs, Fig. 2",
+      "paper": "https://arxiv.org/abs/2011.13456",
+      "downloaded_from": "https://arxiv.org/html/2011.13456v2/teaser.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "eabde06200fb5a925811b110503f5dcd3eeb8f8d235cfc721579ab532ada0625"
+    },
+    "wan_vae.png": {
+      "citation": "Wan Team 2025, Wan: Open and Advanced Large-Scale Video Generative Models, Fig. 5",
+      "paper": "https://arxiv.org/abs/2503.20314",
+      "downloaded_from": "https://arxiv.org/html/2503.20314v2/vae.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "4efefa8e8d398d39a758949b08ef5aca7cb09f558647ce43f729367f35577bef"
+    },
+    "wan_arch.png": {
+      "citation": "Wan Team 2025, Fig. 9",
+      "paper": "https://arxiv.org/abs/2503.20314",
+      "downloaded_from": "https://arxiv.org/html/2503.20314v2/dit_arch.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "939f806a6c0157bd994329a6ad7f0a8157e004c7d1e198b3d1493ecea8c7a928"
+    },
+    "wan_block.png": {
+      "citation": "Wan Team 2025, Fig. 10",
+      "paper": "https://arxiv.org/abs/2503.20314",
+      "downloaded_from": "https://arxiv.org/html/2503.20314v2/dit_block.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "029074f040d79886a25a4f77e30936267a38cc26c6672463d40cd90bc9ffb358"
+    },
+    "wan_i2v.png": {
+      "citation": "Wan Team 2025, Fig. 18",
+      "paper": "https://arxiv.org/abs/2503.20314",
+      "downloaded_from": "https://arxiv.org/html/2503.20314v2/i2v_framework.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "b2ac0e17250cc4934d04bbcefed98bd6e1024a8d7ad7e6d449ab899a5ed21393"
+    },
+    "hunyuan_backbone.png": {
+      "citation": "Kong et al. 2024, HunyuanVideo, Fig. 8",
+      "paper": "https://arxiv.org/abs/2412.03603",
+      "downloaded_from": "https://arxiv.org/html/2412.03603v6/x5.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "dba866a5cfb96953a98d8925d79f4132f9e88fb4183978e45bd89900548656d2"
+    },
+    "hunyuan_text.png": {
+      "citation": "Kong et al. 2024, HunyuanVideo, Fig. 9",
+      "paper": "https://arxiv.org/abs/2412.03603",
+      "downloaded_from": "https://arxiv.org/html/2412.03603v6/x6.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "dc3d2d7abe95dad76e9e3c47cd14c0137ad74c74125e8951fde75305a488a341"
+    },
+    "cogvideox_arch.png": {
+      "citation": "Yang et al. 2024, CogVideoX, Fig. 3",
+      "paper": "https://arxiv.org/abs/2408.06072",
+      "downloaded_from": "https://arxiv.org/html/2408.06072v3/images/transformer.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "a12a91c7b533486de140bb2cfe58beb1f9b09a597340cb238213a5fae3d6a1b9"
+    },
+    "ltx_pipeline.png": {
+      "citation": "HaCohen et al. 2024, LTX-Video, Fig. 2",
+      "paper": "https://arxiv.org/abs/2501.00103",
+      "downloaded_from": "https://arxiv.org/html/2501.00103v1/assets/figures/denoising.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "fc0c9afdc43983497641fadd6a8c7b29097f576e88c21c6c0dfa9b304c84240b"
+    },
+    "videoldm_block.png": {
+      "citation": "Blattmann et al. 2023, Align your Latents (Video LDM), Fig. 4",
+      "paper": "https://arxiv.org/abs/2304.08818",
+      "downloaded_from": "https://arxiv.org/html/2304.08818v2/video_merge_block2.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "eff9e8ea81e7d32c9ab867b25284045beee14728709ceb00530e89890bd54943"
+    },
+    "animatediff_train.png": {
+      "citation": "Guo et al. 2023, AnimateDiff, Fig. 3",
+      "paper": "https://arxiv.org/abs/2307.04725",
+      "downloaded_from": "https://arxiv.org/html/2307.04725v2/x2.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "c769a0dd9bd054c19e3cbca155178be26ccbfa58523ff4fb271bcc37f931f36b"
+    },
+    "sora_patches.png": {
+      "citation": "OpenAI 2024, Video generation models as world simulators, spacetime patches figure",
+      "paper": "https://openai.com/index/video-generation-models-as-world-simulators/",
+      "downloaded_from": "https://images.ctfassets.net/kftzwdyauwt9/1d2955dd-9d05-4f33-13073dc9301d/8dc0bae8cb98054d083ab3cc3ade6859/figure-patches.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "ccd6d4fb796ee3f1ab5fb1cbcb04841025d2b1ac8c8f7a4584e8f2ac24712055"
+    },
+    "causvid_method.png": {
+      "citation": "Yin et al. 2024, CausVid, Fig. 6",
+      "paper": "https://arxiv.org/abs/2412.07772",
+      "downloaded_from": "https://arxiv.org/html/2412.07772v4/methods_v2.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "1cff2f90b097aa38ab1bfd35f655625704564f0fd47eaf32c8ce4b2e78a4cda6"
+    },
+    "selfforcing_overview.png": {
+      "citation": "Huang et al. 2025, Self Forcing, Fig. 1",
+      "paper": "https://arxiv.org/abs/2506.08009",
+      "downloaded_from": "https://arxiv.org/html/2506.08009v2/overview.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, width capped at 1800 px",
+      "sha256": "272264935206b3c5a5931bc33c4070af662d436375523cb1c6b32f39dff1e91b"
+    },
+    "causvid_teaser.jpg": {
+      "citation": "Yin et al. 2024, From Slow Bidirectional to Fast Autoregressive Video Diffusion Models (CausVid), Fig. 1",
+      "paper": "https://arxiv.org/abs/2412.07772",
+      "downloaded_from": "https://arxiv.org/html/2412.07772v4/teaser_final.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, white margins trimmed, width capped at 1800 px; saved as JPEG q90",
+      "sha256": "9928c4f7df2a60e6d1153b5b10d82902c312960b84cfbc96a0c3711aafcccb89"
+    },
+    "causvid_causal.jpg": {
+      "citation": "Yin et al. 2024, CausVid, Fig. 5 (autoregressive diffusion transformer)",
+      "paper": "https://arxiv.org/abs/2412.07772",
+      "downloaded_from": "https://arxiv.org/html/2412.07772v4/architecture.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, white margins trimmed, width capped at 1800 px; saved as JPEG q90",
+      "sha256": "a84985cfa09644c6edd02e50542ce05b8aecedd7a03afe3b367b3d2aa4f13f94"
+    },
+    "cogvideox_attention.jpg": {
+      "citation": "Yang et al. 2024, CogVideoX, Fig. 5 (separated spatial and temporal attention)",
+      "paper": "https://arxiv.org/abs/2408.06072",
+      "downloaded_from": "https://arxiv.org/html/2408.06072v3/images/attention.jpg",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, white margins trimmed, width capped at 1800 px; saved as JPEG q90",
+      "sha256": "8084b8b1746a5d9a00368cdfff234efed63324ed88b4be6252503d697b8dfc1a"
+    },
+    "cogvideox_framepack.jpg": {
+      "citation": "Yang et al. 2024, CogVideoX, Fig. 6 (mixed-duration training and Frame Pack)",
+      "paper": "https://arxiv.org/abs/2408.06072",
+      "downloaded_from": "https://arxiv.org/html/2408.06072v3/images/CogVideoX-framepacking-2.jpg",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, white margins trimmed, width capped at 1800 px; saved as JPEG q90",
+      "sha256": "18e80cce99d111980b9376d73c50f3ad054905173708d9c27124bd9f20b60a6d"
+    },
+    "hunyuan_overview.png": {
+      "citation": "Kong et al. 2024, HunyuanVideo, Fig. 5 (overall architecture)",
+      "paper": "https://arxiv.org/abs/2412.03603",
+      "downloaded_from": "https://arxiv.org/html/2412.03603v6/extracted/6270132/figures/hunyuanvideo_overview.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, white margins trimmed, width capped at 1800 px",
+      "sha256": "aa39bafe41e1e4e4bb3e6f478f74c58b89067ad19eb2e19b33962617cf54b968"
+    },
+    "hunyuan_shift.png": {
+      "citation": "Kong et al. 2024, HunyuanVideo, Fig. 11(a) (time-step schedulers)",
+      "paper": "https://arxiv.org/abs/2412.03603",
+      "downloaded_from": "https://arxiv.org/html/2412.03603v6/x13.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, white margins trimmed, width capped at 1800 px; the two stacked panels placed side by side",
+      "sha256": "54d30cf1b3c0244cdc770e0d7e5ac96df78e351734d56aef1ae7417889a2c854"
+    },
+    "dmd_overview.png": {
+      "citation": "Yin et al. 2023, One-step Diffusion with Distribution Matching Distillation, Fig. 2",
+      "paper": "https://arxiv.org/abs/2311.18828",
+      "downloaded_from": "https://arxiv.org/html/2311.18828v4/overview.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, white margins trimmed, width capped at 1800 px",
+      "sha256": "6f16fa0aa91ff7c474fd74acfec2058c7d5c0dbd255b1572bb5494e48502a0ad"
+    },
+    "wan_comp_effic.jpg": {
+      "citation": "Wan 2.1 official README, computational efficiency table",
+      "paper": "https://github.com/Wan-Video/Wan2.1",
+      "downloaded_from": "https://raw.githubusercontent.com/Wan-Video/Wan2.1/main/assets/comp_effic.png",
+      "downloaded": "2026-12-09",
+      "processing": "flattened on white, white margins trimmed, width capped at 1800 px; saved as JPEG q90",
+      "sha256": "847b9d94f338b5e147c3a64bf2cb6e3bcbb50374531143f3018dbe2bd864b4aa"
+    },
+    "wan22_moe.png": {
+      "citation": "Wan 2.2 README figure moe_arch.png (MoE architecture)",
+      "paper": "https://github.com/Wan-Video/Wan2.2",
+      "downloaded": "2026-12-09",
+      "downloaded_from": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/assets/moe_arch.png",
+      "processing": "flattened on white, margins trimmed",
+      "sha256": "a6b11c509f406caf04bb80fa474302a0395c157026aae4091a7b4a03cdda7f52"
+    },
+    "wan22_snr.png": {
+      "citation": "Wan 2.2 README figure moe_2.png, left panel (SNR vs denoising timestep)",
+      "paper": "https://github.com/Wan-Video/Wan2.2",
+      "downloaded": "2026-12-09",
+      "downloaded_from": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/assets/moe_2.png",
+      "processing": "flattened on white, left panel cropped, margins trimmed",
+      "sha256": "e22abad071d681b4bef13ecd9e003d2ce62228d26264721b60783a26569d25bd"
+    },
+    "wan22_loss.png": {
+      "citation": "Wan 2.2 README figure moe_2.png, right panel (validation loss)",
+      "paper": "https://github.com/Wan-Video/Wan2.2",
+      "downloaded": "2026-12-09",
+      "downloaded_from": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/assets/moe_2.png",
+      "processing": "flattened on white, right panel cropped, margins trimmed",
+      "sha256": "cc29811fa6eddd3ec071c93220e21fd23ebbf96a7b05b594de75f34a7e5a1bc6"
+    }
+  },
+  "katex": "copied from ../seminar11/assets/katex",
+  "videos": {
+    "rf_sde_vs_ode.mp4": {
+      "citation": "Rectified flow tutorial blog, “Flow to Diffusion: Langevin is a Guardrail”, 2024",
+      "page": "https://rectifiedflow.github.io/blog/2024/diffusion/",
+      "downloaded_from": "https://rectifiedflow.github.io/assets/img/thumbnail/langevin_plot.gif",
+      "downloaded": "2026-12-09",
+      "processing": "GIF → H.264, width 1200",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "08b792d1e39e20b9ff271fcb7a68431962711858e33a47fac084afd08bb614a0"
+    },
+    "wan21_demo.mp4": {
+      "citation": "Wan 2.1 README demo video, excerpt 0:09–0:29",
+      "page": "https://github.com/Wan-Video/Wan2.1",
+      "downloaded_from": "https://github.com/user-attachments/assets/4aca6063-60bf-4953-bfb7-e265053f49ef",
+      "downloaded": "2026-12-09",
+      "processing": "trimmed to 20 s, 960 px, audio removed",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "d58260e94414d6af30841a1b7b78e23fd0af337262203c698a1bbb4c30dd5dfd"
+    },
+    "hunyuan15_dj.mp4": {
+      "citation": "HunyuanVideo 1.5 README example",
+      "page": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+      "downloaded_from": "https://github.com/user-attachments/assets/447847f0-490a-45f9-a86d-a67ab1ff4231",
+      "downloaded": "2026-12-09",
+      "processing": "960 px, H.264",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "d0cb2f1e7305dc8352e653018b54d3fb4168f88d58f049508c12d7fe8f992731"
+    },
+    "cogvideox_dog.mp4": {
+      "citation": "CogVideoX-5B README gallery",
+      "page": "https://github.com/zai-org/CogVideo",
+      "downloaded_from": "https://github.com/user-attachments/assets/d78e552a-4b3f-4b81-ac3f-3898079554f6",
+      "downloaded": "2026-12-09",
+      "processing": "re-encoded H.264",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "93265a79c7076ba739314da41d34114956dcc65c10c4631b0a89c3004baac7a6"
+    },
+    "df_minecraft_drift.mp4": {
+      "citation": "Chen et al. 2024, Diffusion Forcing project page, video prediction (Minecraft)",
+      "page": "https://boyuan.space/diffusion-forcing/",
+      "downloaded_from": "https://boyuan.space/diffusion-forcing/static/videos/video_prediction/minecraft.mp4",
+      "downloaded": "2026-12-09",
+      "processing": "1280 px, audio removed",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "684ea8171f94b1b2941a661b6c1951bc9af18d0677c1c7a843ec9aea263590c4"
+    },
+    "sf_wan.mp4": {
+      "citation": "Self Forcing project page, comparison “Faster, and Better”, Wan 2.1 1.3B sample 0000",
+      "page": "https://self-forcing.github.io/",
+      "downloaded_from": "https://self-forcing.github.io/static/videos/wan/0000.mp4",
+      "downloaded": "2026-12-09",
+      "processing": "re-encoded H.264",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "eb6c8b912082e8ff51a81b0594147d9d2ceba0f1bde0ab9d425a1a64c292f697"
+    },
+    "sf_causvid.mp4": {
+      "citation": "Self Forcing project page, CausVid sample 0000",
+      "page": "https://self-forcing.github.io/",
+      "downloaded_from": "https://self-forcing.github.io/static/videos/causvid/0000.mp4",
+      "downloaded": "2026-12-09",
+      "processing": "re-encoded H.264",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "50bacd5c879723d04450f23ba6ecf295d6bdbd74cf406c3ecf411ad5237df789"
+    },
+    "sf_selfforcing.mp4": {
+      "citation": "Self Forcing project page, Self Forcing (DMD) sample 0000",
+      "page": "https://self-forcing.github.io/",
+      "downloaded_from": "https://self-forcing.github.io/static/videos/self_forcing_dmd/0000.mp4",
+      "downloaded": "2026-12-09",
+      "processing": "re-encoded H.264",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "0ac2c173004e612954e2ec3bb8f8b1c69b435a6893b01b97ca80844292b3c11b"
+    }
+  },
+  "diagrams": {
+    "note": "Own schematics generated by source/diagrams.py (SVG, editable) and rasterised by source/raster.cjs; they summarise the papers cited on each slide and are not reproductions of authors' figures.",
+    "files": {
+      "call_budget.png": "9aef4d8fc06ba096fe3fadbcb0c22504d1912ebe72a535af94d62cc6651d5ea2",
+      "stream_timeline.png": "508f13a5b49bcc57a6f51573bf784516b936a875b3e560cb3c5c9f36e76ef78c",
+      "text_paths.png": "aab4f5f6355fbe1d67ec3b978493202cdefd18d2023c6050925a18a214a5f244",
+      "timeline.png": "dbc356dd5bc767af1beb05107ea2886acc3d94f395916febdcbd36bfdf95a444",
+      "train_recipe.png": "b42b7dcb57d5d08a7b618ea0104bbd452ee6398fb68f71df764618c03578fdb0"
+    }
+  }
 }

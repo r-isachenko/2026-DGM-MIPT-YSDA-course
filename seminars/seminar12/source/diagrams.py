@@ -1,190 +1,221 @@
-"""Editable SVG teaching schematics for Seminar 12 (rasterised by raster.cjs).
+"""Editable SVG teaching schematics for Seminar 12 (rasterised to PNG by raster.cjs).
 
-Shapes and numbers follow the cited papers / official repositories; they are schematics,
-not reproductions of the authors' figures.
+These are our own schematics that summarise several papers at once; every slide that shows
+one also cites the papers it summarises. Original paper figures live in assets/papers/.
 """
 from pathlib import Path
 from html import escape
 
-ROOT = Path(__file__).resolve().parents[1] / 'assets'
-C = {'ink': '#18394b', 'blue': '#227aa3', 'green': '#36866d', 'gold': '#ba7c23', 'red': '#b4483c', 'line': '#8ba3af', 'muted': '#58707d'}
-FILL = {'blue': '#eef6fa', 'green': '#edf6f1', 'gold': '#fff6e8', 'red': '#fbeeec', 'grey': '#f3f6f8'}
-NAMES = []
+OUT = Path(__file__).resolve().parents[1] / 'assets' / 'diagrams'
+OUT.mkdir(exist_ok=True)
+C = {'ink': '#173047', 'blue': '#227aa3', 'green': '#36866d', 'gold': '#ba7c23', 'red': '#b4483c',
+     'grey': '#7d909b', 'line': '#8ba3af', 'muted': '#58707d'}
+FILL = {'blue': '#eaf4f9', 'green': '#e9f5ef', 'gold': '#fdf3e3', 'red': '#fbecea', 'grey': '#f1f4f6', 'white': '#ffffff'}
+TOK = {'video': '#e8c88e', 'text': '#9fd1b8'}
 
 
-def doc(items, h=640):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{h}" viewBox="0 0 1000 {h}">'
-            '<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">'
-            '<path d="M0 0L10 5L0 10" fill="#8ba3af"/></marker></defs>'
-            f'<rect width="1000" height="{h}" fill="white"/>' + ''.join(items) + '</svg>')
+def svg(w, h, items):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+            '<defs>'
+            + ''.join(f'<marker id="a-{k}" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">'
+                      f'<path d="M0 0L10 5L0 10z" fill="{v}"/></marker>' for k, v in C.items())
+            + f'</defs><rect width="{w}" height="{h}" fill="white"/>' + ''.join(items) + '</svg>')
 
 
-def text(x, y, s, size=26, color='ink', weight=400, anchor='middle'):
-    return (f'<text x="{x}" y="{y}" font-family="Arial,sans-serif" font-size="{size}" font-weight="{weight}" '
-            f'text-anchor="{anchor}" fill="{C.get(color, color)}">{escape(s)}</text>')
+def T(x, y, s, size=28, color='ink', weight=400, anchor='middle', italic=False):
+    st = ' font-style="italic"' if italic else ''
+    return (f'<text x="{x}" y="{y}" font-family="Arial,Helvetica,sans-serif" font-size="{size}" font-weight="{weight}" '
+            f'text-anchor="{anchor}" fill="{C.get(color, color)}"{st}>{escape(s)}</text>')
 
 
-def box(x, y, w, h, title, sub='', color='blue', size=27, subsize=22):
-    stroke = C[color] if color in C else C['line']
-    out = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{FILL[color]}" stroke="{stroke}" stroke-width="2"/>'
-    if sub:
-        out += text(x + w / 2, y + h / 2 - 6, title, size, color if color in C else 'ink', 600)
-        out += text(x + w / 2, y + h / 2 + 24, sub, subsize)
-    else:
-        out += text(x + w / 2, y + h / 2 + 9, title, size, color if color in C else 'ink', 600)
+def TR(x, y, markup, size=28, color='ink', weight=400, anchor='middle'):
+    return (f'<text x="{x}" y="{y}" font-family="Arial,Helvetica,sans-serif" font-size="{size}" font-weight="{weight}" '
+            f'text-anchor="{anchor}" fill="{C.get(color, color)}">{markup}</text>')
+
+
+def R(x, y, w, h, color='blue', fill=None, sw=2.5, dash=False, rx=10):
+    d = ' stroke-dasharray="10 7"' if dash else ''
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill or FILL.get(color, "white")}" '
+            f'stroke="{C.get(color, color)}" stroke-width="{sw}"{d}/>')
+
+
+def box(x, y, w, h, title, sub=None, color='blue', size=28, subsize=24, fill=None, dash=False):
+    out = R(x, y, w, h, color, fill, dash=dash)
+    lines = [sub] if isinstance(sub, str) else (sub or [])
+    total = size + sum(subsize + 8 for _ in lines)
+    y0 = y + h / 2 - total / 2 + size * 0.82
+    out += T(x + w / 2, y0, title, size, color, 700)
+    for j, s in enumerate(lines):
+        out += T(x + w / 2, y0 + (j + 1) * (subsize + 8), s, subsize, 'ink')
     return out
 
 
-def arrow(x, y, xx, yy):
-    return f'<path d="M{x} {y}L{xx} {yy}" fill="none" stroke="#8ba3af" stroke-width="3" marker-end="url(#a)"/>'
+def A(x1, y1, x2, y2, color='line', sw=3, dash=False):
+    d = ' stroke-dasharray="8 6"' if dash else ''
+    return (f'<path d="M{x1} {y1}L{x2} {y2}" fill="none" stroke="{C[color]}" stroke-width="{sw}"{d} '
+            f'marker-end="url(#a-{color})"/>')
 
 
-def path(d):
-    return f'<path d="{d}" fill="none" stroke="#8ba3af" stroke-width="3" marker-end="url(#a)"/>'
+def P(d, color='line', sw=3, dash=False, arrow=True):
+    da = ' stroke-dasharray="8 6"' if dash else ''
+    m = f' marker-end="url(#a-{color})"' if arrow else ''
+    return f'<path d="{d}" fill="none" stroke="{C[color]}" stroke-width="{sw}"{da}{m}/>'
 
 
-def rect(x, y, w, h, fill, stroke='#ffffff', sw=1.5, rx=2):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+def tokens(x, y, kinds, s=26, gap=5):
+    return ''.join(f'<rect x="{x + j * (s + gap)}" y="{y}" width="{s}" height="{s}" rx="4" fill="{TOK[k]}" '
+                   f'stroke="white" stroke-width="1.5"/>' for j, k in enumerate(kinds))
 
 
-def save(name, items, h=640):
-    NAMES.append(name)
-    (ROOT / f'{name}.svg').write_text(doc(items, h))
+def lock(x, y, color='grey'):
+    c = C[color]
+    return (f'<path d="M{x + 5} {y + 12}v-5a8 8 0 0 1 16 0v5" fill="none" stroke="{c}" stroke-width="3"/>'
+            f'<rect x="{x}" y="{y + 11}" width="26" height="20" rx="3" fill="{c}"/>')
 
 
-# --------------------------------------------------------------------------- causal 3D VAE
-items = [text(30, 42, 'Pixels: 1 + 4k frames', 28, weight=600, anchor='start')]
-x = 30
-cols = ['#cfe3ee'] + ['#e7d2b0'] * 4 + ['#cde5d8'] * 4 + ['#d9d2e9'] * 4
-for j, c in enumerate(cols):
-    items.append(rect(x, 70, 52, 70, c, '#ffffff', 2, 4))
-    x += 56 + (14 if j in (0, 4, 8) else 0)
-items.append(text(x + 10, 115, '…', 34, anchor='start'))
-items += [text(57, 170, 'frame 0', 20, 'muted'), text(205, 170, 'frames 1–4', 20, 'muted'), text(433, 170, 'frames 5–8', 20, 'muted'), text(661, 170, 'frames 9–12', 20, 'muted')]
-items += [box(30, 205, 940, 92, 'Causal 3D encoder', 'temporal ×4 · spatial ×8 × 8 · convolutions see only current and past frames', 'blue', 27, 21)]
-items += [arrow(500, 300, 500, 345), text(30, 385, 'Latent: 1 + k frames', 28, weight=600, anchor='start')]
-for j, (xx, c) in enumerate([(60, '#cfe3ee'), (230, '#e7d2b0'), (458, '#cde5d8'), (686, '#d9d2e9')]):
-    items.append(rect(xx, 405, 60, 60, c, '#ffffff', 2, 4))
-    items.append(text(xx + 30, 492, f'z{j}', 22, 'muted'))
-items.append(text(800, 445, '…', 34, anchor='start'))
-items += [box(30, 520, 455, 100, 'Wan 2.1, 832 × 480', '81 frames → 21 × 60 × 104 × 16', 'green', 25, 21),
-          box(515, 520, 455, 100, 'LTX-Video', 'temporal ×8 · spatial ×32 × 32 · 128 ch', 'gold', 25, 21)]
-save('vae3d', items)
+def save(name, w, h, items):
+    (OUT / f'{name}.svg').write_text(svg(w, h, items))
+    print('wrote', name)
 
-# --------------------------------------------------------------------------- spacetime tokens and 3D RoPE
-items = [text(500, 40, 'From a video latent to one token sequence', 29, weight=600)]
-for d in range(4):  # stacked latent frames
-    items.append(rect(60 + d * 18, 80 + d * 18, 220, 150, ['#cfe3ee', '#e7d2b0', '#cde5d8', '#d9d2e9'][d], '#8ba3af', 1.5, 4))
-gx, gy = 114, 134
-for i in range(1, 4):
-    items.append(f'<line x1="{gx + i * 55}" y1="{gy}" x2="{gx + i * 55}" y2="{gy + 150}" stroke="white" stroke-width="2"/>')
-for i in range(1, 3):
-    items.append(f'<line x1="{gx}" y1="{gy + i * 50}" x2="{gx + 220}" y2="{gy + i * 50}" stroke="white" stroke-width="2"/>')
-items += [text(170, 320, 'T′ × H′ × W′ × 16 latent', 22, 'muted'), text(170, 348, 'cut into 1 × 2 × 2 patches', 22, 'muted')]
-items += [arrow(355, 200, 425, 200)]
-for k in range(9):
-    items.append(rect(440 + k * 58, 170, 50, 60, ['#cfe3ee', '#cfe3ee', '#cfe3ee', '#e7d2b0', '#e7d2b0', '#e7d2b0', '#cde5d8', '#cde5d8', '#cde5d8'][k], '#8ba3af', 1.5, 4))
-items += [text(700, 265, 'N = T′ · H′/2 · W′/2 tokens · 64-dim patch → linear', 22, 'muted'),
-          text(700, 300, 'Wan 2.1, 480p, 81 frames: 21 · 30 · 52 = 32 760 tokens', 22, 'ink', 600)]
-items += [text(30, 400, '3D RoPE: split every attention head into three coordinate groups', 26, weight=600, anchor='start')]
-segs = [(30, 330, 'blue', 'time index f'), (365, 300, 'green', 'row h'), (670, 300, 'gold', 'column w')]
-for x0, w, c, lab in segs:
-    items.append(f'<rect x="{x0}" y="425" width="{w}" height="70" rx="6" fill="{FILL[c]}" stroke="{C[c]}" stroke-width="2"/>')
-    items.append(text(x0 + w / 2, 468, lab, 25, c, 600))
-items += [text(500, 545, 'Each group rotates by its own coordinate, so q·k depends on Δf, Δh, Δw.', 23),
-          text(500, 585, 'Same mechanism as the 2D position IDs in FLUX, plus a time axis.', 23, 'muted')]
-save('spacetime', items)
 
-# --------------------------------------------------------------------------- Wan block
-items = [box(30, 25, 300, 90, 'Noisy video tokens', 'x_t, 3D RoPE ids'), box(350, 25, 300, 90, 'Time t', 'shared MLP → 6 modulations', 'gold'),
-         box(670, 25, 300, 90, 'Prompt', 'umT5 → text tokens', 'green')]
-items += [arrow(180, 120, 180, 160), path('M500 120V140H600V160')]
-items += [box(30, 168, 660, 90, 'Self-attention over all video tokens', 'full 3D attention · scale / shift / gate from t', 'blue', 26, 21)]
-items += [arrow(360, 262, 360, 300), path('M940 120V350H700')]
-items += [box(30, 305, 660, 90, 'Cross-attention: video queries, text keys', 'text never enters the token sequence', 'green', 26, 21)]
-items += [arrow(360, 400, 360, 438)]
-items += [box(30, 443, 660, 90, 'Feed-forward network', 'scale / shift / gate from t', 'blue', 26, 21)]
-items += [text(810, 215, '× L blocks', 30, 'ink', 600), text(810, 255, '30 in 1.3B,', 22, 'muted'), text(810, 285, '40 in 14B', 22, 'muted')]
-items += [arrow(360, 537, 360, 568), text(360, 610, 'Unpatchify → velocity v_θ(x_t, t, c) for every latent voxel', 23, 'ink', 600)]
-save('wan_block', items)
+# ------------------------------------------------------------------ 1 · timeline of video models
+def timeline():
+    """One axis, colour = family; labels on four rows so nothing overlaps."""
+    X = lambda d: 262 + (d - 2022) * 190 if d <= 2024 else 642 + (d - 2024) * 414
+    ax = 100
+    fam = {'grey': 'U-Net + temporal layers', 'blue': 'Full 3D transformer', 'red': 'Streaming, causal'}
+    events = [(2022.27, 'VDM', 'grey', 'u1', 0), (2023.27, 'Video LDM', 'grey', 'd1', 0), (2023.53, 'AnimateDiff', 'grey', 'u1', 0),
+              (2023.88, 'SVD', 'grey', 'd1', 0), (2024.12, 'Sora report', 'blue', 'u1', 0), (2024.53, 'Diffusion Forcing', 'red', 'u2', -40),
+              (2024.6, 'CogVideoX', 'blue', 'u1', 8), (2024.92, 'HunyuanVideo', 'blue', 'u2', 30), (2024.95, 'CausVid', 'red', 'd1', -50),
+              (2025.0, 'LTX-Video', 'blue', 'd2', 40), (2025.15, 'Wan 2.1', 'blue', 'u1', 4), (2025.45, 'Self Forcing', 'red', 'd1', 0),
+              (2025.55, 'Wan 2.2', 'blue', 'u1', 8)]
+    items = []
+    for j, (c, name) in enumerate(fam.items()):
+        y = 52 + j * 46
+        items += [f'<circle cx="16" cy="{y - 8}" r="9" fill="{C[c]}"/>', T(34, y, name, 22, c, 700, 'start')]
+    for year in range(2022, 2026):
+        x = X(year)
+        items += [f'<line x1="{x}" y1="26" x2="{x}" y2="178" stroke="#e2e9ed" stroke-width="2"/>', T(x + 5, 20, str(year), 18, 'muted', 400, 'start')]
+    items.append(f'<line x1="250" y1="{ax}" x2="1390" y2="{ax}" stroke="#9fb1bb" stroke-width="3"/>')
+    rows = {'u1': ax - 20, 'u2': ax - 50, 'd1': ax + 40, 'd2': ax + 70}
+    for d, label, c, row, dx in events:
+        x = X(d)
+        y = rows[row]
+        if row in ('u2', 'd2'):
+            y_end = y + 6 if row == 'u2' else y - 20
+            items.append(f'<line x1="{x}" y1="{ax}" x2="{x + dx}" y2="{y_end}" stroke="{C[c]}" stroke-width="1.5" opacity=".6"/>')
+        items.append(f'<circle cx="{x}" cy="{ax}" r="8" fill="{C[c]}" stroke="white" stroke-width="2"/>')
+        items.append(T(x + dx, y, label, 22, c, 700))
+    save('timeline', 1400, 182, items)
 
-# --------------------------------------------------------------------------- image-to-video conditioning
-items = [text(500, 40, 'Wan image-to-video: what the denoiser receives', 29, weight=600)]
-items += [box(30, 75, 290, 100, 'Noisy video latent', '16 channels', 'blue'),
-          box(355, 75, 290, 100, 'Conditioning latent', 'VAE(first frame, zeros)', 'green'),
-          box(680, 75, 290, 100, 'Mask', '4 ch · which frames are given', 'gold', 27, 21)]
-items += [arrow(175, 180, 175, 230), arrow(500, 180, 500, 230), arrow(825, 180, 825, 230)]
-items += [box(30, 240, 940, 85, 'Concatenate along channels: 16 + 16 + 4 = 36 input channels', '', 'grey', 26)]
-items += [arrow(500, 330, 500, 375)]
-items += [box(30, 385, 600, 100, 'Video DiT', 'self-attention over all frames', 'blue'),
-          box(670, 385, 300, 100, 'CLIP image tokens', 'extra cross-attention', 'green', 26, 20), arrow(668, 435, 636, 435)]
-items += [text(500, 545, 'Frame 0 is copied in as clean evidence; the model fills in the motion.', 24),
-          text(500, 585, 'Text still enters through the text cross-attention of every block.', 22, 'muted')]
-save('i2v', items)
 
-# --------------------------------------------------------------------------- Wan 2.2 experts
-items = [text(500, 40, 'Wan 2.2 A14B: two experts split the noise range', 29, weight=600)]
-items += [f'<rect x="60" y="90" width="880" height="34" rx="6" fill="url(#g)"/>',
-          '<defs><linearGradient id="g"><stop offset="0" stop-color="#2b3e4c"/><stop offset="1" stop-color="#f3f6f8"/></linearGradient></defs>',
-          text(60, 150, 't = 1 · pure noise', 21, 'muted', anchor='start'), text(940, 150, 't = 0 · clean', 21, 'muted', anchor='end'),
-          '<line x1="520" y1="78" x2="520" y2="190" stroke="#b4483c" stroke-width="3" stroke-dasharray="7 6"/>',
-          text(520, 215, 'switch at a fixed SNR threshold', 21, 'red', 600)]
-items += [box(60, 250, 420, 120, 'High-noise expert', '14B · layout, motion, composition', 'blue', 27, 21),
-          box(560, 250, 380, 120, 'Low-noise expert', '14B · detail, texture', 'green', 27, 21)]
-items += [text(500, 440, '27B parameters in total, but each denoiser call runs one 14B expert.', 24, 'ink', 600),
-          text(500, 485, 'Same idea as the SDXL base + refiner pair, inside one sampling loop.', 23),
-          text(500, 530, 'The sampler grid decides how many calls each expert receives.', 23, 'muted')]
-save('wan22', items)
+# ------------------------------------------------------------------ 2 · three ways text enters the model
+def text_paths():
+    items = []
+    cols = [(20, 'Wan 2.1', 'blue'), (485, 'CogVideoX', 'gold'), (950, 'HunyuanVideo', 'red')]
+    for x, name, color in cols:
+        items.append(T(x + 215, 40, name, 32, color, 700))
+    # Wan: video self-attention, text through cross-attention only
+    x = 20
+    items += [tokens(x + 40, 68, ['video'] * 9), T(x + 330, 89, 'video', 22, 'muted', 400, 'start'),
+              box(x + 20, 112, 330, 60, 'Self-attention', None, 'blue', 26),
+              box(x + 20, 202, 330, 60, 'Cross-attention', None, 'blue', 26),
+              box(x + 20, 292, 330, 60, 'FFN', None, 'blue', 26),
+              A(x + 185, 172, x + 185, 198), A(x + 185, 262, x + 185, 288),
+              tokens(x + 375, 186, ['text'], 26), tokens(x + 375, 217, ['text'], 26), tokens(x + 375, 248, ['text'], 26),
+              T(x + 388, 300, 'umT5', 22, 'muted'), A(x + 372, 232, x + 355, 232, 'green')]
+    # CogVideoX: one sequence, shared weights, expert AdaLN
+    x = 485
+    items += [tokens(x + 32, 68, ['text'] * 3 + ['video'] * 9), T(x + 55, 120, 'text', 22, 'muted'), T(x + 250, 120, 'video', 22, 'muted'),
+              box(x + 20, 136, 390, 60, '3D full attention', None, 'gold', 26),
+              box(x + 20, 226, 185, 60, 'Text AdaLN', None, 'green', 24),
+              box(x + 225, 226, 185, 60, 'Vision AdaLN', None, 'gold', 24),
+              box(x + 20, 302, 390, 50, 'Shared FFN', None, 'gold', 24),
+              A(x + 112, 196, x + 112, 222), A(x + 318, 196, x + 318, 222)]
+    # HunyuanVideo: dual-stream blocks, then single-stream blocks
+    x = 950
+    items += [tokens(x + 30, 68, ['text'] * 4), tokens(x + 235, 68, ['video'] * 6),
+              box(x + 20, 112, 175, 52, 'Text weights', None, 'green', 23),
+              box(x + 225, 112, 185, 52, 'Video weights', None, 'gold', 23),
+              box(x + 20, 182, 390, 50, 'Joint attention', None, 'red', 24),
+              T(x + 400, 254, '× 20 dual-stream', 22, 'muted', 400, 'end'),
+              box(x + 20, 266, 390, 86, 'One shared stream', '× 40 single-stream', 'red', 25, 22),
+              A(x + 107, 164, x + 107, 180), A(x + 317, 164, x + 317, 180), A(x + 215, 232, x + 215, 264)]
+    foot = [('N video tokens', 'text: keys and values only'), ('L + N tokens', 'text updated, weights shared'),
+            ('L + N tokens', 'own weights first, then shared')]
+    for (x, _, color), (a, b) in zip(cols, foot):
+        items += [f'<line x1="{x + 20}" y1="378" x2="{x + 410}" y2="378" stroke="#d4dfe5" stroke-width="2"/>',
+                  T(x + 215, 412, a, 25, 'ink', 700), T(x + 215, 446, b, 23, 'muted')]
+    save('text_paths', 1400, 462, items)
 
-# --------------------------------------------------------------------------- CausVid
-items = [box(30, 30, 430, 120, 'Teacher', 'bidirectional video DiT · ~50 steps', 'blue', 28, 21),
-         box(540, 30, 430, 120, 'Student', 'frame-causal attention · 4 steps', 'green', 28, 21)]
-items += [arrow(465, 90, 535, 90), text(500, 185, '① regress on teacher ODE pairs   ② DMD: match the teacher distribution', 22, 'gold', 600)]
-items += [text(30, 250, 'Generation with the student: chunk after chunk', 26, weight=600, anchor='start')]
-for k in range(5):
-    x0 = 30 + k * 190
-    items.append(box(x0, 280, 165, 90, f'chunk {k + 1}', '4 denoiser calls', 'green' if k < 4 else 'grey', 24, 19))
-    if k < 4:
-        items.append(arrow(x0 + 168, 325, x0 + 187, 325))
-items += [box(30, 410, 940, 80, 'KV cache: clean earlier chunks are attended to, never recomputed', '', 'gold', 24)]
-items += [text(500, 545, 'Latency is set by one chunk, not by the whole clip.', 24, 'ink', 600),
-          text(500, 585, 'The bidirectional teacher is only needed during training.', 22, 'muted')]
-save('causvid', items)
 
-# --------------------------------------------------------------------------- Self Forcing
-items = [text(30, 40, 'Teacher forcing (training)', 27, 'blue', 600, 'start')]
-for k in range(4):
-    items.append(box(30 + k * 120, 60, 105, 70, f'GT {k + 1}', '', 'blue', 22))
-items += [arrow(515, 95, 560, 95), box(570, 60, 160, 70, 'predict 5', '', 'gold', 23)]
-items += [text(30, 190, 'Inference', 27, 'red', 600, 'start')]
-for k in range(4):
-    items.append(box(30 + k * 120, 210, 105, 70, f'gen {k + 1}', '', 'red', 22))
-items += [arrow(515, 245, 560, 245), box(570, 210, 160, 70, 'predict 5', '', 'gold', 23),
-          text(860, 230, 'context never', 21, 'red'), text(860, 258, 'seen in training', 21, 'red')]
-items += ['<line x1="30" y1="320" x2="970" y2="320" stroke="#cddce3" stroke-width="2"/>']
-items += [text(30, 370, 'Self Forcing (training)', 27, 'green', 600, 'start')]
-for k in range(5):
-    items.append(box(30 + k * 120, 390, 105, 70, f'gen {k + 1}', '', 'green', 22))
-    if k < 4:
-        items.append(arrow(30 + k * 120 + 105, 425, 30 + k * 120 + 118, 425))
-items += [box(650, 390, 320, 70, 'loss on the whole clip', '', 'gold', 23)]
-items += [text(500, 520, 'Roll out with the KV cache exactly as at test time, then score the rollout', 23, 'ink', 600),
-          text(500, 560, 'with a distribution-level loss (DMD, SiD or GAN).', 23),
-          text(500, 600, 'Gradients pass only through the last denoising step of each frame.', 21, 'muted')]
-save('self_forcing', items)
+# ------------------------------------------------------------------ 3 · one training recipe
+def train_recipe():
+    items = [box(20, 20, 300, 78, 'Causal 3D VAE', 'frozen', 'grey', 27, 22),
+             box(20, 120, 300, 78, 'Text encoder', 'frozen', 'grey', 27, 22),
+             lock(282, 30), lock(282, 130),
+             A(322, 59, 420, 92, 'grey'), A(322, 159, 420, 126, 'grey'),
+             box(425, 50, 330, 108, 'Video DiT', 'the only trained part', 'blue', 32, 23),
+             A(757, 104, 835, 104, 'blue'),
+             R(840, 22, 540, 164, 'green'), T(1110, 60, 'Flow-matching loss', 28, 'green', 700),
+             TR(1110, 101, 'x<tspan baseline-shift="sub" font-size="18">t</tspan> = (1 − t)·x<tspan baseline-shift="sub" font-size="18">0</tspan> + t·ε,   t ~ logit-normal', 25),
+             TR(1110, 145, '‖ v<tspan baseline-shift="sub" font-size="18">θ</tspan>(x<tspan baseline-shift="sub" font-size="18">t</tspan>, t, c) − (ε − x<tspan baseline-shift="sub" font-size="18">0</tspan>) ‖²', 27),
+             T(20, 242, 'Wan 2.1 curriculum: same model, growing data', 25, 'ink', 700, 'start')]
+    stages = [('Images', '256 px'), ('Images + video', '192 px, 5 s'), ('Images + video', '480 px'),
+              ('Images + video', '720 px'), ('Fine-tune', 'curated clips')]
+    w, x = 262, 20
+    for j, (a, b) in enumerate(stages):
+        col = ['grey', 'gold', 'gold', 'gold', 'green'][j]
+        tip = 0 if j == len(stages) - 1 else 22
+        pts = f'{x},258 {x + w - tip},258 {x + w},301 {x + w - tip},344 {x},344' + ('' if j == 0 else f' {x + 22},301')
+        items.append(f'<polygon points="{pts}" fill="{FILL[col]}" stroke="{C[col]}" stroke-width="2.5"/>')
+        cx = x + w / 2 + (8 if j else -4)
+        items += [T(cx, 293, a, 25, col, 700), T(cx, 325, b, 22, 'ink')]
+        x += w + 9
+    items += [R(20, 370, 1360, 62, 'grey', '#f6f8f9', 2, True),
+              T(700, 410, 'Video LDM, AnimateDiff: start from a trained image model, freeze it, train only temporal layers', 24, 'muted')]
+    save('train_recipe', 1400, 446, items)
 
-# --------------------------------------------------------------------------- sampling cost of one video
-items = [text(500, 40, 'Cost of one generated video', 30, weight=600)]
-items += [box(30, 80, 280, 110, 'Sampler steps', '30–50 calls', 'blue'), text(345, 145, '×', 40, 'ink', 600),
-          box(380, 80, 260, 110, 'CFG', '×2: cond + uncond', 'gold'), text(675, 145, '×', 40, 'ink', 600),
-          box(710, 80, 260, 110, 'One call', '32 760 tokens, full 3D', 'green', 27, 21)]
-items += [arrow(500, 200, 500, 250)]
-items += [box(30, 260, 940, 90, '≈ 100 transformer passes over 33k tokens for a 5-second 480p clip', '', 'grey', 25)]
-items += [text(30, 420, 'Levers:', 27, 'ink', 600, 'start'),
-          text(160, 420, 'better solver and grid  →  fewer steps', 24, 'blue', anchor='start'),
-          text(160, 465, 'guidance distillation  →  one call per step', 24, 'gold', anchor='start'),
-          text(160, 510, 'step distillation (CausVid, DMD)  →  4 steps', 24, 'green', anchor='start'),
-          text(160, 555, 'caching between steps  →  skip some calls', 24, 'muted', anchor='start')]
-save('video_cost', items)
 
-print('diagrams:', ' '.join(NAMES))
+# ------------------------------------------------------------------ 4 · what one clip costs
+def call_budget():
+    items = [box(30, 20, 520, 80, 'Text encoder', 'runs once', 'green', 30, 24),
+             A(290, 102, 290, 148, 'line'),
+             R(30, 150, 520, 300, 'blue', '#f7fbfd', 3, True),
+             T(290, 198, '× steps × (2 with CFG)', 30, 'blue', 700),
+             box(75, 236, 430, 170, 'Video DiT', ['N tokens per call', 'attention cost grows as N²'], 'blue', 34, 25),
+             A(290, 452, 290, 498, 'line'),
+             box(30, 500, 520, 80, 'VAE decoder', 'runs once', 'green', 30, 24)]
+    levers = [(140, 'Fewer steps', ['solver, time shift,', 'distillation'], 'green', 552, 205),
+              (292, 'Fewer tokens', ['3D VAE, patches'], 'gold', 507, 357),
+              (444, 'One call per step', ['guidance', 'distillation'], 'red', 552, 432)]
+    for y, title, sub, color, tx, ty in levers:
+        items += [box(620, y, 340, 136, title, sub, color, 28, 24), A(618, y + 68, tx, ty, color)]
+    save('call_budget', 980, 600, items)
+
+
+# ------------------------------------------------------------------ 5 · bidirectional vs causal timing
+def stream_timeline():
+    items = [T(20, 64, 'Bidirectional', 30, 'blue', 700, 'start'), T(20, 98, '50 steps, whole clip', 23, 'muted', 400, 'start')]
+    for j in range(25):
+        items.append(f'<rect x="{330 + j * 44}" y="40" width="40" height="64" rx="3" fill="{FILL["blue"]}" stroke="{C["blue"]}" stroke-width="1.5"/>')
+    items += [f'<line x1="1432" y1="22" x2="1432" y2="122" stroke="{C["red"]}" stroke-width="4"/>',
+              T(1424, 140, 'first frame shown', 22, 'red', 700, 'end')]
+    items += [T(20, 214, 'Causal', 30, 'gold', 700, 'start'), T(20, 248, '4 steps per chunk', 23, 'muted', 400, 'start')]
+    for c in range(6):
+        x = 330 + c * 186
+        items.append(R(x, 188, 170, 64, 'gold', None, 2, rx=6))
+        for s in range(1, 4):
+            items.append(f'<line x1="{x + s * 42.5}" y1="194" x2="{x + s * 42.5}" y2="246" stroke="{C["gold"]}" stroke-width="1.5" opacity=".6"/>')
+        items.append(T(x + 85, 230, f'chunk {c + 1}', 22, 'ink', 600))
+        if c:
+            items.append(P(f'M{x + 40} 186 C {x + 20} 160, {x - 120} 160, {x - 140} 186', 'gold', 2.5, True))
+    items += [f'<line x1="500" y1="176" x2="500" y2="276" stroke="{C["green"]}" stroke-width="4"/>',
+              T(508, 298, 'first frame shown', 22, 'green', 700, 'start'),
+              T(1440, 292, 'dashed: KV cache, past chunks are not recomputed', 22, 'gold', 400, 'end'),
+              A(330, 312, 1440, 312, 'line', 2.5), T(1440, 340, 'wall-clock time', 22, 'muted', 400, 'end')]
+    save('stream_timeline', 1460, 350, items)
+
+
+if __name__ == '__main__':
+    timeline(); text_paths(); train_recipe(); call_budget(); stream_timeline()

@@ -16,7 +16,14 @@ md('''# Practice · solvers on an exact model, then images and video
 Part 1 runs on CPU in seconds and has been executed. It uses an **exact** denoiser for a 2D Gaussian mixture, so every error you see is a solver error.
 Part 2 needs a Colab GPU: set `RUN_GPU = True`. It swaps samplers on Stable Diffusion 1.5 with fixed initial noise and samples a short clip with Wan 2.1 T2V 1.3B. GPU results are **not** precomputed; save the executed notebook to keep them.
 
-Before every cell, write down your prediction.''')
+Before every cell, write down your prediction. Predict-then-run sheet:
+
+1. At 8 calls, which solver is worst?
+2. From 32 to 64 calls, by what factor does each solver's error drop?
+3. With ancestral sampling, what share of samples ends in the same mode as the ODE sample from the same noise?
+4. At which guidance scale does 2M stop beating Euler at 16 calls?
+5. Wan uses a time shift of 3–5. Will a shift of 3 help this 2D model?
+6. Which single change halves the cost of a Wan clip without touching the solver?''')
 
 md('''## 1 · An exact denoiser and three solvers
 
@@ -80,7 +87,13 @@ for n in [8, 12, 16, 24, 32, 64]:
     print(f'{n:4d}  {err(euler(x_T, karras(n))[0]):.4f}  {err(xh):.4f}  {err(dpmpp_2m(x_T, karras(n))[0]):.4f}   (Heun: {nh} calls)')
 ''', True)
 
-md('''**Questions.** (a) Estimate the slopes between 32 and 64 calls. (b) Why does Heun lose at 8 calls? (c) Replace `karras` by a grid uniform in σ and rerun: which solver suffers most?''')
+md('''**Questions.** (a) Estimate the slopes between 32 and 64 calls. (b) Why does Heun lose at 8 calls? (c) Which solver suffers most from a grid uniform in σ? Run the next cell.''')
+code('''uniform = lambda n: np.append(np.linspace(20.0, 0.004, n), 0.0)
+loglin = lambda n: np.append(np.exp(np.linspace(np.log(20.0), np.log(0.004), n)), 0.0)
+print('12 calls (Heun: 13)   Euler    Heun   DPM++2M')
+for name, grid in [('Karras', karras), ('uniform in log sigma', loglin), ('uniform in sigma', uniform)]:
+    print(f'{name:21s} {err(euler(x_T, grid(12))[0]):.3f}  {err(heun(x_T, grid(7))[0]):.3f}  {err(dpmpp_2m(x_T, grid(12))[0]):.3f}')
+''', True)
 
 md('''## 2 · Same initial noise: ODE versus ancestral
 
@@ -102,7 +115,25 @@ for n in [10, 40, 160]:
           f' | ancestral: distance {err(xa):.3f}, same mode {np.mean(mode(xa) == mode(ref)):.2f}')
 ''', True)
 
-md('''## 3 · Video tokens and the time shift
+md('''## 3 · Guidance makes the field sharp
+
+Classifier-free guidance on the toy: the "condition" keeps three of the six modes. The guided denoiser is $D_u + w(D_c - D_u)$. Each solver is compared with a 2000-step reference at the same $w$.''')
+code('''LABEL = np.array([0, 1, 0, 1, 0, 1])
+def guided(w, cls=1):
+    mu_c = MU[LABEL == cls]
+    return lambda x, s: denoiser(x, s) + w * (denoiser(x, s, mu_c) - denoiser(x, s))
+
+xg = x_T[:1000]
+for w in [1, 3, 7]:
+    D = guided(w)
+    ref_w = heun(xg, karras(2000), D)[0]
+    e = lambda x: np.sqrt(((x - ref_w) ** 2).sum(1)).mean()
+    print(f'w = {w}:', ' | '.join(
+        f'{n}: Euler {e(euler(xg, karras(n), D)[0]):.3f}, 2M {e(dpmpp_2m(xg, karras(n), D)[0]):.3f}'
+        for n in [12, 16, 24, 32]))
+''', True)
+
+md('''## 4 · Video tokens and the time shift
 
 Compute tokens per call from the VAE factors and the patch size, then the shift that keeps the coarse-scale SNR of a reference resolution.''')
 code('''def tokens(frames, h, w, t_factor=4, s_factor=8, patch=(1, 2, 2)):
@@ -121,9 +152,40 @@ print(f'720p vs 480p: alpha = sqrt(pixel ratio) = {alpha:.2f}; 3.0 * alpha = {3 
 print('t = 0.5 after shift 1 / 3 / 5:', [round(shift(0.5, a), 3) for a in (1, 3, 5)])
 ''', True)
 
-md('''## 4 · GPU: swap samplers with fixed noise (Stable Diffusion 1.5)
+md('''## 5 · Does the time shift help a 2D model?
 
-Fix the initial latent, change only the scheduler and the number of steps. Measure the latent distance to a 100-step DPM-Solver++ reference. Rows are indexed by **steps**: Heun makes about two network calls per step, so compare it at equal calls (Heun at 10 steps ≈ Euler at 20). Predict: which sampler's distance does **not** decrease with more steps?''')
+Rectified flow on the same toy: $x_t = (1-t)x_0 + t\\epsilon$, velocity $v = (x_t - D)/t$ with $\\sigma = t/(1-t)$. Euler in $t$ on a grid shifted by $\\alpha$.''')
+code('''def fm_velocity(x, t):
+    if t >= 1:
+        return x - MU.mean(0)
+    return (x - denoiser(x / (1 - t), t / (1 - t))) / t
+
+def fm_euler(x, ts):
+    for t, tn in zip(ts[:-1], ts[1:]):
+        x = x + (tn - t) * fm_velocity(x, t)
+    return x
+
+eps = np.random.default_rng(2).standard_normal((2000, 2))
+grid = lambda n, a: shift(np.linspace(0.999, 0, n + 1), a)
+ref_fm = fm_euler(eps, grid(4000, 1.0))
+print('shift   8 steps  12 steps  24 steps  48 steps')
+for a in [0.5, 1, 3, 5]:
+    print(f'{a:5}', '  '.join(f'{np.sqrt(((fm_euler(eps, grid(n, a)) - ref_fm) ** 2).sum(1)).mean():8.3f}' for n in (8, 12, 24, 48)))
+''', True)
+md('''A 2D point has no redundant neighbours, and the mode is chosen at medium noise, so pushing steps toward noise does not pay off here. The shift compensates for many correlated tokens; it is not a universal improvement.''')
+
+md('''## 6 · What one clip costs
+
+Calls = steps × (2 with CFG). Token-calls = calls × tokens per call.''')
+code('''for name, steps, cfg, n in [('Wan 2.1 480p, CFG', 50, 2, 32760), ('Wan 2.1 720p, CFG', 50, 2, 75600),
+                            ('HunyuanVideo 720p, distilled guidance', 50, 1, 118800),
+                            ('LTX-Video 768x512, 20 steps, CFG', 20, 2, 6144)]:
+    print(f'{name:38s} {steps * cfg:4d} calls, {steps * cfg * n / 1e6:5.2f} M token-calls')
+''', True)
+
+md('''## 7 · GPU (homework): swap samplers with fixed noise (Stable Diffusion 1.5)
+
+Fix the initial latent, change only the scheduler and the number of steps. Measure the latent distance to a 100-step DPM-Solver++ reference. Rows are indexed by **steps**: Heun makes about two network calls per step, so compare it at equal calls (Heun at 10 steps ≈ Euler at 20). Predict: which sampler's distance does **not** decrease with more steps? Note that a DPM++ reference slightly favours the DPM family. The image-grid cell after it is optional.''')
 code('''RUN_GPU = False  # set True in a Colab GPU runtime
 if RUN_GPU:
     import time, torch
@@ -169,9 +231,13 @@ code('''if RUN_GPU:
     print('rows:', names, '| columns: steps', steps)
 ''')
 
-md('''## 5 · GPU: Wan 2.1 T2V 1.3B — shift and steps
+md('''## 8 · GPU (homework): Wan 2.1 T2V 1.3B — shift, guidance and length
 
-The diffusers example needs about 13 GB of GPU memory (the ~8.2 GB in the Wan README assumes model offloading and T5 on the CPU); an A100/L4 class runtime is comfortable, a T4 may be very slow or fail. Use 33 frames (1 + 4·8) to keep the run short. Compare `flow_shift` 1, 3 and 8 at 20 steps, then 10 versus 30 steps at the best shift.''')
+The diffusers example needs about 13 GB of GPU memory (the ~8.2 GB in the Wan README assumes model offloading and T5 on the CPU); an A100/L4 class runtime is comfortable, a T4 may be very slow or fail. Three experiments, each printing seconds per transformer call:
+
+1. `flow_shift` 1, 3 and 8 at 20 steps (look at layout and motion);
+2. `guidance_scale` 1.0 versus 5.0 with the same seed: without CFG the pipeline should skip the unconditional pass, so expect about half the time;
+3. `num_frames` 17, 33 and 49 at 10 steps: compare the growth of seconds per call with N and N².''')
 code('''RUN_VIDEO = False
 if RUN_GPU and RUN_VIDEO:
     import time, torch
@@ -183,14 +249,23 @@ if RUN_GPU and RUN_VIDEO:
     wan.enable_model_cpu_offload()
     prompt = 'A red kite flies over a green hill on a windy day, clouds moving fast'
     negative = 'blurry, distorted, static, low quality'
-    for shift_value, steps in [(1.0, 20), (3.0, 20), (8.0, 20), (3.0, 10), (3.0, 30)]:
+
+    def sample(shift_value=3.0, steps=20, cfg=5.0, frames=33):
         wan.scheduler = UniPCMultistepScheduler.from_config(wan.scheduler.config, flow_shift=shift_value)
         t0 = time.time()
-        frames = wan(prompt=prompt, negative_prompt=negative, height=480, width=832, num_frames=33,
-                     num_inference_steps=steps, guidance_scale=5.0,
-                     generator=torch.Generator('cpu').manual_seed(0)).frames[0]
-        path = f'wan_shift{shift_value:g}_steps{steps}.mp4'
-        export_to_video(frames, path, fps=16)
-        print(f'shift {shift_value:>3}, {steps} steps: {time.time() - t0:.0f}s -> {path}')
+        out = wan(prompt=prompt, negative_prompt=negative, height=480, width=832, num_frames=frames,
+                  num_inference_steps=steps, guidance_scale=cfg, generator=torch.Generator('cpu').manual_seed(0)).frames[0]
+        dt = time.time() - t0
+        path = f'wan_shift{shift_value:g}_steps{steps}_cfg{cfg:g}_f{frames}.mp4'
+        export_to_video(out, path, fps=16)
+        print(f'shift {shift_value:>3}, {steps} steps, cfg {cfg}, {frames} frames: {dt:.0f}s, '
+              f'{dt / (steps * (2 if cfg > 1 else 1)):.2f}s per call -> {path}')
+
+    for a in [1.0, 3.0, 8.0]:
+        sample(shift_value=a)
+    for cfg in [1.0, 5.0]:
+        sample(cfg=cfg)
+    for frames in [17, 33, 49]:
+        sample(steps=10, frames=frames)
 ''')
-md('''**Hypotheses to check (not precomputed):** a too-small shift should hurt layout and motion; a very large shift should cost fine detail; fewer steps should cost detail before composition. Record what you actually see. Write down the time per denoiser call and compare it with a 512² image step from Part 4.''')
+md('''**Hypotheses to check (not precomputed):** a too-small shift should hurt layout and motion; a very large shift should cost fine detail; without CFG a call should cost the same, but there are half as many calls. Seconds per call include VAE decoding and offloading, so treat them as rough.''')
