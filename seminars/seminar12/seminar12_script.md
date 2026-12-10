@@ -2,7 +2,7 @@
 
 **MIPT / YSDA · 10 декабря 2026 · 100 минут**
 
-Основной маршрут: слайды 1–34 (90 минут), 10 минут на CPU-практику и вопросы. Ячейки notebook 1–34 соответствуют слайдам, дальше идёт практика.
+Основной маршрут: слайды 1–34 (88 минут), 12 минут на CPU-практику и вопросы. Ячейки notebook 1–34 соответствуют слайдам, дальше идёт практика.
 
 В HTML **N** открывает заметки, **M** — полные формулы (где есть кнопка), клик по рисунку увеличивает его; ссылки «⤢» внизу слайда открывают дополнительные рисунки из статей, ссылки «▶» — дополнительные ролики. На слайдах с вопросом сначала дайте аудитории ответить, затем раскройте наблюдение.
 
@@ -23,44 +23,44 @@
 | 3–5 мин | 3 | Every video model has the same five parts |
 | 5–8 мин | 4 | What one video clip costs |
 | 8–11 мин | 5 | Causal 3D VAE: compress time as well |
-| 11–14 мин | 6 | Spacetime patches and 3D RoPE |
-| 14–17 мин | 7 | First recipe: insert temporal layers into an image model |
-| 17–20 мин | 8 | AnimateDiff: a plug-in motion module |
-| 20–23 мин | 9 | Factorised or full 3D attention? |
-| 23–26 мин | 10 | Wan 2.1: the whole model |
-| 26–29 мин | 11 | Inside a Wan block |
-| 29–32 мин | 12 | One training recipe: images first, then video |
-| 32–35 мин | 13 | Image-to-video: condition on the first frame |
-| 35–38 мин | 14 | VACE: control and editing through one interface |
-| 38–41 мин | 15 | HunyuanVideo: one 13B model, text as tokens |
-| 41–44 мин | 16 | CogVideoX: one sequence and expert AdaLN |
-| 44–46 мин | 17 | Three ways text enters the model |
-| 46–48 мин | 18 | LTX-Video: compress harder, denoise in the decoder |
-| 48–51 мин | 19 | The next step: compress harder, upsample later |
-| 51–54 мин | 20 | Same skeleton, three choices |
-| 54–56 мин | 21 | Sampling in one slide |
-| 56–59 мин | 22 | Why more tokens need a shifted time grid |
-| 59–61 мин | 23 | The shift in the sampler grid |
-| 61–64 мин | 24 | How video models are sampled |
-| 64–67 мин | 25 | Three ways to pay for fewer calls |
-| 67–70 мин | 26 | Wan 2.2: experts for high and low noise |
-| 70–72 мин | 27 | What runs on which GPU |
-| 72–74 мин | 28 | Why a bidirectional model cannot stream |
-| 74–78 мин | 29 | CausVid: a causal few-step student |
-| 78–80 мин | 30 | Autoregressive rollouts drift |
-| 80–83 мин | 31 | Self Forcing: train on your own rollouts |
-| 83–85 мин | 32 | One prompt, three models |
-| 85–88 мин | 33 | Beyond the training length |
-| 88–90 мин | 34 | From clips to real-time worlds |
-| 90–100 мин | — | CPU-практика 1–4 в notebook и вопросы |
+| 11–14 мин | 6 | Inside the causal 3D VAE |
+| 14–17 мин | 7 | Spacetime patches and 3D RoPE |
+| 17–20 мин | 8 | First recipe: insert temporal layers into an image model |
+| 20–23 мин | 9 | AnimateDiff: a plug-in motion module |
+| 23–26 мин | 10 | Factorised or full 3D attention? |
+| 26–29 мин | 11 | Wan 2.1: the whole model |
+| 29–31 мин | 12 | Wan 2.1: styles and text in the frame |
+| 31–34 мин | 13 | Inside a Wan block |
+| 34–37 мин | 14 | One training recipe: images first, then video |
+| 37–40 мин | 15 | Image-to-video: condition on the first frame |
+| 40–41 мин | 16 | Image-to-video in practice |
+| 41–44 мин | 17 | VACE: control and editing through one interface |
+| 44–47 мин | 18 | HunyuanVideo: one 13B model, text as tokens |
+| 47–50 мин | 19 | CogVideoX: one sequence and expert AdaLN |
+| 50–52 мин | 20 | Three ways text enters the model |
+| 52–54 мин | 21 | LTX-Video: compress harder, denoise in the decoder |
+| 54–55 мин | 22 | LTX-Video: text-to-video examples |
+| 55–58 мин | 23 | The next step: compress harder, upsample later |
+| 58–61 мин | 24 | Same skeleton, three choices |
+| 61–63 мин | 25 | Sampling in one slide |
+| 63–67 мин | 26 | How video models are sampled |
+| 67–70 мин | 27 | Three ways to pay for fewer calls |
+| 70–73 мин | 28 | Wan 2.2: experts for high and low noise |
+| 73–75 мин | 29 | What runs on which GPU |
+| 75–77 мин | 30 | Why a bidirectional model cannot stream |
+| 77–81 мин | 31 | CausVid: a causal few-step student |
+| 81–83 мин | 32 | Autoregressive rollouts drift |
+| 83–86 мин | 33 | One prompt, three models |
+| 86–88 мин | 34 | From clips to real-time worlds |
+| 88–100 мин | — | CPU-практика 1–4 в notebook и вопросы |
 
-Части: Карта — слайды 1–3 (5 мин); Токены и сжатие — слайды 4–6 (9 мин); От картиночных моделей к видео — слайды 7–9 (9 мин); Видео-трансформеры — слайды 10–20 (31 мин); Сэмплирование и цена — слайды 21–27 (18 мин); Потоковое и длинное видео — слайды 28–34 (18 мин).
+Части: Карта — слайды 1–3 (5 мин); Токены и сжатие — слайды 4–7 (12 мин); От картиночных моделей к видео — слайды 8–10 (9 мин); Видео-трансформеры — слайды 11–24 (35 мин); Сэмплирование и цена — слайды 25–29 (14 мин); Потоковое видео — слайды 30–34 (13 мин).
 
 ## 1 · Video diffusion models (1 мин)
 
 *Вывод слайда:* Seminar 12 · MIPT / YSDA · 10 December 2026
 
-**Сказать:** Сегодня семинар целиком про видео. Видео-модель устроена как картиночная латентная диффузия, но каждый вызов сети обрабатывает целый ролик — десятки тысяч токенов. Поэтому почти все решения в архитектурах и сэмплерах — способы уменьшить токены на вызов или вызовы на ролик. Четыре части: токены и сжатие, путь от картиночных моделей к видео-трансформерам (Wan, HunyuanVideo, CogVideoX, LTX-Video), сэмплирование и цена, потоковое и длинное видео.
+**Сказать:** Сегодня семинар целиком про видео. Видео-модель устроена как картиночная латентная диффузия, но каждый вызов сети обрабатывает целый ролик — десятки тысяч токенов. Поэтому почти все решения в архитектурах и сэмплерах — способы уменьшить токены на вызов или вызовы на ролик. Четыре части: токены и сжатие, путь от картиночных моделей к видео-трансформерам (Wan, HunyuanVideo, CogVideoX, LTX-Video), сэмплирование и цена, потоковое видео.
 
 **Показать:** Части на титульном слайде.
 
@@ -110,17 +110,41 @@
 
 *Вывод слайда:* Frame counts like 81 and 129 come from 1 + 4k; an image is a one-frame video.
 
-**Сказать:** Это оригинальная схема Wan-VAE. Видео-VAE сжимает не только пространство (8 × 8), но и время (в 4 раза): голубые блоки уменьшают только пространство, оранжевые — пространство и время. Важная деталь — каузальность: свёртки по времени смотрят только на текущий и прошлые кадры. Поэтому первый кадр кодируется отдельно, а дальше каждые 4 кадра дают один латентный кадр: 1 + T кадров → 1 + T/4 латентов. Отсюда «странные» числа кадров вроде 81 и 129. Бонус каузальности: картинка — это видео из одного кадра, и одна модель учится на картинках и на видео. Степень сжатия — компромисс: Wan, HunyuanVideo и CogVideoX сжимают в 48 раз, LTX-Video — в 192 раза, зато теряет детали (вернёмся к этому).
+**Сказать:** Зачем видео отдельный VAE. Можно было бы взять картиночный VAE и кодировать кадры по одному — так сделал Video LDM. Две проблемы. Первая — токены: кадров в латенте столько же, сколько в видео, 81 вместо 21, то есть в 4 раза больше токенов и в 16 раз больше пар внимания. Вторая — мерцание: картиночный VAE не знает о соседних кадрах, и мелкие детали восстанавливаются чуть по-разному в каждом кадре; Video LDM пришлось дообучать декодер с временными слоями и 3D-дискриминатором. CogVideoX в таблице 1 сравнивает 2D-VAE SDXL с 3D-вариантами по метрике мерцания — L1-разнице соседних кадров.
 
-**Показать:** Размерности под схемой: [1 + T, H, W, 3] → [1 + T/4, H/8, W/8, C].
+**Сказать:** Решение — сжимать и время. Это оригинальная схема Wan-VAE: голубые блоки уменьшают только пространство, оранжевые — пространство и время; итог 8 × 8 по пространству и 4 по времени. Ключевая деталь — каузальность: свёртка по времени дополняется только прошлыми кадрами, поэтому латентный кадр никогда не видит будущее. Отсюда правило 1 + 4k: у первого кадра нет прошлого, он кодируется один, а дальше каждые 4 новых кадра дают один латентный. 81 = 1 + 4 · 20 кадров → 21 латент, 129 = 1 + 4 · 32 → 33. Бонусы каузальности: картинка — это видео из одного кадра, и одна модель учится на картинках и видео; а длинное видео можно кодировать кусками (следующий слайд).
 
-**Если спросят:** Длинное видео не помещается в память целиком, поэтому Wan-VAE кодирует его кусками и кэширует признаки причинных свёрток с границы предыдущего куска (feature cache, рис. 6 статьи Wan, кнопка под слайдом). Ошибки VAE видны как мерцание деталей между кадрами; поэтому качество видео-VAE — отдельная большая часть статей Wan и HunyuanVideo.
+**Сказать:** Числа для Wan на 480p: 81 × 480 × 832 × 3 ≈ 97 млн чисел → 21 × 60 × 104 × 16 ≈ 2.1 млн, в 46 раз меньше. Номинальное сжатие 4 · 8 · 8 · 3 / 16 = 48; чуть меньше, потому что первый кадр не сжат по времени. Так же — 4 × 8 × 8 и 16 каналов — сжимают HunyuanVideo и CogVideoX. LTX-Video сжимает в 192 раза и теряет детали — вернёмся к этому.
+
+**Показать:** Размерности под схемой: [1 + T, H, W, 3] → [1 + T/4, H/8, W/8, C]. Кнопка под слайдом — схема 1 + 4k: какие пиксельные кадры попадают в какой латентный.
+
+**Если спросят:** Почему не сжать время в 8 раз? Можно (LTX-Video так и делает), но каждый латентный кадр тогда отвечает за большее движение, и восстанавливать детали труднее — это тот же компромисс, что и по пространству.
+
+**Переход:** Что внутри у голубых и оранжевых блоков?
+
+**Источники:** [Wan Team · Wan 2.1 paper · 2025](https://arxiv.org/abs/2503.20314); [Blattmann et al. · Video LDM · 2023](https://arxiv.org/abs/2304.08818); [Yang et al. · CogVideoX · 2024](https://arxiv.org/abs/2408.06072); [HaCohen et al. · LTX-Video · 2024](https://arxiv.org/abs/2501.00103)
+
+## 6 · Inside the causal 3D VAE (3 мин)
+
+*Вывод слайда:* The VAE is a causal CNN with one attention layer inside frames; the transformer starts only after it.
+
+**Сказать:** Что такое каузальный блок. Возьмём обычную 3D-свёртку с ядром 3 по времени: выход для кадра t смешивает кадры t − 1, t и t + 1, то есть заглядывает в будущее (верхний ряд слева). Каузальная свёртка — та же свёртка, только оба соседа берутся из прошлого: t − 2, t − 1 и t. Технически это просто паддинг: перед видео дописывают два нулевых кадра, а после — ни одного. Отсюда сразу два следствия. Первый кадр видит только себя и нули — он кодируется как картинка, поэтому картинка — это видео из одного кадра (нижний ряд). И добавление новых кадров в конец никогда не меняет уже посчитанные латенты — видео можно кодировать кусками.
+
+**Сказать:** Справа энкодер Wan-VAE целиком: это стопка каузальных остаточных блоков (две каузальные свёртки и skip-соединение) с понижением разрешения между стадиями. Голубые и оранжевые блоки со схемы на прошлом слайде — это и есть понижения: первое только по пространству (2D-свёртка с шагом 2 на каждом кадре), второе и третье — по пространству и времени (плюс каузальная свёртка по времени с шагом 2). Размеры на стрелках: 81 × 480 × 832 → 81 × 240 × 416 → 41 × 120 × 208 → 21 × 60 × 104. В конце внимание — одно, внутри каждого кадра — и свёртка в 16 латентных каналов (точнее, в 32: среднее и логарифм дисперсии). Трансформера внутри VAE нет: это свёрточная сеть на 127M параметров вместе с декодером.
+
+**Показать:** Слева сравнить рамки ядра в первых двух рядах: красная захватывает t + 1, зелёная — нет. В нижнем ряду пунктирные «zero» — паддинг перед кадром 0.
+
+**Если спросят:** Почему RMSNorm, а не GroupNorm? GroupNorm усредняет и по времени, то есть подмешивает статистику будущих кадров; авторы заменили её на RMSNorm по каналам, чтобы сохранить каузальность. Это же позволило кодировать видео кусками с кэшем признаков: первый кадр, затем по 4 кадра, а каждая каузальная свёртка берёт два последних кадра предыдущего куска из кэша (рис. 6 статьи Wan — кнопка под слайдом).
+
+**Если спросят:** Как обучают VAE? В три стадии: сначала 2D-VAE той же структуры на картинках; затем его расширяют до 3D и учат на роликах 128 × 128 по 5 кадров с потерями L1, KL и LPIPS (веса 3, 3e-6 и 3); в конце дообучают на качественных роликах разного разрешения с GAN-потерей от 3D-дискриминатора. Декодер зеркален энкодеру; в пространственном повышении разрешения авторы вдвое уменьшили число входных каналов — минус 33% памяти на инференсе.
+
+**Если спросят:** А у других моделей? VAE CogVideoX устроен так же: стадии остаточных блоков, одни понижают разрешение в 2D, другие в 3D, и модулей внимания нет вовсе; обучают его на L1, LPIPS и KL, затем добавляют GAN-потерю от 3D-дискриминатора. Отдельной функции потерь против мерцания нет ни у Wan, ни у CogVideoX: мерцание у CogVideoX — метрика в таблице 1, а не потеря.
 
 **Переход:** Латент нужно превратить в последовательность токенов.
 
-**Источники:** [Wan Team · Wan 2.1 paper · 2025](https://arxiv.org/abs/2503.20314); [Kong et al. · HunyuanVideo · 2024](https://arxiv.org/abs/2412.03603); [Yang et al. · CogVideoX · 2024](https://arxiv.org/abs/2408.06072); [HaCohen et al. · LTX-Video · 2024](https://arxiv.org/abs/2501.00103)
+**Источники:** [Wan Team · Wan 2.1 paper · 2025](https://arxiv.org/abs/2503.20314); [Wan 2.1 · model code](https://github.com/Wan-Video/Wan2.1/blob/main/wan/modules/model.py); [Yang et al. · CogVideoX · 2024](https://arxiv.org/abs/2408.06072)
 
-## 6 · Spacetime patches and 3D RoPE (3 мин)
+## 7 · Spacetime patches and 3D RoPE (3 мин)
 
 *Вывод слайда:* A video is one long token sequence with (f, h, w) positions.
 
@@ -132,7 +156,7 @@
 
 **Источники:** [OpenAI · Sora technical report · 2024](https://openai.com/index/video-generation-models-as-world-simulators/); [Wan Team · Wan 2.1 paper · 2025](https://arxiv.org/abs/2503.20314); [Wan 2.1 · model code](https://github.com/Wan-Video/Wan2.1/blob/main/wan/modules/model.py); [Kong et al. · HunyuanVideo · 2024](https://arxiv.org/abs/2412.03603); [Su et al. · RoPE · 2021](https://arxiv.org/abs/2104.09864)
 
-## 7 · First recipe: insert temporal layers into an image model (3 мин)
+## 8 · First recipe: insert temporal layers into an image model (3 мин)
 
 *Вывод слайда:* Factorised video models reuse image models and add time.
 
@@ -146,7 +170,7 @@
 
 **Источники:** [Blattmann et al. · Video LDM · 2023](https://arxiv.org/abs/2304.08818); [Video LDM project page · 2023](https://research.nvidia.com/labs/toronto-ai/VideoLDM/); [Blattmann et al. · SVD · 2023](https://arxiv.org/abs/2311.15127)
 
-## 8 · AnimateDiff: a plug-in motion module (3 мин)
+## 9 · AnimateDiff: a plug-in motion module (3 мин)
 
 *Вывод слайда:* Motion can be learned once and plugged into many image models.
 
@@ -162,7 +186,7 @@
 
 **Источники:** [Guo et al. · AnimateDiff · 2023](https://arxiv.org/abs/2307.04725); [AnimateDiff project page · 2023](https://animatediff.github.io/)
 
-## 9 · Factorised or full 3D attention? (3 мин)
+## 10 · Factorised or full 3D attention? (3 мин)
 
 *Вывод слайда:* Full 3D attention links any two tokens in one layer, at T× the pairs (21× for Wan at 480p).
 
@@ -176,7 +200,7 @@
 
 **Источники:** [Blattmann et al. · Video LDM · 2023](https://arxiv.org/abs/2304.08818); [Guo et al. · AnimateDiff · 2023](https://arxiv.org/abs/2307.04725); [Yang et al. · CogVideoX · 2024](https://arxiv.org/abs/2408.06072); [Wan Team · Wan 2.1 paper · 2025](https://arxiv.org/abs/2503.20314)
 
-## 10 · Wan 2.1: the whole model (3 мин)
+## 11 · Wan 2.1: the whole model (3 мин)
 
 *Вывод слайда:* Only the DiT runs inside the sampling loop.
 
@@ -186,11 +210,25 @@
 
 **Если спросят:** Официальный README для T2V 1.3B советует другое: sample_shift 8–12 и guidance 6. Значения сдвига эмпирические и зависят от реализации.
 
-**Переход:** Заглянем внутрь одного блока.
+**Переход:** Посмотрим, что эта модель умеет.
 
 **Источники:** [Wan Team · Wan 2.1 paper · 2025](https://arxiv.org/abs/2503.20314); [Wan 2.1 · repository](https://github.com/Wan-Video/Wan2.1); [Diffusers · Wan pipelines](https://huggingface.co/docs/diffusers/api/pipelines/wan)
 
-## 11 · Inside a Wan block (3 мин)
+## 12 · Wan 2.1: styles and text in the frame (2 мин)
+
+*Вывод слайда:* One model covers many styles and writes legible text in two languages.
+
+**Сказать:** Два фрагмента демо-ролика из README Wan 2.1. Слева — один и тот же генератор в разных стилях: кинематографичный кадр, тушь, аниме, 3D-анимация. Справа — текст в кадре: Wan пишет надписи на китайском и английском. Это прямое следствие текстового энкодера: umT5 многоязычный, и на прошлом слайде панда держала табличку «Wan2.1».
+
+**Показать:** Надписи «新年快乐» и «Spring» справа — буквы складываются из облаков и листьев.
+
+**Если спросят:** Это отобранный авторами демо-ролик, а не случайные выборки; промпты в README не приведены.
+
+**Переход:** Заглянем внутрь одного блока.
+
+**Источники:** [Wan 2.1 · repository](https://github.com/Wan-Video/Wan2.1)
+
+## 13 · Inside a Wan block (3 мин)
 
 *Вывод слайда:* Wan: full 3D self-attention + text cross-attention + adaLN time.
 
@@ -204,7 +242,7 @@
 
 **Источники:** [Wan Team · Wan 2.1 paper · 2025](https://arxiv.org/abs/2503.20314); [Wan 2.1 · model code](https://github.com/Wan-Video/Wan2.1/blob/main/wan/modules/model.py)
 
-## 12 · One training recipe: images first, then video (3 мин)
+## 14 · One training recipe: images first, then video (3 мин)
 
 *Вывод слайда:* An image is a one-frame video: the causal VAE lets one model learn from both.
 
@@ -216,19 +254,33 @@
 
 **Источники:** [Wan Team · Wan 2.1 paper · 2025](https://arxiv.org/abs/2503.20314); [Kong et al. · HunyuanVideo · 2024](https://arxiv.org/abs/2412.03603); [Yang et al. · CogVideoX · 2024](https://arxiv.org/abs/2408.06072); [Blattmann et al. · Video LDM · 2023](https://arxiv.org/abs/2304.08818)
 
-## 13 · Image-to-video: condition on the first frame (3 мин)
+## 15 · Image-to-video: condition on the first frame (3 мин)
 
 *Вывод слайда:* Conditioning changes the inputs, not the sampler.
 
-**Сказать:** Для image-to-video Wan не меняет блоки. Первый кадр плюс нулевые кадры кодируется тем же VAE в латент, к нему добавляется маска «какие кадры даны», и всё это конкатенируется с шумным латентом по каналам: 16 + 16 + 4 = 36. Дополнительно CLIP-признаки картинки идут через отдельное (decoupled) cross-attention рядом с текстом. Первый кадр модель видит как чистое свидетельство, а движение достраивает сама. Это ещё одна стадия дообучения той же модели; сэмплер не меняется. Тот же приём с двумя кадрами — первым и последним — даёт модель Wan 2.1 FLF2V-14B. Кнопка под слайдом — пример image-to-video из README LTX-Video.
+**Сказать:** Для image-to-video Wan не меняет блоки. Первый кадр плюс нулевые кадры кодируется тем же VAE в латент, к нему добавляется маска «какие кадры даны», и всё это конкатенируется с шумным латентом по каналам: 16 + 16 + 4 = 36. Дополнительно CLIP-признаки картинки идут через отдельное (decoupled) cross-attention рядом с текстом. Первый кадр модель видит как чистое свидетельство, а движение достраивает сама. Это ещё одна стадия дообучения той же модели; сэмплер не меняется. Тот же приём с двумя кадрами — первым и последним — даёт модель Wan 2.1 FLF2V-14B. Примеры image-to-video — на следующем слайде.
 
 **Если спросят:** Маска на 4 канала потому, что один латентный кадр соответствует четырём пиксельным; маска 81 кадра укладывается в 4 × 21.
 
-**Переход:** Любое условие — это ещё один вход. VACE доводит эту идею до конца.
+**Переход:** Посмотрим, как это выглядит.
 
 **Источники:** [Wan Team · Wan 2.1 paper · 2025](https://arxiv.org/abs/2503.20314); [Wan 2.1 · repository](https://github.com/Wan-Video/Wan2.1); [LTX-Video · repository](https://github.com/Lightricks/LTX-Video)
 
-## 14 · VACE: control and editing through one interface (3 мин)
+## 16 · Image-to-video in practice (1 мин)
+
+*Вывод слайда:* Image-to-video keeps the picture and adds only the motion.
+
+**Сказать:** Три примера image-to-video из README LTX-Video. В каждом ролике первый кадр — данная картинка, а движение модель придумывает сама: девушка за диджейским пультом, дети машут рукой, камера едет вместе с машиной. Механизм тот же, что на прошлом слайде: картинка входит как условие, сэмплер не меняется.
+
+**Показать:** Первый кадр каждого ролика и то, как сохраняются лица и одежда при движении.
+
+**Если спросят:** Это LTX-Video, а не Wan: в README Wan 2.1 отдельных примеров image-to-video нет. Входные картинки в README LTX не приведены.
+
+**Переход:** Любое условие — это ещё один вход. VACE доводит эту идею до конца.
+
+**Источники:** [LTX-Video · repository](https://github.com/Lightricks/LTX-Video)
+
+## 17 · VACE: control and editing through one interface (3 мин)
 
 *Вывод слайда:* Reference, control and inpainting are one model with different context inputs.
 
@@ -244,7 +296,7 @@
 
 **Источники:** [Jiang et al. · VACE · 2025](https://arxiv.org/abs/2503.07598); [VACE project page](https://ali-vilab.github.io/VACE-Page/); [Wan 2.1 · repository](https://github.com/Wan-Video/Wan2.1)
 
-## 15 · HunyuanVideo: one 13B model, text as tokens (3 мин)
+## 18 · HunyuanVideo: one 13B model, text as tokens (3 мин)
 
 *Вывод слайда:* MMDiT for video: separate weights first, then one shared stream.
 
@@ -258,7 +310,7 @@
 
 **Источники:** [Kong et al. · HunyuanVideo · 2024](https://arxiv.org/abs/2412.03603); [HunyuanVideo · repository · 2024](https://github.com/Tencent-Hunyuan/HunyuanVideo)
 
-## 16 · CogVideoX: one sequence and expert AdaLN (3 мин)
+## 19 · CogVideoX: one sequence and expert AdaLN (3 мин)
 
 *Вывод слайда:* Shared weights, separate normalisation per modality.
 
@@ -270,7 +322,7 @@
 
 **Источники:** [Yang et al. · CogVideoX · 2024](https://arxiv.org/abs/2408.06072); [Diffusers · CogVideoX pipeline](https://huggingface.co/docs/diffusers/api/pipelines/cogvideox); [CogVideo · repository](https://github.com/zai-org/CogVideo)
 
-## 17 · Three ways text enters the model (2 мин)
+## 20 · Three ways text enters the model (2 мин)
 
 *Вывод слайда:* Joint attention lets text adapt to the video; cross-attention is cheaper and simpler.
 
@@ -284,7 +336,7 @@
 
 **Источники:** [Wan Team · Wan 2.1 paper · 2025](https://arxiv.org/abs/2503.20314); [Yang et al. · CogVideoX · 2024](https://arxiv.org/abs/2408.06072); [Kong et al. · HunyuanVideo · 2024](https://arxiv.org/abs/2412.03603); [HaCohen et al. · LTX-Video · 2024](https://arxiv.org/abs/2501.00103)
 
-## 18 · LTX-Video: compress harder, denoise in the decoder (2 мин)
+## 21 · LTX-Video: compress harder, denoise in the decoder (2 мин)
 
 *Вывод слайда:* Fewer tokens via the VAE; the decoder recovers the detail.
 
@@ -292,11 +344,25 @@
 
 **Если спросят:** Это пример того, как граница между VAE и денойзером размывается: декодер обучен как условная диффузионная модель на последнем шаге.
 
-**Переход:** Следующий шаг в этом направлении сделали Wan 2.2 и HunyuanVideo 1.5.
+**Переход:** Что даёт такое сжатие на практике?
 
 **Источники:** [HaCohen et al. · LTX-Video · 2024](https://arxiv.org/abs/2501.00103); [Diffusers · LTX-Video pipeline](https://huggingface.co/docs/diffusers/api/pipelines/ltx_video)
 
-## 19 · The next step: compress harder, upsample later (3 мин)
+## 22 · LTX-Video: text-to-video examples (1 мин)
+
+*Вывод слайда:* Few tokens, yet faces and textures survive: the decoder restores detail.
+
+**Сказать:** Три ролика text-to-video из репозитория LTX-Video: портрет, горная река, город сверху. Это модель с самым сильным сжатием в нашем обзоре — 1 : 192 и всего 6 144 токена на 121 кадр, — а лица, вода и мелкие окна домов остаются различимыми: детали дорисовывает денойзящий декодер.
+
+**Показать:** Мелкие детали — глаза и волосы слева, блики на воде, окна небоскрёбов.
+
+**Если спросят:** В репозитории это GIF 384 × 256, то есть уменьшенные копии; промпты к ним в нынешнем README не приведены.
+
+**Переход:** Следующий шаг в этом направлении сделали Wan 2.2 и HunyuanVideo 1.5.
+
+**Источники:** [LTX-Video · repository](https://github.com/Lightricks/LTX-Video); [HaCohen et al. · LTX-Video · 2024](https://arxiv.org/abs/2501.00103)
+
+## 23 · The next step: compress harder, upsample later (3 мин)
 
 *Вывод слайда:* After full attention, the main lever is the token count again.
 
@@ -310,7 +376,7 @@
 
 **Источники:** [Wan 2.2 · repository](https://github.com/Wan-Video/Wan2.2); [HunyuanVideo 1.5 · repository · 2025](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5)
 
-## 20 · Same skeleton, three choices (3 мин)
+## 24 · Same skeleton, three choices (3 мин)
 
 *Вывод слайда:* Compression sets the token count; attention and text injection set what each token can see.
 
@@ -322,51 +388,27 @@
 
 **Источники:** [Blattmann et al. · Video LDM · 2023](https://arxiv.org/abs/2304.08818); [Yang et al. · CogVideoX · 2024](https://arxiv.org/abs/2408.06072); [Kong et al. · HunyuanVideo · 2024](https://arxiv.org/abs/2412.03603); [HaCohen et al. · LTX-Video · 2024](https://arxiv.org/abs/2501.00103); [Wan Team · Wan 2.1 paper · 2025](https://arxiv.org/abs/2503.20314)
 
-## 21 · Sampling in one slide (2 мин)
+## 25 · Sampling in one slide (2 мин)
 
 *Вывод слайда:* Calls per clip = steps × (2 with guidance); the next slides turn each knob.
 
-**Сказать:** Всё, что нужно о сэмплере для видео. Модели обучены flow matching: трансформер предсказывает скорость v, а генерация — это интегрирование ODE от шума (t = 1) к данным (t = 0). Один шаг — шаг Эйлера вдоль предсказанной скорости; для диффузионных моделей это тот же шаг, что DDIM. Решатели второго порядка (DPM-Solver++, UniPC) используют предыдущий вызов, чтобы точнее экстраполировать, но цена шага та же — один вызов. Guidance без классификатора смешивает условную и безусловную скорость, поэтому на шаг нужны два вызова. Итого четыре ручки: число шагов, сетка времени, масштаб guidance и решатель. Следующие слайды крутят их по очереди: сетку (сдвиг), guidance и число шагов (дистилляция).
+**Сказать:** Всё, что нужно о сэмплере для видео. Модели обучены flow matching: трансформер предсказывает скорость v, а генерация — это интегрирование ODE от шума (t = 1) к данным (t = 0). Один шаг — шаг Эйлера вдоль предсказанной скорости; для диффузионных моделей это тот же шаг, что DDIM. Решатели второго порядка (DPM-Solver++, UniPC) используют предыдущий вызов, чтобы точнее экстраполировать, но цена шага та же — один вызов. Guidance без классификатора смешивает условную и безусловную скорость, поэтому на шаг нужны два вызова. Итого четыре ручки: число шагов, сетка времени, масштаб guidance и решатель. Дальше — какие значения ручек выбирают реальные модели, а затем как сократить число вызовов дистилляцией.
 
 **Показать:** Схема слева: текстовый энкодер и декодер работают один раз, трансформер — steps раз, с CFG вдвое больше; справа три рычага.
 
 **Если спросят:** Подробный разбор решателей на точной игрушечной модели — в необязательном приложении ноутбука.
 
-**Переход:** Первая ручка — сетка. Что число токенов меняет в сетке времени?
+**Переход:** Посмотрим, какие значения ручек выбирают реальные модели.
 
 **Источники:** [Lipman et al. · Flow Matching · 2022](https://arxiv.org/abs/2210.02747); [Ho, Salimans · Classifier-Free Guidance · 2022](https://arxiv.org/abs/2207.12598); [Song, Meng, Ermon · DDIM · 2021](https://arxiv.org/abs/2010.02502)
 
-## 22 · Why more tokens need a shifted time grid (3 мин)
-
-*Вывод слайда:* Shift keeps the coarse-scale SNR schedule fixed as N grows.
-
-**Сказать:** При одном и том же t большая картинка «менее шумная», чем маленькая. Причина в избыточности: соседние пиксели почти одинаковы, и при усреднении до грубой сетки шум сокращается. Слева SNR после усреднения до 256²: кривые для 512² и 1024² выше. Чтобы на грубом масштабе было то же отношение сигнал/шум, нужно взять большее t. Из условия равенства получается формула сдвига из SD3 с α = √(m/n) (формулы — по клавише M). Справа после сдвига кривые совпадают. В видео токенов ещё больше, и есть временная избыточность, поэтому сдвиг больше. На практике α подбирают на глаз: SD3 — 3 на 1024², Wan — 3 и 5, HunyuanVideo — 7, а при числе шагов меньше 20 — 17.
-
-**Показать:** Справа три кривые лежат друг на друге.
-
-**Если спросят:** SD3 выводит ту же формулу через неопределённость оценки постоянной картинки и затем подбирает α вручную (α = 3 на 1024²).
-
-**Переход:** Как сдвиг выглядит в сетке сэмплера?
-
-**Источники:** [Esser et al. · Scaling Rectified Flow Transformers (SD3) · 2024](https://arxiv.org/abs/2403.03206); [Kong et al. · HunyuanVideo · 2024](https://arxiv.org/abs/2412.03603); [Diffusers · Wan pipelines](https://huggingface.co/docs/diffusers/api/pipelines/wan)
-
-## 23 · The shift in the sampler grid (2 мин)
-
-*Вывод слайда:* Shift and step count must be chosen together.
-
-**Сказать:** В сэмплере сдвиг — это преобразование сетки. Справа наш график: при α = 1 шаги равномерны по t; при α = 3 и 5 больше шагов приходится на шумную часть, где формируются композиция и движение. При α = 5 из 50 шагов 18 приходятся на t > 0.9, при α = 1 — только 5. Слева тот же приём в статье HunyuanVideo: при 10 шагах они берут сдвиг 17, при 50 — 7; чем меньше шагов, тем сильнее сдвиг. В diffusers для Wan 2.1 рекомендуют flow_shift около 3 для 480p и 5 для 720p — отношение близко к √(m/n) ≈ 1.5.
-
-**Если спросят:** Слишком большой сдвиг даёт мало шагов на детали — видео становится мыльным; слишком маленький — ломается композиция и движение. В необязательной ячейке практики видно, что на двумерной игрушке сдвиг вредит: у неё нет избыточности.
-
-**Переход:** Какие ещё решения о сэмплере принимают авторы видео-моделей?
-
-**Источники:** [Kong et al. · HunyuanVideo · 2024](https://arxiv.org/abs/2412.03603); [Diffusers · Wan pipelines](https://huggingface.co/docs/diffusers/api/pipelines/wan); [Esser et al. · Scaling Rectified Flow Transformers (SD3) · 2024](https://arxiv.org/abs/2403.03206)
-
-## 24 · How video models are sampled (3 мин)
+## 26 · How video models are sampled (4 мин)
 
 *Вывод слайда:* In video the first saving is guidance, then the grid; solver order comes last.
 
 **Сказать:** Соберём, как сэмплируют реальные модели. CogVideoX — диффузионная модель с v-предсказанием, в diffusers свой DDIM, 50 шагов, CFG 6. HunyuanVideo — Эйлер, 50 шагов, сдвиг 7, а guidance дистиллирован: один вызов на шаг. Wan 2.1 — UniPC, 50 шагов, CFG 5, сдвиг 3–5. LTX-Video — Эйлер; в статье 20 шагов, в diffusers по умолчанию 50 и CFG 3. Порядок решателя почти везде первый или второй: в видео сначала экономят на guidance и сетке.
+
+Про столбец Shift: сдвиг сетки времени t ↦ αt / (1 + (α − 1)t) уводит шаги к шуму, где решаются композиция и движение. Чем больше токенов и чем меньше шагов, тем больше сдвиг; значения подбирают на глаз.
 
 **Вопрос:** Сколько вызовов трансформера стоит один ролик Wan и один ролик HunyuanVideo?
 
@@ -376,7 +418,7 @@
 
 **Источники:** [Kong et al. · HunyuanVideo · 2024](https://arxiv.org/abs/2412.03603); [Diffusers · CogVideoX pipeline](https://huggingface.co/docs/diffusers/api/pipelines/cogvideox); [Diffusers · Wan pipelines](https://huggingface.co/docs/diffusers/api/pipelines/wan); [Diffusers · LTX-Video pipeline](https://huggingface.co/docs/diffusers/api/pipelines/ltx_video)
 
-## 25 · Three ways to pay for fewer calls (3 мин)
+## 27 · Three ways to pay for fewer calls (3 мин)
 
 *Вывод слайда:* Distillation changes the model so that the sampler has less to do.
 
@@ -390,7 +432,7 @@
 
 **Источники:** [Kong et al. · HunyuanVideo · 2024](https://arxiv.org/abs/2412.03603); [LTX-Video · repository](https://github.com/Lightricks/LTX-Video); [HunyuanVideo 1.5 · repository · 2025](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5)
 
-## 26 · Wan 2.2: experts for high and low noise (3 мин)
+## 28 · Wan 2.2: experts for high and low noise (3 мин)
 
 *Вывод слайда:* Different noise levels can use different networks at the same cost per call.
 
@@ -404,7 +446,7 @@
 
 **Источники:** [Wan 2.2 · repository](https://github.com/Wan-Video/Wan2.2); [Balaji et al. · eDiff-I · 2022](https://arxiv.org/abs/2211.01324)
 
-## 27 · What runs on which GPU (2 мин)
+## 29 · What runs on which GPU (2 мин)
 
 *Вывод слайда:* Offloading and quantisation trade time for memory; distillation trades training for both.
 
@@ -418,7 +460,7 @@
 
 **Источники:** [Wan 2.1 · repository](https://github.com/Wan-Video/Wan2.1); [Wan 2.2 · repository](https://github.com/Wan-Video/Wan2.2); [CogVideo · repository](https://github.com/zai-org/CogVideo); [HunyuanVideo · repository · 2024](https://github.com/Tencent-Hunyuan/HunyuanVideo); [HunyuanVideo 1.5 · repository · 2025](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5); [LTX-Video · repository](https://github.com/Lightricks/LTX-Video)
 
-## 28 · Why a bidirectional model cannot stream (2 мин)
+## 30 · Why a bidirectional model cannot stream (2 мин)
 
 *Вывод слайда:* Streaming needs two things: no look-ahead and very few steps.
 
@@ -430,7 +472,7 @@
 
 **Источники:** [Yin et al. · CausVid · 2024](https://arxiv.org/abs/2412.07772)
 
-## 29 · CausVid: a causal few-step student (4 мин)
+## 31 · CausVid: a causal few-step student (4 мин)
 
 *Вывод слайда:* Distillation removes both the steps and the look-ahead.
 
@@ -446,7 +488,7 @@
 
 **Источники:** [Yin et al. · CausVid · 2024](https://arxiv.org/abs/2412.07772); [CausVid project page · 2024](https://causvid.github.io/); [Yin et al. · Distribution Matching Distillation · 2023](https://arxiv.org/abs/2311.18828)
 
-## 30 · Autoregressive rollouts drift (2 мин)
+## 32 · Autoregressive rollouts drift (2 мин)
 
 *Вывод слайда:* Training on clean context and sampling on own context causes drift.
 
@@ -456,27 +498,15 @@
 
 **Ответ:** Каждый следующий кадр строится по контексту, которого модель не видела на обучении; её ошибка добавляется к ошибке контекста, и контекст уходит от данных всё дальше.
 
-**Переход:** Как сделать так, чтобы на обучении контекст был таким же, как на генерации?
+**Переход:** Ответ — Self Forcing: обучать на собственных прогонах. Сравним на одном промпте.
 
 **Источники:** [Chen et al. · Diffusion Forcing · 2024](https://arxiv.org/abs/2407.01392)
 
-## 31 · Self Forcing: train on your own rollouts (3 мин)
-
-*Вывод слайда:* Train under the conditions you sample in.
-
-**Сказать:** Три способа обучать каузальную видео-модель. (a) Teacher forcing: следующий кадр учится по настоящим чистым прошлым кадрам. (b) Diffusion forcing: прошлые кадры — настоящие, но зашумлённые независимо. В обоих случаях на генерации контекст — собственные кадры модели, с ошибками; это exposure bias, и видео «плывёт». (c) Self Forcing делает на обучении ровно то же, что на генерации: авторегрессионный прогон с KV-кэшем на собственных выходах, а потом оценивает весь клип распределительной потерей (DMD, SiD или GAN). Чтобы это помещалось в память, градиент идёт только через последний шаг денойзинга каждого кадра, а сам этот шаг выбирается случайно; прошлые кадры отсоединены от графа. Формулы сверху: только в (c) произведение условных равно совместному распределению сгенерированных кадров. Основа — Wan 2.1 T2V 1.3B; результат — 17 кадров в секунду и задержка меньше секунды на одной H100.
-
-**Вопрос:** Почему здесь нельзя просто взять MSE к настоящему видео?
-
-**Ответ:** Сгенерированный ролик не обязан совпадать с конкретным настоящим — правдоподобных продолжений много. Нужна потеря на уровне распределения, а не на уровне пары.
-
-**Переход:** Сравним результат на одном промпте.
-
-**Источники:** [Huang et al. · Self Forcing · 2025](https://arxiv.org/abs/2506.08009); [Chen et al. · Diffusion Forcing · 2024](https://arxiv.org/abs/2407.01392)
-
-## 32 · One prompt, three models (2 мин)
+## 33 · One prompt, three models (3 мин)
 
 *Вывод слайда:* Streaming video = causal attention + a 4-step student trained on its own rollouts.
+
+**Сказать:** Self Forcing отвечает на вопрос прошлого слайда: на обучении модель делает ровно то же, что на генерации, — авторегрессионный прогон с KV-кэшем на собственных кадрах, — а весь клип оценивается распределительной потерей (DMD). MSE к настоящему видео не подходит: правдоподобных продолжений много. Чтобы прогон помещался в память, градиент идёт только через последний шаг денойзинга каждого кадра. Основа — Wan 2.1 T2V 1.3B; 17 кадров в секунду и задержка меньше секунды на одной H100.
 
 **Сказать:** Один и тот же промпт про женщину на улице Токио, все ролики 832 × 480, 5 секунд, со страницы проекта Self Forcing. Слева — исходная двунаправленная Wan 2.1 1.3B: 50 шагов с CFG, весь клип сразу. В центре — CausVid: каузальный студент за 4 шага; авторы Self Forcing отмечают, что у него из-за накопления ошибок насыщенность растёт со временем. Справа — Self Forcing: та же каузальная схема, но обучена на собственных прогонах. Под слайдом — ещё две авторегрессионные модели на том же промпте: SkyReels-V2 и MAGI-1. Вывод: потоковое видео — это каузальное внимание плюс студент на 4 шага, обученный на собственных прогонах; число шагов задаёт дистилляция, а не решатель.
 
@@ -484,21 +514,9 @@
 
 **Если спросят:** Это отобранные авторами примеры; количественное сравнение — в таблицах статьи Self Forcing (VBench и пользовательские предпочтения). У автоматических метрик видео (VBench, FVD) свои ограничения: они плохо ловят физику и долгую согласованность.
 
-**Переход:** Self Forcing держит качество в пределах длины обучения. А что дальше?
-
-**Источники:** [Huang et al. · Self Forcing · 2025](https://arxiv.org/abs/2506.08009); [Self Forcing project page · 2025](https://self-forcing.github.io/); [Yin et al. · CausVid · 2024](https://arxiv.org/abs/2412.07772)
-
-## 33 · Beyond the training length (3 мин)
-
-*Вывод слайда:* Long video needs bounded context and a way to stop errors from compounding.
-
-**Сказать:** Self Forcing обучен на 5-секундных роликах. На странице проекта авторы отдельно показывают ограничение: при продолжении за пределы длины обучения качество падает (кнопка под слайдом: 30-секундный ролик с голубым венценосным голубем, фон уходит в пересвеченный циан). Цитата со страницы: в пределах 5 секунд накопления ошибок нет, а при продолжении скользящим окном качество падает. Что делают для длинного видео. Первое — ограничить контекст: FramePack сжимает старые кадры сильнее, чем новые, так что длина контекста трансформера остаётся постоянной, сколько бы кадров ни было. Второе — бороться с дрейфом порядком сэмплирования: FramePack сначала фиксирует конечные точки и генерирует не строго слева направо (anti-drifting). Третье — шум по чанкам: MAGI-1 и SkyReels-V2 обучены на последовательностях, где более поздние чанки шумнее ранних; модель продолжает видео, снимая шум с чанков по очереди — это развитие Diffusion Forcing. У MAGI-1 чанк — 24 кадра, и следующий чанк начинают, когда текущий достиг определённого уровня очистки (схема и демо — кнопками под слайдом).
-
-**Показать:** Слева схема FramePack: чем старее кадр, тем меньше у него токенов.
-
 **Переход:** Куда всё это движется?
 
-**Источники:** [Zhang, Agrawala · FramePack · 2025](https://arxiv.org/abs/2504.12626); [Self Forcing project page · 2025](https://self-forcing.github.io/); [Sand AI · MAGI-1 · 2025](https://github.com/SandAI-org/MAGI-1); [SkyReels-V2 · 2025](https://arxiv.org/abs/2504.13074)
+**Источники:** [Huang et al. · Self Forcing · 2025](https://arxiv.org/abs/2506.08009); [Self Forcing project page · 2025](https://self-forcing.github.io/); [Yin et al. · CausVid · 2024](https://arxiv.org/abs/2412.07772)
 
 ## 34 · From clips to real-time worlds (2 мин)
 

@@ -32,7 +32,7 @@ for i, s in enumerate(main, 1):
 out.append(f'| {t}–100 мин | — | CPU-практика 1–4 в notebook и вопросы |')
 keys = [s['key'] for s in main]
 SECTIONS = [('Карта', 'cover'), ('Токены и сжатие', 'tokens'), ('От картиночных моделей к видео', 'videoldm'),
-            ('Видео-трансформеры', 'wan_arch'), ('Сэмплирование и цена', 'sampling_loop'), ('Потоковое и длинное видео', 'stream_why')]
+            ('Видео-трансформеры', 'wan_arch'), ('Сэмплирование и цена', 'sampling_loop'), ('Потоковое видео', 'stream_why')]
 starts = [keys.index(k) for _, k in SECTIONS] + [len(main)]
 out += ['', 'Части: ' + '; '.join(f'{name} — слайды {a + 1}–{b} ({sum(s["minutes"] for s in main[a:b])} мин)'
                                 for (name, _), a, b in zip(SECTIONS, starts, starts[1:])) + '.', '']

@@ -120,7 +120,8 @@
       "downloaded_from": "https://arxiv.org/html/2506.08009v2/overview.png",
       "downloaded": "2026-12-09",
       "processing": "flattened on white, width capped at 1800 px",
-      "sha256": "272264935206b3c5a5931bc33c4070af662d436375523cb1c6b32f39dff1e91b"
+      "sha256": "272264935206b3c5a5931bc33c4070af662d436375523cb1c6b32f39dff1e91b",
+      "used_by": "archived streaming slides (removed 2026-12-10)"
     },
     "causvid_teaser.jpg": {
       "citation": "Yin et al. 2024, From Slow Bidirectional to Fast Autoregressive Video Diffusion Models (CausVid), Fig. 1",
@@ -168,7 +169,8 @@
       "downloaded_from": "https://arxiv.org/html/2412.03603v6/x13.png",
       "downloaded": "2026-12-09",
       "processing": "flattened on white, white margins trimmed, width capped at 1800 px; the two stacked panels placed side by side",
-      "sha256": "54d30cf1b3c0244cdc770e0d7e5ac96df78e351734d56aef1ae7417889a2c854"
+      "sha256": "54d30cf1b3c0244cdc770e0d7e5ac96df78e351734d56aef1ae7417889a2c854",
+      "used_by": "archived time-shift slides (removed 2026-12-10)"
     },
     "dmd_overview.png": {
       "citation": "Yin et al. 2023, One-step Diffusion with Distribution Matching Distillation, Fig. 2",
@@ -227,7 +229,8 @@
       "downloaded": "2026-12-10",
       "processing": "source is JPEG data despite .png name; flattened on white, white margins trimmed (6 px kept), native 1096 px wide, saved as PNG",
       "sha256": "0fab7e979fda80b7c6d1cfe8e37e99f20005e1816598309d06707ffd309945be",
-      "content": "No caption; the page introduces it as \"A next-frame (or next-frame-section) prediction model looks like this:\"; diagram of input frames F_T-1 ... F_0 and unknown frames X_0, X_1 along a time axis."
+      "content": "No caption; the page introduces it as \"A next-frame (or next-frame-section) prediction model looks like this:\"; diagram of input frames F_T-1 ... F_0 and unknown frames X_0, X_1 along a time axis.",
+      "used_by": "archived streaming slides (removed 2026-12-10)"
     },
     "framepack_sampling.png": {
       "citation": "Zhang & Agrawala 2025, Packing Input Frame Context in Next-Frame Prediction Models for Video Generation (FramePack), Fig. 2",
@@ -236,7 +239,8 @@
       "downloaded": "2026-12-10",
       "processing": "flattened on white, white margins trimmed (6 px kept), native 1304 px wide, PNG",
       "sha256": "9e23a1fa13813083a48983dc4b29cafd11e80b16a0aa9aea71c960d2b10a4d0a",
-      "content": "Original caption: \"Anti-drifting sampling and training methods.\" Panels: (a) vanilla, (b) anti-drifting, (c) inverted anti-drifting, (d) planned anti-drifting, (e) history discretization."
+      "content": "Original caption: \"Anti-drifting sampling and training methods.\" Panels: (a) vanilla, (b) anti-drifting, (c) inverted anti-drifting, (d) planned anti-drifting, (e) history discretization.",
+      "used_by": "archived streaming slides (removed 2026-12-10)"
     },
     "magi1_algorithm.png": {
       "citation": "Sand AI 2025, MAGI-1: Autoregressive Video Generation at Scale, README figure \"auto-regressive denosing algorithm\"",
@@ -246,7 +250,8 @@
       "downloaded": "2026-12-10",
       "processing": "served directly (not a Git LFS pointer); flattened on white, white margins trimmed (6 px kept), width 3662 -> 1800 px, PNG",
       "sha256": "2c52b214728489775bc7412f95abbf34326c24e50f9ad4fd421c9a76112b0a8c",
-      "content": "README alt text: \"auto-regressive denosing algorithm\"; chunks of a cow video at increasing noise levels (t = 1, 0.7, 0.4, 0.2, 0) with attention arcs to earlier chunks and the block-causal attention mask; README: \"Each chunk (24 frames) is denoised holistically, and the generation of the next chunk begins as soon as the current one reaches a certain level of denoising.\""
+      "content": "README alt text: \"auto-regressive denosing algorithm\"; chunks of a cow video at increasing noise levels (t = 1, 0.7, 0.4, 0.2, 0) with attention arcs to earlier chunks and the block-causal attention mask; README: \"Each chunk (24 frames) is denoised holistically, and the generation of the next chunk begins as soon as the current one reaches a certain level of denoising.\"",
+      "used_by": "archived streaming slides (removed 2026-12-10)"
     },
     "wan22_vae.png": {
       "citation": "Wan Team 2025, Wan 2.2 README, Wan2.2-VAE comparison table",
@@ -512,7 +517,8 @@
       "duration_s": 5.04,
       "width": 640,
       "height": 360,
-      "content": "A young woman in a yellow top DJs at a mixing desk outdoors under a blue evening sky, then raises her hand; the README gives no prompt and does not show the input image separately."
+      "content": "A young woman in a yellow top DJs at a mixing desk outdoors under a blue evening sky, then raises her hand; the README gives no prompt and does not show the input image separately.",
+      "used_by": "i2v_examples"
     },
     "ltx2_demo.mp4": {
       "citation": "Lightricks 2025, LTX-2 README demo video, excerpt 0:00-0:06.1",
@@ -539,7 +545,8 @@
       "duration_s": 10.4,
       "width": 960,
       "height": 540,
-      "content": "A man catches a bullet in front of his face (preceded in the montage by an \"Image to Video: Catch the bullet., Duration 1s\" UI card), then walks through a desert canyon between mirror walls and levitates; immediately after the excerpt the montage shows the clip being chained via a \"Video Extension\" UI."
+      "content": "A man catches a bullet in front of his face (preceded in the montage by an \"Image to Video: Catch the bullet., Duration 1s\" UI card), then walks through a desert canyon between mirror walls and levitates; immediately after the excerpt the montage shows the clip being chained via a \"Video Extension\" UI.",
+      "used_by": "archived streaming slides (removed 2026-12-10)"
     },
     "causvid_teacher.mp4": {
       "citation": "Yin et al. 2025, CausVid project page, \"Comparison with Bidirectional Teacher Model\", Bidirectional Teacher (50 step), row 3",
@@ -623,7 +630,8 @@
       "duration_s": 30.0,
       "width": 832,
       "height": 480,
-      "content": "Page caption (truncated on the page): \"This close-up shot of a Victoria crowned pigeon showcases its striking blue plumage and red chest...\"; over 30 s the background drifts to over-saturated cyan with blocky texture and the plumage loses detail. Page text: \"While Self Forcing addresses exposure bias and we observe no error accumulation within the video length the model is trained on (5 seocnds), we still observe quality degradation when extrapolating beyond its training horizon. Below we show 30-second videos generated via sliding window extrapolation.\""
+      "content": "Page caption (truncated on the page): \"This close-up shot of a Victoria crowned pigeon showcases its striking blue plumage and red chest...\"; over 30 s the background drifts to over-saturated cyan with blocky texture and the plumage loses detail. Page text: \"While Self Forcing addresses exposure bias and we observe no error accumulation within the video length the model is trained on (5 seocnds), we still observe quality degradation when extrapolating beyond its training horizon. Below we show 30-second videos generated via sliding window extrapolation.\"",
+      "used_by": "archived streaming slides (removed 2026-12-10)"
     },
     "vace_pose.mp4": {
       "citation": "Jiang et al. 2025, VACE project page, \"Video Rerender\", posture preservation example (Pose_src_1 | Pose_res_1)",
@@ -735,19 +743,95 @@
       "width": 512,
       "height": 512,
       "content": "Personalised model: Realistic Vision V2.0 (CivitAI photorealistic checkpoint) with the AnimateDiff motion module; black-and-white portrait of a bald middle-aged man with a moustache who breaks into a smile, sea waves behind him. The page shows no prompt."
+    },
+    "wan21_styles.mp4": {
+      "citation": "Wan 2.1 README demo video, excerpt 0:36–0:48 (Cinematic Quality: styles)",
+      "page": "https://github.com/Wan-Video/Wan2.1",
+      "downloaded_from": "https://github.com/user-attachments/assets/4aca6063-60bf-4953-bfb7-e265053f49ef",
+      "downloaded": "2026-12-10",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "processing": "trimmed to 12 s, 960 px, audio removed; H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "used_by": "wan_examples",
+      "sha256": "37b5722de90062826a7792237ec6b73b245118907daaee45ac57307f24da9dbf"
+    },
+    "wan21_text.mp4": {
+      "citation": "Wan 2.1 README demo video, excerpt 0:51–1:00 (Text Generation & Visual Effects)",
+      "page": "https://github.com/Wan-Video/Wan2.1",
+      "downloaded_from": "https://github.com/user-attachments/assets/4aca6063-60bf-4953-bfb7-e265053f49ef",
+      "downloaded": "2026-12-10",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "processing": "trimmed to 9 s, 960 px, audio removed; H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "used_by": "wan_examples",
+      "sha256": "14605fd9c0dc87072da4509b9b58212cfa337029834eb6ef2776619e26debb5b"
+    },
+    "ltx_i2v_2.mp4": {
+      "citation": "HaCohen et al. 2024, LTX-Video repository, README image-to-video example 3",
+      "page": "https://github.com/Lightricks/LTX-Video",
+      "paper": "https://arxiv.org/abs/2501.00103",
+      "downloaded_from": "https://media.githubusercontent.com/media/Lightricks/LTX-Video/main/docs/_static/ltx-video_i2v_example_00003.gif",
+      "downloaded": "2026-12-10",
+      "processing": "GIF (Git LFS object) -> MP4, whole clip, native size, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated for the demo media (repository Apache-2.0 code; model weights under separate licences); shown for teaching with citation",
+      "used_by": "i2v_examples",
+      "sha256": "e5ded731063a0966f13428120f6ede28d758dcc9594e1faf3efc6c94f99cb9aa"
+    },
+    "ltx_i2v_3.mp4": {
+      "citation": "HaCohen et al. 2024, LTX-Video repository, README image-to-video example 4",
+      "page": "https://github.com/Lightricks/LTX-Video",
+      "paper": "https://arxiv.org/abs/2501.00103",
+      "downloaded_from": "https://media.githubusercontent.com/media/Lightricks/LTX-Video/main/docs/_static/ltx-video_i2v_example_00004.gif",
+      "downloaded": "2026-12-10",
+      "processing": "GIF (Git LFS object) -> MP4, whole clip, native size, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated for the demo media (repository Apache-2.0 code; model weights under separate licences); shown for teaching with citation",
+      "used_by": "i2v_examples",
+      "sha256": "cae7a2a1595e8c03b94d86cfbb3131dcb97ff3f55f854734b3ba2e8926321730"
+    },
+    "ltx_t2v_a.mp4": {
+      "citation": "HaCohen et al. 2024, LTX-Video repository, docs/_static text-to-video example 00005 (not linked from the current README)",
+      "page": "https://github.com/Lightricks/LTX-Video",
+      "paper": "https://arxiv.org/abs/2501.00103",
+      "downloaded_from": "https://media.githubusercontent.com/media/Lightricks/LTX-Video/main/docs/_static/ltx-video_example_00005.gif",
+      "downloaded": "2026-12-10",
+      "processing": "GIF (Git LFS object) -> MP4, whole clip, native size, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated for the demo media (repository Apache-2.0 code; model weights under separate licences); shown for teaching with citation",
+      "used_by": "ltx_examples",
+      "sha256": "80c7fd138f27bfb86ec1b92afdd594d23adf720012045864b6a83ab2a05d97fe"
+    },
+    "ltx_t2v_b.mp4": {
+      "citation": "HaCohen et al. 2024, LTX-Video repository, docs/_static text-to-video example 00010 (not linked from the current README)",
+      "page": "https://github.com/Lightricks/LTX-Video",
+      "paper": "https://arxiv.org/abs/2501.00103",
+      "downloaded_from": "https://media.githubusercontent.com/media/Lightricks/LTX-Video/main/docs/_static/ltx-video_example_00010.gif",
+      "downloaded": "2026-12-10",
+      "processing": "GIF (Git LFS object) -> MP4, whole clip, native size, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated for the demo media (repository Apache-2.0 code; model weights under separate licences); shown for teaching with citation",
+      "used_by": "ltx_examples",
+      "sha256": "16bba210b3a5f4a12443ab79e41eab100791051e24c93b5c9aeb8b777cbd2638"
+    },
+    "ltx_t2v_c.mp4": {
+      "citation": "HaCohen et al. 2024, LTX-Video repository, docs/_static text-to-video example 00013 (not linked from the current README)",
+      "page": "https://github.com/Lightricks/LTX-Video",
+      "paper": "https://arxiv.org/abs/2501.00103",
+      "downloaded_from": "https://media.githubusercontent.com/media/Lightricks/LTX-Video/main/docs/_static/ltx-video_example_00013.gif",
+      "downloaded": "2026-12-10",
+      "processing": "GIF (Git LFS object) -> MP4, whole clip, native size, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated for the demo media (repository Apache-2.0 code; model weights under separate licences); shown for teaching with citation",
+      "used_by": "ltx_examples",
+      "sha256": "bb8758cd51df1903979c9ade6c7409e1d6ad480e0a816a96abe2b099ab775c1a"
     }
   },
   "diagrams": {
     "note": "Own schematics generated by source/diagrams.py (SVG, editable) and rasterised by source/raster.cjs; they summarise the papers cited on each slide and are not reproductions of authors' figures.",
     "files": {
-      "call_budget.png": "9aef4d8fc06ba096fe3fadbcb0c22504d1912ebe72a535af94d62cc6651d5ea2",
+      "call_budget.png": "dc08b299dc9554cde1cdce16fd4c87655e2180ad1ccf342c05455d9f929cff9c",
       "fewer_calls.png": "e1aa5757650220873d14be641bc802d897a652d59c16a99eb5a57b0c970e3ac6",
       "frames_1p4k.png": "31df33256d72a37d2d4f2ca13b97cdc60028929db9a33f8c429ba10caaf55bac",
       "pipeline.png": "69b9ca371c1e68aa31579214d5476e06bad6763bd6e109422cdee76682f3fed4",
       "stream_timeline.png": "508f13a5b49bcc57a6f51573bf784516b936a875b3e560cb3c5c9f36e76ef78c",
       "text_paths.png": "aab4f5f6355fbe1d67ec3b978493202cdefd18d2023c6050925a18a214a5f244",
       "timeline.png": "6d9ec12d98805aa2120e49e94c45ef2f45993cd80a311d16263de8e5a28f2929",
-      "train_recipe.png": "f9f7dd1c0471d5a04be11681c9588b29a3e280f77cf789dfd13f69e13d0bbae1"
+      "train_recipe.png": "f9f7dd1c0471d5a04be11681c9588b29a3e280f77cf789dfd13f69e13d0bbae1",
+      "vae_blocks.png": "8cb4976dfb1bebd8c026c3968332eba2dacd9127b7271629a2b4f7e20bb2fd46"
     }
   },
   "archived": {

@@ -143,6 +143,62 @@ def pipeline():
     save('pipeline', 1500, 442, items)
 
 
+def vae_blocks():
+    """Left: what a causal block is (time axis). Right: the Wan-VAE encoder as causal blocks + downsampling.
+    After the Wan 2.1 code (wan/modules/vae.py: CausalConv3d pads 2 past frames, none in the future)."""
+    items = []
+    # ---------- left panel: causal convolution on the time axis
+    items.append(T(20, 40, 'A causal block looks only back in time', 27, 'ink', 700, 'start'))
+    fs, step, x0 = 62, 76, 250
+    rows = [
+        ('Ordinary 3D conv', 'red', ['t−2', 't−1', 't', 't+1', 't+2'], (1, 3), 2, 't', ['uses t + 1:', 'the future leaks']),
+        ('Causal 3D conv', 'green', ['t−2', 't−1', 't', 't+1', 't+2'], (0, 2), 2, 't', ['only past', 'and present']),
+        ('First frame', 'green', ['pad', 'pad', '0', '1', '2'], (0, 2), 2, '0', ['sees only itself:', 'an image = 1 frame']),
+    ]
+    for r, (label, col, frames, (k0, k1), out_at, out_lab, note) in enumerate(rows):
+        y = 78 + r * 150
+        items.append(T(20, y + 40, label, 22, col if r < 2 else 'ink', 700, 'start'))
+        for k, f in enumerate(frames):
+            pad = f == 'pad'
+            future = (r < 2 and k > 2)
+            items.append(R(x0 + k * step, y, fs, fs, 'grey', 'white' if pad else FILL['grey'] if not future else FILL['red'] if r == 0 else 'white',
+                           2, dash=pad or (future and r == 1), rx=6))
+            items.append(T(x0 + k * step + fs / 2, y + 38, 'zero' if pad else f, 17 if pad else 20, 'grey' if pad else 'ink', 400, 'middle', pad))
+        # kernel window
+        items.append(R(x0 + k0 * step - 7, y - 7, (k1 - k0) * step + fs + 14, fs + 14, col, 'none', 3.5, rx=10))
+        # arrow to output
+        cx = x0 + out_at * step + fs / 2
+        items.append(A(cx, y + fs + 8, cx, y + fs + 26, col, 2.5))
+        items.append(R(cx - 40, y + fs + 28, 80, 30, col, FILL[col], 2, rx=6))
+        items.append(T(cx, y + fs + 49, 'out ' + out_lab, 17, 'ink'))
+        for j, l in enumerate(note):
+            items.append(T(x0 + 5 * step + 10, y + 26 + j * 28, l, 20, col, 700, 'start'))
+    items.append(T(20, 528, 'Kernel 3 in time = frame + 2 neighbours. Causal: both on the past side; zeros before frame 0.', 18, 'muted', 400, 'start', True))
+    # ---------- right panel: encoder
+    X, W = 900, 580
+    items.append(T(X, 40, 'Encoder = causal blocks + downsampling', 27, 'ink', 700, 'start'))
+    stages = [
+        ('Video', None, 'grey', '81 × 480 × 832 × 3'),
+        ('causal Res blocks', ('space ÷ 2', 'blue'), 'green', '81 × 240 × 416'),
+        ('causal Res blocks', ('space & time ÷ 2', 'gold'), 'green', '41 × 120 × 208'),
+        ('causal Res blocks', ('space & time ÷ 2', 'gold'), 'green', '21 × 60 × 104'),
+        ('attention inside frames', ('→ 16 channels', 'green'), 'red', '21 × 60 × 104 × 16'),
+    ]
+    for j, (name, chip, col, shape) in enumerate(stages):
+        y = 66 + j * 86
+        items.append(R(X, y, 300, 58, col, FILL[col], 2.5, rx=8))
+        items.append(T(X + 150, y + 37, name, 21, col, 700))
+        if chip:
+            items.append(R(X + 310, y + 8, 150 if len(chip[0]) < 12 else 178, 42, chip[1], FILL[chip[1]], 2, rx=8))
+            items.append(T(X + 310 + (75 if len(chip[0]) < 12 else 89), y + 36, chip[0], 18, chip[1], 700))
+        items.append(T(X + 166, y + 80, shape, 18, 'muted', 400, 'start'))
+        if j < len(stages) - 1:
+            items.append(A(X + 150, y + 60, X + 150, y + 84, 'line', 2.5))
+    items.append(T(X, 528, 'Res block = 2 causal convs + skip. Time: 81 → 41 → 21 frames.', 18, 'muted', 400, 'start', True))
+    items.append(P('M870 20L870 535', 'line', 1.5, True, False))
+    save('vae_blocks', 1500, 545, items)
+
+
 def fewer_calls():
     """Transformer calls per clip: CFG, guidance distillation, step distillation."""
     items = []
@@ -308,4 +364,4 @@ def stream_timeline():
 
 
 if __name__ == '__main__':
-    timeline(); pipeline(); fewer_calls(); frames_1p4k(); text_paths(); train_recipe(); call_budget(); stream_timeline()
+    timeline(); pipeline(); vae_blocks(); fewer_calls(); frames_1p4k(); text_paths(); train_recipe(); call_budget(); stream_timeline()
