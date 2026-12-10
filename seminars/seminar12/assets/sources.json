@@ -1,14 +1,6 @@
 {
   "note": "Plots are generated locally; papers/ holds original figures and videos/ short clips from the cited papers, repositories and project pages, each shown with a visible citation.",
   "generated_by": {
-    "source/plots_ode.py": [
-      "ode_one_model.png",
-      "ode_denoiser.png",
-      "ode_step.png",
-      "ode_order_grid.png",
-      "ode_multistep.png",
-      "ode_noise_cfg.png"
-    ],
     "source/plots.py": [
       "tokens.png",
       "attention_masks.png",
@@ -23,7 +15,8 @@
       "downloaded_from": "https://arxiv.org/html/2011.13456v2/teaser.png",
       "downloaded": "2026-12-09",
       "processing": "flattened on white, width capped at 1800 px",
-      "sha256": "eabde06200fb5a925811b110503f5dcd3eeb8f8d235cfc721579ab532ada0625"
+      "sha256": "eabde06200fb5a925811b110503f5dcd3eeb8f8d235cfc721579ab532ada0625",
+      "used_by": "archived ODE part (source/archive/ode_part.py); not in the current deck"
     },
     "wan_vae.png": {
       "citation": "Wan Team 2025, Wan: Open and Advanced Large-Scale Video Generative Models, Fig. 5",
@@ -216,6 +209,136 @@
       "downloaded_from": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/assets/moe_2.png",
       "processing": "flattened on white, right panel cropped, margins trimmed",
       "sha256": "cc29811fa6eddd3ec071c93220e21fd23ebbf96a7b05b594de75f34a7e5a1bc6"
+    },
+    "vace_overview.png": {
+      "citation": "Jiang et al. 2025, VACE: All-in-One Video Creation and Editing, Fig. 3",
+      "paper": "https://arxiv.org/abs/2503.07598",
+      "downloaded_from": "https://arxiv.org/html/2503.07598v2/method.png",
+      "downloaded": "2026-12-10",
+      "processing": "flattened on white, white margins trimmed (6 px kept), native 1385 px wide, PNG",
+      "sha256": "ae40056b93e587c39640a8acfcdc69a6f56b1e9834696b6e54ce7e565da8ba75",
+      "content": "Original caption: \"Overview of VACE Framework.\" Shows (a) fully fine-tuning and (b) context adapter tuning with concept decoupling, context latent encoding and context embedder."
+    },
+    "framepack_nfp.png": {
+      "citation": "Zhang & Agrawala 2025, FramePack project page, \"Understand FramePack in 5 seconds\" (not a numbered paper figure)",
+      "page": "https://lllyasviel.github.io/frame_pack_gitpage/",
+      "paper": "https://arxiv.org/abs/2504.12626",
+      "downloaded_from": "https://lllyasviel.github.io/frame_pack_gitpage/img/nfp.png",
+      "downloaded": "2026-12-10",
+      "processing": "source is JPEG data despite .png name; flattened on white, white margins trimmed (6 px kept), native 1096 px wide, saved as PNG",
+      "sha256": "0fab7e979fda80b7c6d1cfe8e37e99f20005e1816598309d06707ffd309945be",
+      "content": "No caption; the page introduces it as \"A next-frame (or next-frame-section) prediction model looks like this:\"; diagram of input frames F_T-1 ... F_0 and unknown frames X_0, X_1 along a time axis."
+    },
+    "framepack_sampling.png": {
+      "citation": "Zhang & Agrawala 2025, Packing Input Frame Context in Next-Frame Prediction Models for Video Generation (FramePack), Fig. 2",
+      "paper": "https://arxiv.org/abs/2504.12626",
+      "downloaded_from": "https://arxiv.org/html/2504.12626v3/sampling_v2.png",
+      "downloaded": "2026-12-10",
+      "processing": "flattened on white, white margins trimmed (6 px kept), native 1304 px wide, PNG",
+      "sha256": "9e23a1fa13813083a48983dc4b29cafd11e80b16a0aa9aea71c960d2b10a4d0a",
+      "content": "Original caption: \"Anti-drifting sampling and training methods.\" Panels: (a) vanilla, (b) anti-drifting, (c) inverted anti-drifting, (d) planned anti-drifting, (e) history discretization."
+    },
+    "magi1_algorithm.png": {
+      "citation": "Sand AI 2025, MAGI-1: Autoregressive Video Generation at Scale, README figure \"auto-regressive denosing algorithm\"",
+      "page": "https://github.com/SandAI-org/MAGI-1",
+      "paper": "https://arxiv.org/abs/2505.13211",
+      "downloaded_from": "https://raw.githubusercontent.com/SandAI-org/MAGI-1/main/figures/algorithm.png",
+      "downloaded": "2026-12-10",
+      "processing": "served directly (not a Git LFS pointer); flattened on white, white margins trimmed (6 px kept), width 3662 -> 1800 px, PNG",
+      "sha256": "2c52b214728489775bc7412f95abbf34326c24e50f9ad4fd421c9a76112b0a8c",
+      "content": "README alt text: \"auto-regressive denosing algorithm\"; chunks of a cow video at increasing noise levels (t = 1, 0.7, 0.4, 0.2, 0) with attention arcs to earlier chunks and the block-causal attention mask; README: \"Each chunk (24 frames) is denoised holistically, and the generation of the next chunk begins as soon as the current one reaches a certain level of denoising.\""
+    },
+    "wan22_vae.png": {
+      "citation": "Wan Team 2025, Wan 2.2 README, Wan2.2-VAE comparison table",
+      "page": "https://github.com/Wan-Video/Wan2.2",
+      "paper": "https://arxiv.org/abs/2503.20314",
+      "downloaded_from": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/assets/vae.png",
+      "downloaded": "2026-12-10",
+      "processing": "flattened on white, white margins trimmed (6 px kept), width 3476 -> 1800 px, PNG",
+      "sha256": "5ac9228270ae355c08e2175d7590fddaa727bff2c20dfdc7fd499b12470051ba",
+      "content": "No caption (empty alt); a table, not a diagram, comparing SVD, Cosmos, Hunyuan, CogVideoX1.5, Wan2.1-VAE and Wan2.2-VAE by compression ratio, feature dimension, information compression rate, PSNR, SSIM and LPIPS (Wan2.2-VAE 4x16x16, 48 channels, rate 64). The README text above it: \"It is supported by a high-compression Wan2.2-VAE, which achieves a TxHxW compression ratio of 4x16x16\"."
+    },
+    "hunyuan15_dit.png": {
+      "citation": "Tencent Hunyuan 2025, HunyuanVideo 1.5 README, DiT architecture figure",
+      "page": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+      "paper": "https://arxiv.org/abs/2511.18870",
+      "downloaded_from": "https://media.githubusercontent.com/media/Tencent-Hunyuan/HunyuanVideo-1.5/main/assets/hy_video_1_5_dit.png",
+      "downloaded": "2026-12-10",
+      "processing": "raw.githubusercontent returned a Git LFS pointer; fetched the LFS object (sha256 matches pointer oid 7ac4aea7...); flattened on white, white margins trimmed (6 px kept), width 2204 -> 1800 px, PNG",
+      "sha256": "3c65b045f1b85efaefe2f57f6b5d47daa1208730585326b483310501c0b13f81",
+      "content": "README alt text: \"HunyuanVideo-1.5 DiT\"; MLLM, Glyph ByT5, SigLip and VAE encoder inputs with projections feeding dual-stream blocks with 3D RoPE and self/sparse attention."
+    },
+    "krea_mask.png": {
+      "citation": "Millon (Krea) 2025, Krea Realtime 14B: Real-Time, Long-Form AI Video Generation (blog), Fig. 3",
+      "page": "https://www.krea.ai/blog/krea-realtime-14b",
+      "downloaded_from": "https://s.krea.ai/krea-rt-video-blog/block_causal_mask_(1).png",
+      "downloaded": "2026-12-10",
+      "processing": "no transparency, no white margin (dark background), native 1220 px wide, PNG",
+      "sha256": "99e48370fe818ca25485ce09ba685c1dcab1f31b095a6f5b2fba22edb80e65a6",
+      "content": "Original caption: \"Figure 3: A block-causal mask with 3 blocks and 3 frames per-block\"; queries F0-F8 attend to all frames of their own block and of earlier blocks."
+    },
+    "genie3_worlds.jpg": {
+      "citation": "Google DeepMind 2025, Genie 3: A New Frontier for World Models (blog, 5 Aug 2025), header image",
+      "page": "https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/",
+      "downloaded_from": "https://lh3.googleusercontent.com/BirHhzrtzHQtXvNG0dXcj9QFA7vGUNWQYbeQiMiY7RL8a7-xGrLDGybf9YZZ1nML7lRVZh4KYARz0PFO8xBAfe7FAatH6xVlRnakHtnESHlpzEBTEA=w1440-h810-n-nu",
+      "downloaded": "2026-12-10",
+      "processing": "no margins to trim, native 1440x810, JPEG q90",
+      "sha256": "5a326fe36b9ccdee949f927f687f0b3bceb95636b78689c78b7a6d8d547de2a1",
+      "content": "Alt text: \"A collage of nine diverse virtual environments generated by Genie 3, featuring a central directional pad overlay with arrow keys indicating real-time navigability.\""
+    },
+    "genie3_athens.jpg": {
+      "citation": "Google DeepMind 2025, Genie 3: A New Frontier for World Models (blog, 5 Aug 2025), environmental consistency figure",
+      "page": "https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/",
+      "downloaded_from": "https://lh3.googleusercontent.com/mqzat7VkvKPSmjGZJgfgeK10HHg0w_9_UktqhR_YrpPEhme5G2VJKCqFNasBu-wEmOS_vNbpbE0uRGVzFQUkUNJoHVcTDPmJre-jByG6gkGTHbDk=w1440",
+      "downloaded": "2026-12-10",
+      "processing": "no margins to trim, native 1440x308, JPEG q90",
+      "sha256": "fa2f1a9400f55031f08eee2d76ca8c8e87e55b8a2159e860b40eb14686901fef",
+      "content": "Alt text: \"Three video frames of a generated ancient Greek temple and ruins at 0:00, 0:20, and 0:40, demonstrating the model's visual memory and environmental consistency over time.\"; page text: \"The trees to the left of the building remain consistent throughout the interaction, even as they go in and out of view.\""
+    },
+    "animatediff_inference.png": {
+      "citation": "Guo et al. 2024, AnimateDiff, Fig. 2",
+      "paper": "https://arxiv.org/abs/2307.04725",
+      "downloaded_from": "https://arxiv.org/html/2307.04725v2/x1.png",
+      "downloaded": "2026-12-10",
+      "processing": "16-bit RGBA source; flattened on white, white margins trimmed (6 px kept), native 1662 px wide, PNG",
+      "sha256": "6d01facc3d3dbfa74e7e6196d0b18a58e959f873c3fe4399eb5247cc8e5f761f",
+      "content": "Original caption: \"Inference pipeline.\" Motion modules from the training pipeline are inserted into the image layers of a personalised T2I model and the result denoises z_t to z_{t-1} iteratively."
+    },
+    "videoldm_stack.png": {
+      "citation": "Blattmann et al. 2023, Align your Latents (Video LDM), Fig. 5",
+      "paper": "https://arxiv.org/abs/2304.08818",
+      "downloaded_from": "https://arxiv.org/html/2304.08818v2/stack_figure3.png",
+      "downloaded": "2026-12-10",
+      "processing": "flattened on white, white margins trimmed (6 px kept), native 1449 px wide, PNG",
+      "sha256": "d9483fdc98827f1a1b2527d40c00bf278bceecabeed4afff69d3550010a5fc74",
+      "content": "Original caption: \"Video LDM Stack. We first generate sparse key frames.\""
+    },
+    "ltx_decoder.png": {
+      "citation": "HaCohen et al. 2024, LTX-Video: Realtime Video Latent Diffusion, Fig. 4b",
+      "paper": "https://arxiv.org/abs/2501.00103",
+      "downloaded_from": "https://arxiv.org/html/2501.00103v1/assets/figures/vae_decoder.png",
+      "downloaded": "2026-12-10",
+      "processing": "flattened on white, white margins trimmed (6 px kept), width 1855 -> 1800 px, PNG",
+      "sha256": "2dcce76d0174b8a33040268f7c38abe9ef6037219ceac5cf6bb74b753d0b4936",
+      "content": "Original caption: \"The LTX-Video Video-VAE architecture: (a) Causal Encoder utilizing 3D Causal Convolutions, applying 32x32x8 compression (except the first frame, which is encoded as a separate latent frame). (b) Denoising Decoder with diffusion-timestep conditioning and multi-layer noise injection.\" (this file is panel b)."
+    },
+    "wan_adaln_ablation.png": {
+      "citation": "Wan Team 2025, Wan: Open and Advanced Large-Scale Video Generative Models, Fig. 16",
+      "paper": "https://arxiv.org/abs/2503.20314",
+      "downloaded_from": "https://arxiv.org/html/2503.20314v2/figures/t2v/ablation_adaLN.png",
+      "downloaded": "2026-12-10",
+      "processing": "flattened on white, white margins trimmed (6 px kept), width 1979 -> 1800 px, PNG",
+      "sha256": "1eb98d956cab4d3a57634b44f3f0689bc2d0a3dc50166b697c3c4834a5d94984",
+      "content": "Original caption: \"Training loss curve with different configurations.\" Curves for Full-shared-adaLN-1.3B, Full-shared-adaLN-1.5B, Half-shared-adaLN-1.5B and Non-shared-adaLN-1.7B over 200k steps."
+    },
+    "wan_vae_cache.png": {
+      "citation": "Wan Team 2025, Wan: Open and Advanced Large-Scale Video Generative Models, Fig. 6",
+      "paper": "https://arxiv.org/abs/2503.20314",
+      "downloaded_from": "https://arxiv.org/html/2503.20314v2/vae_cache.png",
+      "downloaded": "2026-12-10",
+      "processing": "flattened on white, white margins trimmed (6 px kept), native 1331 px wide, PNG",
+      "sha256": "e81b0dd59b2f310199b33c40c9aff4919d44a6773d73e4cf5578a27aae98334a",
+      "content": "Original caption: \"Our feature cache mechanism.\" (a) feature cache in the default causal convolution, (b) in 2x temporal downsampling."
     }
   },
   "katex": "copied from ../seminar11/assets/katex",
@@ -227,7 +350,8 @@
       "downloaded": "2026-12-09",
       "processing": "GIF → H.264, width 1200",
       "license": "no reuse licence stated; shown for teaching with citation",
-      "sha256": "08b792d1e39e20b9ff271fcb7a68431962711858e33a47fac084afd08bb614a0"
+      "sha256": "08b792d1e39e20b9ff271fcb7a68431962711858e33a47fac084afd08bb614a0",
+      "used_by": "archived ODE part (source/archive/ode_part.py); not in the current deck"
     },
     "wan21_demo.mp4": {
       "citation": "Wan 2.1 README demo video, excerpt 0:09–0:29",
@@ -291,16 +415,350 @@
       "processing": "re-encoded H.264",
       "license": "no reuse licence stated; shown for teaching with citation",
       "sha256": "0ac2c173004e612954e2ec3bb8f8b1c69b435a6893b01b97ca80844292b3c11b"
+    },
+    "hunyuan13b_demo.mp4": {
+      "citation": "Kong et al. 2024, HunyuanVideo, README demo montage, excerpt 0:07.8-0:20.9",
+      "page": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "paper": "https://arxiv.org/abs/2412.03603",
+      "downloaded_from": "https://github.com/user-attachments/assets/22440764-0d7e-438e-a44d-d0dad1006d3d",
+      "downloaded": "2026-12-10",
+      "processing": "trimmed 7.8-20.9 s of the 78.1 s montage (between the two title cards), scaled 1280x720 -> 960x540, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart, audio removed",
+      "license": "no reuse licence stated for the demo media (repository README states no media licence); shown for teaching with citation",
+      "sha256": "a1ff6e7389b8b798fb84057df6debd56b489ac836d63bb214a0b9f0cae49fb7d",
+      "duration_s": 13.12,
+      "width": 960,
+      "height": 540,
+      "content": "Six generated shots with the Tencent Yuanbao AI watermark: hot-air balloons over a misty field with fire lines, a camel caravan in desert dunes, a coral reef with a dolphin, a steam locomotive in snow, soldiers in winter, and a woman in armour with a rifle; no prompts are given in the README."
+    },
+    "wan22_demo.mp4": {
+      "citation": "Wan Team 2025, Wan 2.2 README demo video, excerpt 0:53.4-1:05.4",
+      "page": "https://github.com/Wan-Video/Wan2.2",
+      "paper": "https://arxiv.org/abs/2503.20314",
+      "downloaded_from": "https://github.com/user-attachments/assets/b63bfa58-d5d7-4de6-a1a2-98970b06d9a7",
+      "downloaded": "2026-12-10",
+      "processing": "trimmed 53.4-65.4 s of the 80.0 s montage (generated-content section after the wan.video card; earlier part is mostly UI/title cards about lighting, camera and composition control), scaled 1280x720 -> 960x540, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart, audio removed",
+      "license": "no reuse licence stated for the demo media (repository Apache-2.0 for code/models; README says Wan claims no rights over generated content); shown for teaching with citation",
+      "sha256": "2581ff1ee628cec8dafad0edcedf2612087ea72650d00259057e63f03a97f85d",
+      "duration_s": 12.0,
+      "width": 960,
+      "height": 540,
+      "content": "Consecutive generated shots marked \"Generated by Wan AI\": an erupting volcano and an off-road car driven by a polar bear through lava, a poodle gardening, a WAN-branded dance floor, a man among clockwork robots, an ice landscape and skiers; no prompts given."
+    },
+    "hunyuan15_a.mp4": {
+      "citation": "Tencent Hunyuan 2025, HunyuanVideo 1.5 README, \"More Examples\", Strong Instruction Following, Demo 1",
+      "page": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+      "paper": "https://arxiv.org/abs/2511.18870",
+      "downloaded_from": "https://github.com/user-attachments/assets/fdc3c27b-69f5-46a1-b707-0b57510fa32f",
+      "downloaded": "2026-12-10",
+      "processing": "whole clip (5.04 s), scaled 1904x1072 -> 960x540, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart, no audio in source",
+      "license": "no reuse licence stated for the demo media (repository see repository licence); shown for teaching with citation",
+      "sha256": "1b1e6dcea2850ecb8943e63fc4424226eae67d37d0bdbe501309b0faa7a94a0c",
+      "duration_s": 5.042,
+      "width": 960,
+      "height": 540,
+      "content": "Tearful young woman with curly dark hair and a pearl necklace looks up against a red damask background; input prompt (Chinese, translated): \"A sorrowful black-haired Chinese woman gazes at the sky; a retro film style creates a nostalgic, dramatic atmosphere.\" (README also lists a longer rewritten prompt)."
+    },
+    "hunyuan15_b.mp4": {
+      "citation": "Tencent Hunyuan 2025, HunyuanVideo 1.5 README, \"More Examples\", Strong Instruction Following, Demo 2",
+      "page": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+      "paper": "https://arxiv.org/abs/2511.18870",
+      "downloaded_from": "https://github.com/user-attachments/assets/3fcb42cc-cdd3-4651-86a6-645a858561c4",
+      "downloaded": "2026-12-10",
+      "processing": "whole clip (5.04 s), scaled 1280x720 -> 960x540, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart, no audio in source",
+      "license": "no reuse licence stated for the demo media (repository see repository licence); shown for teaching with citation",
+      "sha256": "164ca19b738842ab0b2e06f315bb0cea9a7d42c9906466d8e1d26ace71b4e362",
+      "duration_s": 5.042,
+      "width": 960,
+      "height": 540,
+      "content": "Glowing blueprint lines on a loft floor grow into real furniture (desk, chair, shelves); input prompt (Chinese, translated): \"The lines of an architectural blueprint turn into solid objects, instantly growing a complete retro industrial-style office space.\""
+    },
+    "cogvideox_a.mp4": {
+      "citation": "Yang et al. 2024, CogVideoX-5B, README gallery, first row, video 1",
+      "page": "https://github.com/zai-org/CogVideo",
+      "paper": "https://arxiv.org/abs/2408.06072",
+      "downloaded_from": "https://github.com/user-attachments/assets/cf5953ea-96d3-48fd-9907-c4708752c714",
+      "downloaded": "2026-12-10",
+      "processing": "whole clip (6.1 s, 8 fps), native 720x480, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart, no audio in source",
+      "license": "no reuse licence stated for the demo media (repository Apache-2.0 code; CogVideoX-5B under the CogVideoX licence); shown for teaching with citation",
+      "sha256": "95d116cabec1624dc05622a22d38e22e57a81628e432e6f0bccefcec97367a9f",
+      "duration_s": 6.125,
+      "width": 720,
+      "height": 480,
+      "content": "Camera pulls back through flowers to reveal a garden fountain with many butterflies; the README gallery gives no prompt."
+    },
+    "cogvideox_b.mp4": {
+      "citation": "Yang et al. 2024, CogVideoX-5B, README gallery, first row, video 2",
+      "page": "https://github.com/zai-org/CogVideo",
+      "paper": "https://arxiv.org/abs/2408.06072",
+      "downloaded_from": "https://github.com/user-attachments/assets/fe0a78e6-b669-4800-8cf0-b5f9b5145b52",
+      "downloaded": "2026-12-10",
+      "processing": "whole clip (6.1 s, 8 fps), native 720x480, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart, no audio in source",
+      "license": "no reuse licence stated for the demo media (repository Apache-2.0 code; CogVideoX-5B under the CogVideoX licence); shown for teaching with citation",
+      "sha256": "d3abf941fc549706e4a1da931c3103b5f29502406e1fba334f4ef51058bd4beb",
+      "duration_s": 6.125,
+      "width": 720,
+      "height": 480,
+      "content": "A child runs away from the camera across a flooded lawn in heavy rain towards a house, splashing water; the README gallery gives no prompt."
+    },
+    "ltx_i2v.mp4": {
+      "citation": "HaCohen et al. 2024, LTX-Video README, image-to-video example 1",
+      "page": "https://github.com/Lightricks/LTX-Video",
+      "paper": "https://arxiv.org/abs/2501.00103",
+      "downloaded_from": "https://media.githubusercontent.com/media/Lightricks/LTX-Video/main/docs/_static/ltx-video_i2v_example_00001.gif",
+      "downloaded": "2026-12-10",
+      "processing": "GIF (Git LFS object; raw.githubusercontent returns only the pointer) -> MP4, whole clip (5.04 s, 25 fps), native 640x360, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated for the demo media (repository Apache-2.0 code; model weights under separate licences); shown for teaching with citation",
+      "sha256": "b2765f31463af5066a241e062a163eec04c00e3a02eb42f04920e4dfeeaa830c",
+      "duration_s": 5.04,
+      "width": 640,
+      "height": 360,
+      "content": "A young woman in a yellow top DJs at a mixing desk outdoors under a blue evening sky, then raises her hand; the README gives no prompt and does not show the input image separately."
+    },
+    "ltx2_demo.mp4": {
+      "citation": "Lightricks 2025, LTX-2 README demo video, excerpt 0:00-0:06.1",
+      "page": "https://github.com/Lightricks/LTX-2",
+      "downloaded_from": "https://github.com/user-attachments/assets/4414adc0-086c-43de-b367-9362eeb20228",
+      "downloaded": "2026-12-10",
+      "processing": "trimmed 0-6.1 s of the 26.0 s montage (the only segment without overlaid title text; it ends at the \"Ltx-2\" card), scaled 1920x1080 -> 960x540, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart, audio kept, re-encoded AAC 96 kb/s",
+      "license": "no reuse licence stated for the demo media (repository Apache-2.0 code; LTX-2 models under the LTX-2 Community License); shown for teaching with citation",
+      "sha256": "19d57fec32c455248a645905a2160e7b91b37f36e428e888395ef3b8e2810984",
+      "duration_s": 6.12,
+      "width": 960,
+      "height": 540,
+      "content": "Two animated goblin-like characters talk and laugh by a campfire at night, with synchronised generated audio; no prompt given."
+    },
+    "magi1_demo.mp4": {
+      "citation": "Sand AI 2025, MAGI-1 README demo video, excerpt 1:09.1-1:19.5",
+      "page": "https://github.com/SandAI-org/MAGI-1",
+      "paper": "https://arxiv.org/abs/2505.13211",
+      "downloaded_from": "https://github.com/user-attachments/assets/5cfa90e0-f6ed-476b-a194-71f1d309903a",
+      "downloaded": "2026-12-10",
+      "processing": "trimmed 69.1-79.5 s of the 98.7 s montage, scaled 1280x720 -> 960x540, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart, audio (narration/music) removed; burned-in English subtitles of the voice-over remain",
+      "license": "no reuse licence stated for the demo media (repository Apache-2.0); shown for teaching with citation",
+      "sha256": "7474179501a5e5f0285f5e706a4eec40ec768424bab05bd91da5a745fc7adbbc",
+      "duration_s": 10.4,
+      "width": 960,
+      "height": 540,
+      "content": "A man catches a bullet in front of his face (preceded in the montage by an \"Image to Video: Catch the bullet., Duration 1s\" UI card), then walks through a desert canyon between mirror walls and levitates; immediately after the excerpt the montage shows the clip being chained via a \"Video Extension\" UI."
+    },
+    "causvid_teacher.mp4": {
+      "citation": "Yin et al. 2025, CausVid project page, \"Comparison with Bidirectional Teacher Model\", Bidirectional Teacher (50 step), row 3",
+      "page": "https://causvid.github.io/",
+      "paper": "https://arxiv.org/abs/2412.07772",
+      "downloaded_from": "https://huggingface.co/datasets/tianweiy/causvid_website/resolve/main/videos/bidir_teacher_comp/0003_Several_giant_wooly.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "whole clip (10.67 s, 12 fps; same window as causvid_student.mp4), native 640x352, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "ca405e8472da4f5299935cdbd67f4f3611fb9741b2744cace0a640bdcbab4bfc",
+      "duration_s": 10.667,
+      "width": 640,
+      "height": 352,
+      "content": "Several woolly mammoths walk through a snowy meadow towards a low camera; prompt: \"Several giant wooly mammoths approach treading through a snowy meadow, their long wooly fur lightly blows in the wind as they walk, snow covered trees and dramatic snow capped mountains in the distance, mid afternoon light with wispy clouds and a sun high in the distance creates a warm glow, the low camera view is stunning capturing the large furry mammal with beautiful photography, depth of field.\""
+    },
+    "causvid_student.mp4": {
+      "citation": "Yin et al. 2025, CausVid project page, \"Comparison with Bidirectional Teacher Model\", Ours (4-step), row 3",
+      "page": "https://causvid.github.io/",
+      "paper": "https://arxiv.org/abs/2412.07772",
+      "downloaded_from": "https://huggingface.co/datasets/tianweiy/causvid_website/resolve/main/videos/10s_t2v_decoded/video_0002.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "whole clip (10.67 s, 12 fps; same window as causvid_teacher.mp4), native 640x352, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "9b3a7840a5469044191de13c0cc196db6a347860aabcf4812ce6b826f3517e0f",
+      "duration_s": 10.667,
+      "width": 640,
+      "height": 352,
+      "content": "Same mammoth prompt as causvid_teacher.mp4, generated by the 4-step causal student: mammoths approach the camera, with more saturated colours and closer framing than the teacher."
+    },
+    "causvid_long.mp4": {
+      "citation": "Yin et al. 2025, CausVid project page, \"Text to 30-second Long Video Generation\", video 5",
+      "page": "https://causvid.github.io/",
+      "paper": "https://arxiv.org/abs/2412.07772",
+      "downloaded_from": "https://huggingface.co/datasets/tianweiy/causvid_website/resolve/main/videos/30s_t2v_decoded/video_0004.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "whole clip (28.7 s, 24 fps), native 640x352, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "27f1333bcb4fbf81547c1d75b0c4b20a41f3abc3d01f3cecc41c279d408dda34",
+      "duration_s": 28.667,
+      "width": 640,
+      "height": 352,
+      "content": "Sliding-window 30-second generation (page: \"30-second video results (24 FPS) generated with prompts from MovieGenBench and a fixed random seed of 0\"); prompt: \"Camera tracking shot. A man walking down a city street, holding a coffee cup in his hand. He is wearing a dark suit and red tie.\" The identity stays stable but the coffee cup disappears and reappears."
+    },
+    "sf_skyreels.mp4": {
+      "citation": "Huang et al. 2025, Self Forcing project page, comparison \"Faster, and Better\", SkyReels2-1.3B sample 0000",
+      "page": "https://self-forcing.github.io/",
+      "paper": "https://arxiv.org/abs/2506.08009",
+      "downloaded_from": "https://self-forcing.github.io/static/videos/skyreels2/0000.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "re-encoded only, whole clip (5.06 s, 16 fps), native 848x480 (the Wan/MAGI/CausVid/Self Forcing clips are 832x480), H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "7883b7d64edd6557cd83d909031807fc691f01cd04a59e848e757ae763f42f66",
+      "duration_s": 5.062,
+      "width": 848,
+      "height": 480,
+      "content": "Prompt: \"A stylish woman walks down a Tokyo street filled with warm glowing neon and animated city signage. She wears a black leather jacket, a long red dress, and black boots, and carries a black purse. She wears sunglasses and red lipstick. She walks confidently and casually. The street is damp and reflective, creating a mirror effect of the colorful lights. Many pedestrians walk about.\""
+    },
+    "sf_magi.mp4": {
+      "citation": "Huang et al. 2025, Self Forcing project page, comparison \"Faster, and Better\", MAGI-1-4.5B sample 0000",
+      "page": "https://self-forcing.github.io/",
+      "paper": "https://arxiv.org/abs/2506.08009",
+      "downloaded_from": "https://self-forcing.github.io/static/videos/magi1/0000.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "re-encoded only, whole clip (5.06 s, 16 fps), native 832x480, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "d438a7d8bb9218d911f470c078d92026edc728444f44a40b4018a440fc728663",
+      "duration_s": 5.062,
+      "width": 832,
+      "height": 480,
+      "content": "Same Tokyo-street prompt as sf_wan/sf_causvid/sf_selfforcing, generated by MAGI-1-4.5B: woman in red dress and leather jacket walking on a wet neon-lit street at night."
+    },
+    "sf_extrap_1.mp4": {
+      "citation": "Huang et al. 2025, Self Forcing project page, \"Limitation: Extrapolation Quality\", video 1",
+      "page": "https://self-forcing.github.io/",
+      "paper": "https://arxiv.org/abs/2506.08009",
+      "downloaded_from": "https://self-forcing.github.io/static/videos/30s/0006.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "whole clip (30.0 s, 16 fps), native 832x480, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "9a230579799d5ee63975256bd17747c07c4adaa29f7043db1040ed3b77359fc6",
+      "duration_s": 30.0,
+      "width": 832,
+      "height": 480,
+      "content": "Page caption (truncated on the page): \"This close-up shot of a Victoria crowned pigeon showcases its striking blue plumage and red chest...\"; over 30 s the background drifts to over-saturated cyan with blocky texture and the plumage loses detail. Page text: \"While Self Forcing addresses exposure bias and we observe no error accumulation within the video length the model is trained on (5 seocnds), we still observe quality degradation when extrapolating beyond its training horizon. Below we show 30-second videos generated via sliding window extrapolation.\""
+    },
+    "vace_pose.mp4": {
+      "citation": "Jiang et al. 2025, VACE project page, \"Video Rerender\", posture preservation example (Pose_src_1 | Pose_res_1)",
+      "page": "https://ali-vilab.github.io/VACE-Page/",
+      "paper": "https://arxiv.org/abs/2503.07598",
+      "downloaded_from": "https://ali-vilab.github.io/VACE-Page/assets/videos/Pose_src_1.mp4 ; https://ali-vilab.github.io/VACE-Page/assets/videos/Pose_res_1.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "page overlays source and result with a hover slider; here source (left) and result (right) placed side by side, each scaled 1280x720 -> 478x268, 4 px white gap, 25 fps, whole clip (3.24 s), H.264 (libx264, preset slow, crf 26), yuv420p, +faststart",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "754ce77fbe3aec29c53278ab387c362c0fa47614b3360d2c42bf8e79e024340b",
+      "duration_s": 3.24,
+      "width": 960,
+      "height": 268,
+      "content": "Task: pose-guided video re-rendering (the control is a real source video of four dancers in white suits, not a pose map); output: four meerkats dancing in the savanna; prompt: \"In a documentary style, a row of four meerkats dances together in the African savanna at noon...\" (truncated on page)."
+    },
+    "vace_outpainting.mp4": {
+      "citation": "Jiang et al. 2025, VACE project page, \"Video Rerender\", outpainting example (Outpainting_src_1 | Outpainting_res_1)",
+      "page": "https://ali-vilab.github.io/VACE-Page/",
+      "paper": "https://arxiv.org/abs/2503.07598",
+      "downloaded_from": "https://ali-vilab.github.io/VACE-Page/assets/videos/Outpainting_src_1.mp4 ; https://ali-vilab.github.io/VACE-Page/assets/videos/Outpainting_res_1.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "page overlays source and result with a hover slider; here source (left, small video on grey canvas, 2956x1662) and result (right, 1280x720) side by side, each scaled to 478x268, 4 px white gap, 25 fps, whole clip (3.04 s), H.264 (libx264, preset slow, crf 26), yuv420p, +faststart",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "b14988be65d6bd732d8907d60ac9f79d17a3f678380914af36aa40c57bc337fd",
+      "duration_s": 3.04,
+      "width": 960,
+      "height": 268,
+      "content": "Task: video outpainting; a small central crop of a violinist is extended to a full frame with an orchestra; prompt: \"An elegant lady is passionately playing the violin, with an entire symphony orchestra behind her...\" (truncated on page)."
+    },
+    "vace_reference.mp4": {
+      "citation": "Jiang et al. 2025, VACE project page, Reference-Anything example (ReferenceAnything_1)",
+      "page": "https://ali-vilab.github.io/VACE-Page/",
+      "paper": "https://arxiv.org/abs/2503.07598",
+      "downloaded_from": "https://ali-vilab.github.io/VACE-Page/assets/videos/ReferenceAnything_1.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "whole clip (4.75 s, 16 fps), scaled 1280x720 -> 960x540, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "2d8d7f3314a69f68639cda2a715179b4eed6b23f5f6e5205d0c3f007ae7a51e8",
+      "duration_s": 4.75,
+      "width": 960,
+      "height": 540,
+      "content": "Task: reference-to-video; reference images (a face portrait and a brown half-moon handbag) shown in the top-left inset, output shows a woman in a black dress examining that handbag in a boutique; prompt begins: \"The elegant lady carefully selects bags in the boutique, and she shows the charm of a mature woman in a black slim dress with a pearl necklace. Holding a vintage-inspired brown leather half-moon handbag...\""
+    },
+    "videoldm_t2v.mp4": {
+      "citation": "Blattmann et al. 2023, Video LDM project page, \"Text-to-Video Synthesis\"",
+      "page": "https://research.nvidia.com/labs/toronto-ai/VideoLDM/",
+      "paper": "https://arxiv.org/abs/2304.08818",
+      "downloaded_from": "https://research.nvidia.com/labs/toronto-ai/VideoLDM/assets/text_to_video/teddy_bear_guitar.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "whole clip (4.67 s, 24 fps), scaled 2048x1280 -> 960x600, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "83c6b8ea04b76de86ca4656751b4af82cc4f87fa37662710eeafb7c650d6e6db",
+      "duration_s": 4.667,
+      "width": 960,
+      "height": 600,
+      "content": "A teddy bear plays an electric guitar on stage with bokeh lights; prompt: \"A teddy bear is playing the electric guitar, high definition, 4k.\""
+    },
+    "videoldm_dreambooth.mp4": {
+      "citation": "Blattmann et al. 2023, Video LDM project page, \"Text-to-Video Synthesis\", personalised (DreamBooth) frog example 1",
+      "page": "https://research.nvidia.com/labs/toronto-ai/VideoLDM/",
+      "paper": "https://arxiv.org/abs/2304.08818",
+      "downloaded_from": "https://research.nvidia.com/labs/toronto-ai/VideoLDM/assets/text_to_video/dreambooth/frog_db_1.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "whole clip (4.67 s, 24 fps), scaled 2048x1280 -> 960x600, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "ba93b32fe8fb0fdc11bbc22b2bdf52752ce4d003e0576418e0ebdbb1598e8676",
+      "duration_s": 4.667,
+      "width": 960,
+      "height": 600,
+      "content": "A green puppet frog (recognisably Kermit-like) plays an acoustic guitar against a grey background; prompt: \"A sks frog playing a guitar in a band.\""
+    },
+    "genie3.mp4": {
+      "citation": "Google DeepMind 2025, Genie 3: A New Frontier for World Models (blog, 5 Aug 2025), environmental consistency, slide 1",
+      "page": "https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/",
+      "downloaded_from": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/media/genie_environmental_consistency_1_iNVUBuv.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "trimmed 9-24 s of the 51.9 s recording, scaled 1280x704 -> 960x528, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart, no audio in source",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "0514c4aaa6eac96ab30de5a410d77ed70bc8b4e62c30e86397e5d9d7c2343046",
+      "duration_s": 15.0,
+      "width": 960,
+      "height": 528,
+      "content": "First-person agent paints blue strokes on a wall with a roller, turns away to a doorway, and on turning back the strokes are still there (on-screen arrow-key icons show the user actions); prompt: \"POV action camera of a tan house being painted by a first person agent with a paint roller\"; page text: \"Genie 3 environments remain largely consistent for several minutes, with visual memory extending as far back as one minute ago.\""
+    },
+    "animatediff_toonyou.mp4": {
+      "citation": "Guo et al. 2024, AnimateDiff project page, Gallery, ToonYou row, clip 1",
+      "page": "https://animatediff.github.io/",
+      "paper": "https://arxiv.org/abs/2307.04725",
+      "downloaded_from": "https://animatediff.github.io/animations/model_01/01.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "whole clip (2.08 s, about 23.1 fps), native 512x512, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart, no audio in source",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "913e13a041bbe732cb5c0b37da4ba49da1c12613cf0fd61c4ba65ac665f25f04",
+      "duration_s": 2.079,
+      "width": 512,
+      "height": 512,
+      "content": "Personalised model: ToonYou (CivitAI anime/cartoon checkpoint) with the AnimateDiff motion module; an anime-style girl with red-black hair blowing in the wind, slight head movement, blurred city background. The page shows no prompt."
+    },
+    "animatediff_realisticvision.mp4": {
+      "citation": "Guo et al. 2024, AnimateDiff project page, Gallery, Realistic Vision V2.0 row, clip 1",
+      "page": "https://animatediff.github.io/",
+      "paper": "https://arxiv.org/abs/2307.04725",
+      "downloaded_from": "https://animatediff.github.io/animations/model_03/01.mp4",
+      "downloaded": "2026-12-10",
+      "processing": "whole clip (2.08 s, about 23.1 fps), native 512x512, H.264 (libx264, preset slow, crf 27), yuv420p, +faststart, no audio in source",
+      "license": "no reuse licence stated; shown for teaching with citation",
+      "sha256": "0eb65db539500c16258e024d0bccf06c5e4c97605cf74b46f8cd9881aee51e83",
+      "duration_s": 2.079,
+      "width": 512,
+      "height": 512,
+      "content": "Personalised model: Realistic Vision V2.0 (CivitAI photorealistic checkpoint) with the AnimateDiff motion module; black-and-white portrait of a bald middle-aged man with a moustache who breaks into a smile, sea waves behind him. The page shows no prompt."
     }
   },
   "diagrams": {
     "note": "Own schematics generated by source/diagrams.py (SVG, editable) and rasterised by source/raster.cjs; they summarise the papers cited on each slide and are not reproductions of authors' figures.",
     "files": {
       "call_budget.png": "9aef4d8fc06ba096fe3fadbcb0c22504d1912ebe72a535af94d62cc6651d5ea2",
+      "fewer_calls.png": "e1aa5757650220873d14be641bc802d897a652d59c16a99eb5a57b0c970e3ac6",
+      "frames_1p4k.png": "31df33256d72a37d2d4f2ca13b97cdc60028929db9a33f8c429ba10caaf55bac",
+      "pipeline.png": "69b9ca371c1e68aa31579214d5476e06bad6763bd6e109422cdee76682f3fed4",
       "stream_timeline.png": "508f13a5b49bcc57a6f51573bf784516b936a875b3e560cb3c5c9f36e76ef78c",
       "text_paths.png": "aab4f5f6355fbe1d67ec3b978493202cdefd18d2023c6050925a18a214a5f244",
-      "timeline.png": "dbc356dd5bc767af1beb05107ea2886acc3d94f395916febdcbd36bfdf95a444",
-      "train_recipe.png": "b42b7dcb57d5d08a7b618ea0104bbd452ee6398fb68f71df764618c03578fdb0"
+      "timeline.png": "6d9ec12d98805aa2120e49e94c45ef2f45993cd80a311d16263de8e5a28f2929",
+      "train_recipe.png": "f9f7dd1c0471d5a04be11681c9588b29a3e280f77cf789dfd13f69e13d0bbae1"
     }
+  },
+  "archived": {
+    "note": "Figures of the former ODE-sampler part; not used by the video-only deck. Slides in source/archive/ode_part.py.",
+    "source/plots_ode.py": [
+      "ode_one_model.png",
+      "ode_denoiser.png",
+      "ode_step.png",
+      "ode_order_grid.png",
+      "ode_multistep.png",
+      "ode_noise_cfg.png"
+    ]
   }
 }

@@ -11,21 +11,121 @@ def code(s, cpu=False):
                       outputs=[], source=s.strip().splitlines(True)))
 
 
-md('''# Practice · solvers on an exact model, then images and video
+md('''# Practice · what a video model costs
 
-Part 1 runs on CPU in seconds and has been executed. It uses an **exact** denoiser for a 2D Gaussian mixture, so every error you see is a solver error.
-Part 2 needs a Colab GPU: set `RUN_GPU = True`. It swaps samplers on Stable Diffusion 1.5 with fixed initial noise and samples a short clip with Wan 2.1 T2V 1.3B. GPU results are **not** precomputed; save the executed notebook to keep them.
+The CPU cells run in seconds and have been executed; they are arithmetic on the published sizes of Wan 2.1 and the other models from the slides.
+The GPU cell needs a Colab GPU (set `RUN_GPU = True`); its results are **not** precomputed.
+An optional appendix at the end compares ODE solvers on an exact 2D model; the main practice does not depend on it.
 
-Before every cell, write down your prediction. Predict-then-run sheet:
+Before every cell, write down your prediction:
 
-1. At 8 calls, which solver is worst?
-2. From 32 to 64 calls, by what factor does each solver's error drop?
-3. With ancestral sampling, what share of samples ends in the same mode as the ODE sample from the same noise?
-4. At which guidance scale does 2M stop beating Euler at 16 calls?
-5. Wan uses a time shift of 3–5. Will a shift of 3 help this 2D model?
-6. Which single change halves the cost of a Wan clip without touching the solver?''')
+1. Wan at 480p: full 3D attention has how many times more pairs than per-frame (spatial) attention?
+2. With frame-causal attention, what fraction of the full pairs remains?
+3. Streaming 7 chunks of 3 latent frames with 4 steps each: how much attention work does a KV cache save compared with recomputing the history at every step?
+4. Which single change halves the cost of a Wan clip without touching the solver?
+5. (GPU) Without CFG, how much faster is one Wan clip?''')
 
-md('''## 1 · An exact denoiser and three solvers
+md('''## 1 · Video tokens and the time shift
+
+Compute tokens per call from the VAE factors and the patch size, then the shift that keeps the coarse-scale SNR of a reference resolution.''')
+code('''import numpy as np
+
+def tokens(frames, h, w, t_factor=4, s_factor=8, patch=(1, 2, 2)):
+    assert (frames - 1) % t_factor == 0, 'frame count must be 1 + k * t_factor'
+    lt, lh, lw = 1 + (frames - 1) // t_factor, h // s_factor, w // s_factor
+    return lt // patch[0] * (lh // patch[1]) * (lw // patch[2]), (lt, lh, lw)
+
+def shift(t, alpha):
+    return alpha * t / (1 + (alpha - 1) * t)
+
+for name, f, h, w in [('Wan 480p, 81 f', 81, 480, 832), ('Wan 720p, 81 f', 81, 720, 1280), ('Wan 480p, 33 f', 33, 480, 832)]:
+    n, shape = tokens(f, h, w)
+    print(f'{name:16s} latent {shape} -> {n:6d} tokens, {(n / 4096) ** 2:6.1f}x FLUX-1024 attention pairs')
+alpha = np.sqrt((720 * 1280) / (480 * 832))
+print(f'720p vs 480p: alpha = sqrt(pixel ratio) = {alpha:.2f}; 3.0 * alpha = {3 * alpha:.2f} (diffusers suggests 3 and 5)')
+print('t = 0.5 after shift 1 / 3 / 5:', [round(shift(0.5, a), 3) for a in (1, 3, 5)])
+''', True)
+
+md('''## 2 · What one clip costs
+
+Calls = steps × (2 with CFG). Token-calls = calls × tokens per call.''')
+code('''for name, steps, cfg, n in [('Wan 2.1 480p, CFG', 50, 2, 32760), ('Wan 2.1 720p, CFG', 50, 2, 75600),
+                            ('HunyuanVideo 720p, distilled guidance', 50, 1, 118800),
+                            ('LTX-Video 768x512, 20 steps, CFG', 20, 2, 6144)]:
+    print(f'{name:38s} {steps * cfg:4d} calls, {steps * cfg * n / 1e6:5.2f} M token-calls')
+''', True)
+
+md('''## 3 · The price of full attention
+
+Wan 2.1 at 480p: $T = 21$ latent frames of $S = 30 \\times 52 = 1560$ tokens. Count the query–key pairs of one attention layer for the four masks from the attention slide.''')
+code('''T, S = 21, 30 * 52
+pairs = {'spatial (per frame)': T * S**2,
+         'temporal (same position)': S * T**2,
+         'full 3D': (T * S)**2,
+         'frame-causal 3D': S**2 * T * (T + 1) // 2}
+for name, p in pairs.items():
+    print(f'{name:26s} {p / 1e9:7.3f} G pairs   {p / pairs["spatial (per frame)"]:6.2f}x spatial')
+print('frame-causal / full =', round(pairs['frame-causal 3D'] / pairs['full 3D'], 3), '= (T + 1) / 2T')
+''', True)
+
+md('''## 4 · Why streaming needs a KV cache
+
+A causal student generates the same 21 latent frames as 7 chunks of 3 frames (4 680 tokens each), with 4 denoising steps per chunk. With a KV cache, each step computes queries only for the current chunk and reuses the cached keys and values of earlier chunks. Without a cache, every step reruns the whole history.''')
+code('''C, K, steps = 3 * S, 7, 4          # tokens per chunk, chunks, steps per chunk
+with_cache = sum(steps * C * (k + 1) * C for k in range(K))
+no_cache = sum(steps * ((k + 1) * C)**2 for k in range(K))
+clip_4 = steps * (K * C)**2         # bidirectional, whole clip, 4 steps
+clip_100 = 100 * (K * C)**2         # bidirectional teacher, 50 steps x 2 for CFG
+for name, p in [('causal, KV cache', with_cache), ('causal, recompute history', no_cache),
+                ('bidirectional clip, 4 steps', clip_4), ('bidirectional teacher, 100 calls', clip_100)]:
+    print(f'{name:34s} {p / 1e9:8.1f} G pairs   {p / with_cache:6.1f}x cache')
+print('first frame after', steps, 'calls on', C, 'tokens instead of', 100, 'calls on', K * C)
+''', True)
+md('''The cache makes the causal student cheaper than the 4-step bidirectional clip and shows the first chunk after four small calls. CausVid and Self Forcing also run one extra pass per chunk to write its clean keys and values into the cache, which adds one more call per chunk.''')
+
+md('''## 5 · GPU (homework): Wan 2.1 T2V 1.3B — shift, guidance and length
+
+The diffusers example needs about 13 GB of GPU memory (the ~8.2 GB in the Wan README assumes model offloading and T5 on the CPU); an A100/L4 class runtime is comfortable, a T4 may be very slow or fail. Three experiments, each printing seconds per transformer call:
+
+1. `flow_shift` 1, 3 and 8 at 20 steps (look at layout and motion);
+2. `guidance_scale` 1.0 versus 5.0 with the same seed: without CFG the pipeline should skip the unconditional pass, so expect about half the time;
+3. `num_frames` 17, 33 and 49 at 10 steps: compare the growth of seconds per call with N and N².''')
+code('''RUN_GPU = False  # set True in a Colab GPU runtime
+if RUN_GPU:
+    import time, torch
+    from diffusers import AutoencoderKLWan, WanPipeline, UniPCMultistepScheduler
+    from diffusers.utils import export_to_video
+    model_id = 'Wan-AI/Wan2.1-T2V-1.3B-Diffusers'
+    vae = AutoencoderKLWan.from_pretrained(model_id, subfolder='vae', torch_dtype=torch.float32)
+    wan = WanPipeline.from_pretrained(model_id, vae=vae, torch_dtype=torch.bfloat16)
+    wan.enable_model_cpu_offload()
+    prompt = 'A red kite flies over a green hill on a windy day, clouds moving fast'
+    negative = 'blurry, distorted, static, low quality'
+
+    def sample(shift_value=3.0, steps=20, cfg=5.0, frames=33):
+        wan.scheduler = UniPCMultistepScheduler.from_config(wan.scheduler.config, flow_shift=shift_value)
+        t0 = time.time()
+        out = wan(prompt=prompt, negative_prompt=negative, height=480, width=832, num_frames=frames,
+                  num_inference_steps=steps, guidance_scale=cfg, generator=torch.Generator('cpu').manual_seed(0)).frames[0]
+        dt = time.time() - t0
+        path = f'wan_shift{shift_value:g}_steps{steps}_cfg{cfg:g}_f{frames}.mp4'
+        export_to_video(out, path, fps=16)
+        print(f'shift {shift_value:>3}, {steps} steps, cfg {cfg}, {frames} frames: {dt:.0f}s, '
+              f'{dt / (steps * (2 if cfg > 1 else 1)):.2f}s per call -> {path}')
+
+    for a in [1.0, 3.0, 8.0]:
+        sample(shift_value=a)
+    for cfg in [1.0, 5.0]:
+        sample(cfg=cfg)
+    for frames in [17, 33, 49]:
+        sample(steps=10, frames=frames)
+''')
+md('''**Hypotheses to check (not precomputed):** a too-small shift should hurt layout and motion; a very large shift should cost fine detail; without CFG a call should cost the same, but there are half as many calls. Seconds per call include VAE decoding and offloading, so treat them as rough.''')
+md('''# Appendix · samplers on an exact model (optional)
+
+These cells come from the earlier ODE-sampler version of the seminar. They use an **exact** denoiser for a 2D Gaussian mixture, so every error is a solver error. Predict first: at 8 calls, which solver is worst? From 32 to 64 calls, by what factor does each error drop? With ancestral sampling, what share of samples ends in the same mode as the ODE?''')
+
+md('''## A1 · An exact denoiser and three solvers
 
 All solvers below integrate the same ODE, $dx/d\\sigma = (x - D(x,\\sigma))/\\sigma$, on a decreasing grid ending at $\\sigma = 0$. Count denoiser calls, not steps.''')
 code('''import numpy as np
@@ -95,7 +195,7 @@ for name, grid in [('Karras', karras), ('uniform in log sigma', loglin), ('unifo
     print(f'{name:21s} {err(euler(x_T, grid(12))[0]):.3f}  {err(heun(x_T, grid(7))[0]):.3f}  {err(dpmpp_2m(x_T, grid(12))[0]):.3f}')
 ''', True)
 
-md('''## 2 · Same initial noise: ODE versus ancestral
+md('''## A2 · Same initial noise: ODE versus ancestral
 
 An ODE sampler is a deterministic map noise → sample. An ancestral sampler injects fresh noise at every step.''')
 code('''def ancestral(x, sig, rng, D=denoiser):
@@ -115,7 +215,7 @@ for n in [10, 40, 160]:
           f' | ancestral: distance {err(xa):.3f}, same mode {np.mean(mode(xa) == mode(ref)):.2f}')
 ''', True)
 
-md('''## 3 · Guidance makes the field sharp
+md('''## A3 · Guidance makes the field sharp
 
 Classifier-free guidance on the toy: the "condition" keeps three of the six modes. The guided denoiser is $D_u + w(D_c - D_u)$. Each solver is compared with a 2000-step reference at the same $w$.''')
 code('''LABEL = np.array([0, 1, 0, 1, 0, 1])
@@ -133,26 +233,7 @@ for w in [1, 3, 7]:
         for n in [12, 16, 24, 32]))
 ''', True)
 
-md('''## 4 · Video tokens and the time shift
-
-Compute tokens per call from the VAE factors and the patch size, then the shift that keeps the coarse-scale SNR of a reference resolution.''')
-code('''def tokens(frames, h, w, t_factor=4, s_factor=8, patch=(1, 2, 2)):
-    assert (frames - 1) % t_factor == 0, 'frame count must be 1 + k * t_factor'
-    lt, lh, lw = 1 + (frames - 1) // t_factor, h // s_factor, w // s_factor
-    return lt // patch[0] * (lh // patch[1]) * (lw // patch[2]), (lt, lh, lw)
-
-def shift(t, alpha):
-    return alpha * t / (1 + (alpha - 1) * t)
-
-for name, f, h, w in [('Wan 480p, 81 f', 81, 480, 832), ('Wan 720p, 81 f', 81, 720, 1280), ('Wan 480p, 33 f', 33, 480, 832)]:
-    n, shape = tokens(f, h, w)
-    print(f'{name:16s} latent {shape} -> {n:6d} tokens, {(n / 4096) ** 2:6.1f}x FLUX-1024 attention pairs')
-alpha = np.sqrt((720 * 1280) / (480 * 832))
-print(f'720p vs 480p: alpha = sqrt(pixel ratio) = {alpha:.2f}; 3.0 * alpha = {3 * alpha:.2f} (diffusers suggests 3 and 5)')
-print('t = 0.5 after shift 1 / 3 / 5:', [round(shift(0.5, a), 3) for a in (1, 3, 5)])
-''', True)
-
-md('''## 5 · Does the time shift help a 2D model?
+md('''## A4 · Does the time shift help a 2D model?
 
 Rectified flow on the same toy: $x_t = (1-t)x_0 + t\\epsilon$, velocity $v = (x_t - D)/t$ with $\\sigma = t/(1-t)$. Euler in $t$ on a grid shifted by $\\alpha$.''')
 code('''def fm_velocity(x, t):
@@ -174,20 +255,11 @@ for a in [0.5, 1, 3, 5]:
 ''', True)
 md('''A 2D point has no redundant neighbours, and the mode is chosen at medium noise, so pushing steps toward noise does not pay off here. The shift compensates for many correlated tokens; it is not a universal improvement.''')
 
-md('''## 6 · What one clip costs
-
-Calls = steps × (2 with CFG). Token-calls = calls × tokens per call.''')
-code('''for name, steps, cfg, n in [('Wan 2.1 480p, CFG', 50, 2, 32760), ('Wan 2.1 720p, CFG', 50, 2, 75600),
-                            ('HunyuanVideo 720p, distilled guidance', 50, 1, 118800),
-                            ('LTX-Video 768x512, 20 steps, CFG', 20, 2, 6144)]:
-    print(f'{name:38s} {steps * cfg:4d} calls, {steps * cfg * n / 1e6:5.2f} M token-calls')
-''', True)
-
-md('''## 7 · GPU (homework): swap samplers with fixed noise (Stable Diffusion 1.5)
+md('''## A5 · GPU (homework): swap samplers with fixed noise (Stable Diffusion 1.5)
 
 Fix the initial latent, change only the scheduler and the number of steps. Measure the latent distance to a 100-step DPM-Solver++ reference. Rows are indexed by **steps**: Heun makes about two network calls per step, so compare it at equal calls (Heun at 10 steps ≈ Euler at 20). Predict: which sampler's distance does **not** decrease with more steps? Note that a DPM++ reference slightly favours the DPM family. The image-grid cell after it is optional.''')
-code('''RUN_GPU = False  # set True in a Colab GPU runtime
-if RUN_GPU:
+code('''RUN_SD = False  # set True in a Colab GPU runtime
+if RUN_SD:
     import time, torch
     from diffusers import (StableDiffusionPipeline, DDIMScheduler, EulerDiscreteScheduler, HeunDiscreteScheduler,
                            DPMSolverMultistepScheduler, UniPCMultistepScheduler, EulerAncestralDiscreteScheduler)
@@ -219,7 +291,7 @@ if RUN_GPU:
             row.append(f'{steps}: {(lat - ref).float().pow(2).mean().sqrt().item():.3f} ({dt:.1f}s)')
         print(f'{name:16s}', ' | '.join(row))
 ''')
-code('''if RUN_GPU:
+code('''if RUN_SD:
     from PIL import Image
     names, steps = ['Euler', 'Euler Karras', 'DPM++ 2M Karras', 'Euler ancestral'], [6, 12, 25]
     tiles = [[run(n, k, 'pil')[0].resize((256, 256)) for k in steps] for n in names]
@@ -231,41 +303,3 @@ code('''if RUN_GPU:
     print('rows:', names, '| columns: steps', steps)
 ''')
 
-md('''## 8 · GPU (homework): Wan 2.1 T2V 1.3B — shift, guidance and length
-
-The diffusers example needs about 13 GB of GPU memory (the ~8.2 GB in the Wan README assumes model offloading and T5 on the CPU); an A100/L4 class runtime is comfortable, a T4 may be very slow or fail. Three experiments, each printing seconds per transformer call:
-
-1. `flow_shift` 1, 3 and 8 at 20 steps (look at layout and motion);
-2. `guidance_scale` 1.0 versus 5.0 with the same seed: without CFG the pipeline should skip the unconditional pass, so expect about half the time;
-3. `num_frames` 17, 33 and 49 at 10 steps: compare the growth of seconds per call with N and N².''')
-code('''RUN_VIDEO = False
-if RUN_GPU and RUN_VIDEO:
-    import time, torch
-    from diffusers import AutoencoderKLWan, WanPipeline, UniPCMultistepScheduler
-    from diffusers.utils import export_to_video
-    model_id = 'Wan-AI/Wan2.1-T2V-1.3B-Diffusers'
-    vae = AutoencoderKLWan.from_pretrained(model_id, subfolder='vae', torch_dtype=torch.float32)
-    wan = WanPipeline.from_pretrained(model_id, vae=vae, torch_dtype=torch.bfloat16)
-    wan.enable_model_cpu_offload()
-    prompt = 'A red kite flies over a green hill on a windy day, clouds moving fast'
-    negative = 'blurry, distorted, static, low quality'
-
-    def sample(shift_value=3.0, steps=20, cfg=5.0, frames=33):
-        wan.scheduler = UniPCMultistepScheduler.from_config(wan.scheduler.config, flow_shift=shift_value)
-        t0 = time.time()
-        out = wan(prompt=prompt, negative_prompt=negative, height=480, width=832, num_frames=frames,
-                  num_inference_steps=steps, guidance_scale=cfg, generator=torch.Generator('cpu').manual_seed(0)).frames[0]
-        dt = time.time() - t0
-        path = f'wan_shift{shift_value:g}_steps{steps}_cfg{cfg:g}_f{frames}.mp4'
-        export_to_video(out, path, fps=16)
-        print(f'shift {shift_value:>3}, {steps} steps, cfg {cfg}, {frames} frames: {dt:.0f}s, '
-              f'{dt / (steps * (2 if cfg > 1 else 1)):.2f}s per call -> {path}')
-
-    for a in [1.0, 3.0, 8.0]:
-        sample(shift_value=a)
-    for cfg in [1.0, 5.0]:
-        sample(cfg=cfg)
-    for frames in [17, 33, 49]:
-        sample(steps=10, frames=frames)
-''')
-md('''**Hypotheses to check (not precomputed):** a too-small shift should hurt layout and motion; a very large shift should cost fine detail; without CFG a call should cost the same, but there are half as many calls. Seconds per call include VAE decoding and offloading, so treat them as rough.''')

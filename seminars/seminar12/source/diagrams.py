@@ -81,14 +81,15 @@ def save(name, w, h, items):
 # ------------------------------------------------------------------ 1 · timeline of video models
 def timeline():
     """One axis, colour = family; labels on four rows so nothing overlaps."""
-    X = lambda d: 262 + (d - 2022) * 190 if d <= 2024 else 642 + (d - 2024) * 414
+    X = lambda d: 330 + (d - 2022) * 160 if d <= 2024 else 650 + (d - 2024) * 413
     ax = 100
-    fam = {'grey': 'U-Net + temporal layers', 'blue': 'Full 3D transformer', 'red': 'Streaming, causal'}
-    events = [(2022.27, 'VDM', 'grey', 'u1', 0), (2023.27, 'Video LDM', 'grey', 'd1', 0), (2023.53, 'AnimateDiff', 'grey', 'u1', 0),
-              (2023.88, 'SVD', 'grey', 'd1', 0), (2024.12, 'Sora report', 'blue', 'u1', 0), (2024.53, 'Diffusion Forcing', 'red', 'u2', -40),
+    fam = {'grey': 'U-Net + temporal layers', 'blue': 'Full 3D transformer', 'red': 'Streaming, long video'}
+    events = [(2022.27, 'VDM', 'grey', 'u1', 0), (2023.27, 'Video LDM', 'grey', 'd1', 0), (2023.53, 'AnimateDiff', 'grey', 'u1', -18),
+              (2023.88, 'SVD', 'grey', 'd1', 0), (2024.12, 'Sora report', 'blue', 'u1', 18), (2024.53, 'Diffusion Forcing', 'red', 'u2', -40),
               (2024.6, 'CogVideoX', 'blue', 'u1', 8), (2024.92, 'HunyuanVideo', 'blue', 'u2', 30), (2024.95, 'CausVid', 'red', 'd1', -50),
-              (2025.0, 'LTX-Video', 'blue', 'd2', 40), (2025.15, 'Wan 2.1', 'blue', 'u1', 4), (2025.45, 'Self Forcing', 'red', 'd1', 0),
-              (2025.55, 'Wan 2.2', 'blue', 'u1', 8)]
+              (2025.0, 'LTX-Video', 'blue', 'd2', 40), (2025.15, 'Wan 2.1', 'blue', 'u1', 4), (2025.3, 'FramePack', 'red', 'd1', 0),
+              (2025.45, 'Self Forcing', 'red', 'd2', -14), (2025.57, 'Wan 2.2', 'blue', 'u1', 0), (2025.6, 'Genie 3', 'red', 'd1', 20),
+              (2025.8, 'Krea Realtime', 'red', 'd2', 14), (2025.88, 'HunyuanVideo 1.5', 'blue', 'u2', -60)]
     items = []
     for j, (c, name) in enumerate(fam.items()):
         y = 52 + j * 46
@@ -96,7 +97,7 @@ def timeline():
     for year in range(2022, 2026):
         x = X(year)
         items += [f'<line x1="{x}" y1="26" x2="{x}" y2="178" stroke="#e2e9ed" stroke-width="2"/>', T(x + 5, 20, str(year), 18, 'muted', 400, 'start')]
-    items.append(f'<line x1="250" y1="{ax}" x2="1390" y2="{ax}" stroke="#9fb1bb" stroke-width="3"/>')
+    items.append(f'<line x1="340" y1="{ax}" x2="1490" y2="{ax}" stroke="#9fb1bb" stroke-width="3"/>')
     rows = {'u1': ax - 20, 'u2': ax - 50, 'd1': ax + 40, 'd2': ax + 70}
     for d, label, c, row, dx in events:
         x = X(d)
@@ -106,7 +107,96 @@ def timeline():
             items.append(f'<line x1="{x}" y1="{ax}" x2="{x + dx}" y2="{y_end}" stroke="{C[c]}" stroke-width="1.5" opacity=".6"/>')
         items.append(f'<circle cx="{x}" cy="{ax}" r="8" fill="{C[c]}" stroke="white" stroke-width="2"/>')
         items.append(T(x + dx, y, label, 22, c, 700))
-    save('timeline', 1400, 182, items)
+    save('timeline', 1500, 182, items)
+
+
+def pipeline():
+    """Five parts of every latent video model; what runs once and what runs every step."""
+    items = []
+    y, h = 150, 120
+    items.append(box(20, y, 150, h, 'Video', ['81 frames', '480 × 832'], 'grey', 26, 20))
+    items.append(A(170, y + h / 2, 206, y + h / 2))
+    items.append(box(210, y, 230, h, 'Causal 3D VAE', 'encoder', 'green', 26, 22))
+    items.append(A(440, y + h / 2, 476, y + h / 2))
+    items.append(box(480, y, 180, h, 'Patchify', '1 × 2 × 2', 'grey', 26, 22))
+    items.append(A(660, y + h / 2, 696, y + h / 2))
+    items.append(R(700, 112, 340, 196, 'blue', FILL['white'], dash=True))
+    items.append(box(725, y, 290, h - 10, 'Video transformer', 'predicts the velocity', 'blue', 27, 21))
+    items.append(T(870, 296, '× steps (× 2 with CFG)', 21, 'blue', 700))
+    items.append(box(740, 8, 260, 72, 'Condition', 'text · image · control', 'gold', 24, 19))
+    items.append(A(870, 80, 870, 146, 'gold'))
+    items.append(A(1040, y + h / 2, 1076, y + h / 2))
+    items.append(box(1080, y, 220, h, 'Causal 3D VAE', 'decoder', 'green', 26, 22))
+    items.append(A(1300, y + h / 2, 1336, y + h / 2))
+    items.append(box(1340, y, 140, h, 'Video', 'pixels', 'grey', 26, 20))
+    items.append(T(325, 304, 'latent 21 × 60 × 104 × 16', 19, 'muted'))
+    items.append(T(570, 304, '32 760 tokens', 19, 'muted'))
+    items.append(T(325, 330, 'training data, input frames', 17, 'muted', 400, 'middle', True))
+    items.append(A(760, 372, 760, 312, 'line'))
+    items.append(T(770, 392, 'noise: start of sampling', 19, 'muted', 400, 'start'))
+    lx = 40
+    for c, label, dash in [('green', 'runs once', False), ('blue', 'runs every sampling step', True), ('gold', 'conditioning', False)]:
+        items.append(R(lx, 410, 34, 22, c, dash=dash, rx=5))
+        items.append(T(lx + 44, 428, label, 20, c, 700, 'start'))
+        lx += 330
+    items.append(T(1480, 428, 'numbers: Wan 2.1, 480p', 17, 'muted', 400, 'end', True))
+    save('pipeline', 1500, 442, items)
+
+
+def fewer_calls():
+    """Transformer calls per clip: CFG, guidance distillation, step distillation."""
+    items = []
+    base, scale, w = 470, 2.9, 170
+    cols = [(110, 100, '100', '50 steps × 2', 'Wan 2.1 with CFG', 'red'),
+            (430, 50, '50', '50 steps × 1', 'guidance distilled', 'gold'),
+            (750, 8, '4–12', '4–12 steps × 1', 'step distilled', 'green')]
+    for x, v, big, sub, label, c in cols:
+        hgt = v * scale
+        items.append(R(x, base - hgt, w, hgt, c, rx=6))
+        items.append(T(x + w / 2, base - hgt - 46, big, 40, c, 700))
+        items.append(T(x + w / 2, base - hgt - 14, sub, 21, 'ink'))
+        items.append(T(x + w / 2, base + 36, label, 22, c, 700))
+    items.append(f'<line x1="60" y1="{base}" x2="980" y2="{base}" stroke="#9fb1bb" stroke-width="3"/>')
+    items.append(P('M300 230 Q365 200 425 310', 'gold'))
+    items.append(T(372, 196, '÷ 2', 26, 'gold', 700))
+    items.append(P('M620 370 Q690 340 745 430', 'green'))
+    items.append(T(688, 334, '÷ 4–12', 26, 'green', 700))
+    items.append(T(980, 40, 'Transformer calls per clip', 26, 'muted', 700, 'end'))
+    items.append(T(500, 552, 'HunyuanVideo: about 1.9× faster without the second call. Distilled LTX-Video: ≤ 8 steps; HunyuanVideo 1.5: 8 or 12.', 18, 'muted'))
+    save('fewer_calls', 1000, 570, items)
+
+
+def frames_1p4k():
+    """Causal VAE frame grouping: 1 + 4k pixel frames → 1 + k latent frames."""
+    items = []
+    s, g = 22, 4
+    x = 60
+    groups = [1, 4, 4, 4, None, 4]
+    centres = []
+    for j, n in enumerate(groups):
+        if n is None:
+            items.append(T(x + 22, 92, '…', 34, 'muted', 700))
+            centres.append(None)
+            x += 60
+            continue
+        x0 = x
+        for k in range(n):
+            items.append(f'<rect x="{x}" y="70" width="{s}" height="{s * 1.4}" rx="3" fill="{FILL["gold"] if j else FILL["red"]}" stroke="{C["gold"] if j else C["red"]}" stroke-width="2"/>')
+            x += s + g
+        centres.append((x0 + x - g) / 2)
+        x += 26
+    lat = ['0', '1', '2', '3', None, '20']
+    for j, c in enumerate(centres):
+        if c is None:
+            items.append(T(c or 0, 0, '', 1))
+            continue
+        items.append(A(c, 108, c, 168, 'line', 2.5))
+        items.append(f'<rect x="{c - 22}" y="172" width="44" height="44" rx="6" fill="{FILL["blue"]}" stroke="{C["blue"]}" stroke-width="2.5"/>')
+        items.append(T(c, 203, lat[j], 22, 'blue', 700))
+    items.append(T(60, 48, '81 pixel frames = 1 + 4 × 20', 22, 'gold', 700, 'start'))
+    items.append(T(60, 256, '21 latent frames: latent k sees its own group and earlier frames only', 22, 'blue', 700, 'start'))
+    items.append(T(60, 290, 'Frame 0 is encoded alone, so an image is a one-frame video.', 20, 'muted', 400, 'start'))
+    save('frames_1p4k', 900, 310, items)
 
 
 # ------------------------------------------------------------------ 2 · three ways text enters the model
@@ -218,4 +308,4 @@ def stream_timeline():
 
 
 if __name__ == '__main__':
-    timeline(); text_paths(); train_recipe(); call_budget(); stream_timeline()
+    timeline(); pipeline(); fewer_calls(); frames_1p4k(); text_paths(); train_recipe(); call_budget(); stream_timeline()
