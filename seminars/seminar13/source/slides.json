@@ -1,0 +1,2164 @@
+{
+  "slides": [
+    {
+      "title": "Deep Generative Models\nOne course, connected",
+      "seminars": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "figure": null,
+      "steps": [],
+      "eq": [],
+      "takeaway": "From likelihood to controllable image and video generation.",
+      "notes": "Начало: Сегодня не вводим ещё одну модель. Собираем карту курса: что моделируем, как обучаем, как генерируем и чем управляем. На каждом этапе будем возвращаться к знакомому эксперименту, а не только к названию статьи.\n\nРеплика: Если после занятия вы сможете объяснить, какую часть системы меняет новый метод, рекап сработал.",
+      "transition": "Начнём с карты: разные семейства решают одни и те же четыре задачи.",
+      "refs": [
+        "course"
+      ],
+      "layout": "standard",
+      "text": "Seminar 13 · Final recap<br>MIPT / YSDA · Autumn 2026"
+    },
+    {
+      "title": "Four questions connect all twelve seminars",
+      "seminars": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "figure": "diagram_02.svg",
+      "steps": [
+        [
+          "01–05 · Model a distribution",
+          "MLE, autoregression, flows, VAE and GAN."
+        ],
+        [
+          "06–09 · Learn a field",
+          "Score, diffusion, guidance and latent models."
+        ],
+        [
+          "10–12 · Control and accelerate",
+          "Adaptation, editing, distillation and video."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "A new model often changes one part of a familiar pipeline.",
+      "notes": "Покажите четыре блока слева. Represent — в каком пространстве работаем; Learn — какой сигнал даёт обучение; Generate — как получаем новый объект; Control — как задаём нужное свойство. Нумерация справа соответствует семинарам, а не четырём независимым веткам. GAN, VAE и diffusion можно сочетать внутри одной системы.",
+      "transition": "Первый общий вопрос: что значит хорошо описать данные?",
+      "refs": [
+        "course"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Represent",
+          "Pixels · latents · tokens"
+        ],
+        [
+          "Learn",
+          "Likelihood · ELBO · fields"
+        ],
+        [
+          "Generate",
+          "Decode · invert · integrate"
+        ],
+        [
+          "Control",
+          "Labels · text · references"
+        ]
+      ],
+      "caption": "Course recap · schematic"
+    },
+    {
+      "title": "MLE: give observed data high probability",
+      "seminars": [
+        1
+      ],
+      "figure": "diagram_03.svg",
+      "steps": [
+        [
+          "The objective",
+          "Reward the probability assigned to each observed example."
+        ],
+        [
+          "Categorical case",
+          "Observed frequencies give the MLE; training becomes cross-entropy."
+        ],
+        [
+          "The limitation",
+          "A high-dimensional histogram needs far too many bins."
+        ]
+      ],
+      "eq": [
+        "\\max_\\theta\\;\\frac1N\\sum_{i=1}^{N}\\log p_\\theta(x_i)"
+      ],
+      "takeaway": "Neural density models share statistical strength across observations.",
+      "notes": "Реплика: Мы не просим сеть нарисовать копию каждой картинки. Мы выбираем распределение, при котором наблюдавшаяся выборка правдоподобна. Для категорий максимум соответствует частотам; отрицательный логарифм даёт cross-entropy. Важно, что плотность нормирована: нельзя одновременно бесплатно повысить её везде. В больших размерностях независимая таблица частот перестаёт работать.",
+      "transition": "Один способ построить нормированную модель — раскладывать совместную вероятность.",
+      "refs": [
+        "course"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Data",
+          "Observed samples"
+        ],
+        [
+          "Model",
+          "Normalized density"
+        ],
+        [
+          "Objective",
+          "Average log-likelihood"
+        ]
+      ],
+      "caption": "Course recap · schematic"
+    },
+    {
+      "title": "Autoregression: predict only from the past",
+      "seminars": [
+        1
+      ],
+      "figure": "pixel_mask.png",
+      "steps": [
+        [
+          "Training",
+          "Predict all positions using the known image and a causal mask."
+        ],
+        [
+          "Sampling",
+          "Generate one position, then use it as context for the next."
+        ],
+        [
+          "Mask A / B",
+          "The first layer blocks the target; later layers reuse safe features."
+        ]
+      ],
+      "eq": [
+        "p_\\theta(x)=\\prod_i p_\\theta(x_i\\mid x_{<i})"
+      ],
+      "takeaway": "Parallel training does not imply parallel generation.",
+      "notes": "Начните с центрального пикселя на маске. Во время обучения правильная картинка уже есть, но сеть не должна подсматривать предсказываемое значение или будущее. Поэтому обучение параллельно по позициям. При генерации будущей картинки нет: новый пиксель появляется только после предыдущих. Маска B разрешает центральный скрытый вектор, потому что он уже построен без утечки целевого пикселя.",
+      "transition": "А можно сделать единицей предсказания что-то крупнее пикселя?",
+      "refs": [
+        "pixel"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "VAR: the next unit can be an entire scale",
+      "seminars": [
+        1
+      ],
+      "figure": "var.png",
+      "steps": [
+        [
+          "Earlier scales",
+          "Describe coarse structure."
+        ],
+        [
+          "Next scale",
+          "Predict a finer token map in parallel."
+        ],
+        [
+          "Remaining order",
+          "Scales are still generated sequentially."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "Autoregression is a factorization choice, not necessarily a pixel-by-pixel loop.",
+      "notes": "Прочитайте рисунок слева направо: меняется единица, по которой раскладывается вероятность. В VAR сначала грубая карта токенов, затем более детальная. Внутри следующего масштаба предсказания параллельны в принятой факторизации. Это не означает, что все токены изображения полностью независимы: они используют предыдущие масштабы. Обсудите компромисс между длиной последовательности и тем, что должен уметь токенизатор.",
+      "transition": "Другой путь к likelihood — сделать преобразование плотности обратимым.",
+      "refs": [
+        "var"
+      ],
+      "layout": "wide",
+      "text": ""
+    },
+    {
+      "title": "Normalizing flows: transport probability mass",
+      "seminars": [
+        2
+      ],
+      "figure": "diagram_06.svg",
+      "steps": [
+        [
+          "Training direction",
+          "Map data to a simple base distribution."
+        ],
+        [
+          "Volume correction",
+          "Account for local expansion or compression."
+        ],
+        [
+          "Sampling direction",
+          "Draw a base sample and apply the inverse map."
+        ]
+      ],
+      "eq": [
+        "\\log p_X(x)=\\log p_Z(f_\\theta(x))",
+        "+\\log|\\det J_{f_\\theta}(x)|"
+      ],
+      "takeaway": "The Jacobian corrects density, so total probability stays one.",
+      "notes": "Зафиксируйте направление: здесь f ведёт от данных x к базовой переменной z. Если область растянулась, одна и та же масса распределилась по большему объёму. Детерминант Якобиана и учитывает изменение объёма; знак зависит от выбранного направления. Для генерации запускаем обратное преобразование. В отличие от автоэнкодера, это точное обратимое отображение одной размерности.",
+      "transition": "Как получить такой Якобиан без дорогого общего determinant?",
+      "refs": [
+        "flow"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Data x",
+          "Complex density"
+        ],
+        [
+          "Invertible f",
+          "Map x to z"
+        ],
+        [
+          "Base z",
+          "Simple density"
+        ]
+      ],
+      "caption": "Course recap · schematic"
+    },
+    {
+      "title": "Real NVP: keep one part, transform the other",
+      "seminars": [
+        2
+      ],
+      "figure": "diagram_07.svg",
+      "steps": [
+        [
+          "Triangular Jacobian",
+          "The unchanged part makes the determinant cheap."
+        ],
+        [
+          "Easy inverse",
+          "Recover the transformed part using the unchanged one."
+        ],
+        [
+          "Composition",
+          "Alternate the split to transform every coordinate."
+        ]
+      ],
+      "eq": [
+        "y_a=x_a,\\quad y_b=x_b\\odot e^{s(x_a)}+t(x_a)",
+        "\\log|\\det J|=\\sum_j s_j(x_a)"
+      ],
+      "takeaway": "A restricted layer becomes expressive through composition.",
+      "notes": "На одном слое половина координат не меняется. Но она задаёт масштаб и сдвиг для другой половины. Из y_a сразу известен x_a, поэтому при обращении можем пересчитать s и t и восстановить x_b. Ограничение относится к одному слою, а не ко всей модели: переставляем координаты и повторяем. Экспонента гарантирует ненулевой положительный масштаб.",
+      "transition": "Даже с хорошим семейством моделей важно, какой именно KL оптимизируем.",
+      "refs": [
+        "flow"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Split",
+          "a and b"
+        ],
+        [
+          "Condition on a",
+          "Compute scale and shift"
+        ],
+        [
+          "Affine map of b",
+          "Multiply, then translate"
+        ],
+        [
+          "Swap roles",
+          "Next coupling layer"
+        ]
+      ],
+      "caption": "Course recap · schematic"
+    },
+    {
+      "title": "Forward and reverse KL penalize different errors",
+      "seminars": [
+        2
+      ],
+      "figure": "kl.svg",
+      "steps": [
+        [
+          "Forward KL · data → model",
+          "Missed data regions can be expensive."
+        ],
+        [
+          "Reverse KL · model → data",
+          "Putting samples in low target density can be expensive."
+        ],
+        [
+          "Restricted family",
+          "A single Gaussian cannot represent two narrow modes faithfully."
+        ]
+      ],
+      "eq": [
+        "D_{\\mathrm{KL}}(p\\|q)\\ne D_{\\mathrm{KL}}(q\\|p)"
+      ],
+      "takeaway": "Coverage versus concentration is a tendency under constraints, not a universal rule.",
+      "notes": "Это схематический пример, не результат оптимизации из ноутбука. Чёрная кривая — двухмодальная цель. Если семейство q состоит из одной гауссианы, прямой KL сильно наказывает пропущенную массу данных, а обратный — массу q между модами. Поэтому типичные компромиссы различаются. Не говорите, что любой reverse KL обязательно выбирает одну моду: результат зависит от семейства и цели.",
+      "transition": "Может быть, стоит явно ввести скрытую переменную, которая выбирает компоненту?",
+      "refs": [
+        "flow"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "A mixture: each point has uncertain membership",
+      "seminars": [
+        3
+      ],
+      "figure": "gmm.png",
+      "steps": [
+        [
+          "Hidden component",
+          "A discrete latent variable selects a Gaussian."
+        ],
+        [
+          "E-step",
+          "Compute responsibilities for every data point."
+        ],
+        [
+          "M-step",
+          "Fit each component using these soft weights."
+        ]
+      ],
+      "eq": [
+        "r_{ik}=p(z_i=k\\mid x_i)"
+      ],
+      "takeaway": "EM alternates inference about hidden variables and parameter fitting.",
+      "notes": "На рисунке показаны компоненты из опыта с GMM. Не назначаем каждому цветку жёсткий кластер до обучения: одна точка может частично принадлежать нескольким компонентам. Responsibilities суммируются по k в единицу и включают веса смеси. На M-шаге эти значения работают как веса наблюдений. Именно эта идея — сначала распределение скрытой причины, затем обновление модели — переходит в VAE.",
+      "transition": "Для сложной нейросетевой модели точный posterior уже не вычислить; понадобится нижняя граница.",
+      "refs": [
+        "course"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "ELBO: replace an intractable posterior",
+      "seminars": [
+        3,
+        7
+      ],
+      "figure": "diagram_10.svg",
+      "steps": [
+        [
+          "Why a bound?",
+          "Marginal likelihood integrates over all hidden explanations."
+        ],
+        [
+          "What is optimized?",
+          "A tractable lower bound on log-likelihood."
+        ],
+        [
+          "When is it tight?",
+          "When the approximate posterior equals the true posterior."
+        ]
+      ],
+      "eq": [
+        "\\mathrm{ELBO}=\\mathbb E_q\\log p_\\theta(x\\mid z)",
+        "-D_{\\mathrm{KL}}(q_\\phi(z\\mid x)\\|p(z))",
+        "\\log p_\\theta(x)\\ge\\mathrm{ELBO}"
+      ],
+      "takeaway": "Maximize ELBO; equivalently, minimize negative ELBO.",
+      "notes": "Сначала произнесите p(x)=интеграл p(x,z) dz. На слайде ELBO состоит из reconstruction term и штрафа за отличие posterior от prior. Точная связь: log pθ(x)=ELBO+KL(qφ(z|x)||pθ(z|x)); второй член неотрицателен, отсюда нижняя граница. VLB часто означает ту же variational lower bound, но в коде L_vlb может обозначать её отрицание как loss; всегда проверяем знак. Диффузионная цепочка позже тоже станет набором скрытых переменных.",
+      "transition": "Как сделать inference q нейросетью и обучить её через случайное сэмплирование?",
+      "refs": [
+        "vae",
+        "ddpm"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Observed x",
+          "Latent z is unknown"
+        ],
+        [
+          "Inference q(z | x)",
+          "Approximate posterior"
+        ],
+        [
+          "ELBO",
+          "Reconstruction minus KL"
+        ]
+      ],
+      "caption": "Course recap · schematic"
+    },
+    {
+      "title": "VAE: one input maps to a whole distribution",
+      "seminars": [
+        3,
+        4
+      ],
+      "figure": "diagram_11.svg",
+      "steps": [
+        [
+          "Encode uncertainty",
+          "Predict a mean and a variance for each input."
+        ],
+        [
+          "Differentiate through z",
+          "Keep randomness in an external standard Gaussian."
+        ],
+        [
+          "Balance two terms",
+          "Reconstruct data while regularizing the posterior toward the prior."
+        ]
+      ],
+      "eq": [
+        "z=\\mu_\\phi(x)+\\sigma_\\phi(x)\\odot\\epsilon",
+        "\\epsilon\\sim\\mathcal N(0,I)"
+      ],
+      "takeaway": "A VAE encoder produces a distribution, not just a single embedding.",
+      "notes": "Для одной точки x получаем целую гауссиану в пространстве z. Разные выборки из неё проходят через декодер. Reparameterization отделяет случайность ε от обучаемых μ и σ, поэтому градиент проходит по обычному дифференцируемому графу. В реконструкционном члене стоит log pθ(x|z), а не обязательно MSE: MSE получается для определённого гауссовского decoder likelihood.",
+      "transition": "Но наличие z в архитектуре ещё не означает, что модель его использует.",
+      "refs": [
+        "vae"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Encoder",
+          "Mean and variance"
+        ],
+        [
+          "Sample z",
+          "Reparameterized noise"
+        ],
+        [
+          "Decoder",
+          "Distribution over x"
+        ]
+      ],
+      "caption": "Course recap · schematic"
+    },
+    {
+      "title": "Posterior collapse: the latent becomes unnecessary",
+      "seminars": [
+        3,
+        4
+      ],
+      "figure": "diagram_12.svg",
+      "steps": [
+        [
+          "The mechanism",
+          "A capable decoder can explain data without using the latent."
+        ],
+        [
+          "What to inspect",
+          "KL per dimension and output sensitivity to changing z."
+        ],
+        [
+          "What may help",
+          "KL warm-up or free bits can change the optimization trade-off."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "Good reconstruction alone does not prove that the latent is informative.",
+      "notes": "Не путайте два разных collapse. Здесь posterior становится близким к prior для разных x, а decoder перестаёт использовать z. Это не обязательно означает одинаковые выходные картинки: авторегрессионный decoder может сам моделировать разнообразие. Спросите, что произойдёт при фиксированном decoder и изменении z. KL annealing и free bits — приёмы, а не доказательство отсутствия collapse.",
+      "transition": "GAN тоже использует latent z, но учится совершенно другим сигналом.",
+      "refs": [
+        "vae"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Encoder q(z | x)",
+          "Approaches the prior"
+        ],
+        [
+          "Decoder p(x | z)",
+          "Learns to ignore z"
+        ],
+        [
+          "Diagnostic",
+          "Low KL + weak z effect"
+        ]
+      ],
+      "caption": "Course recap · schematic",
+      "question": "Is posterior collapse the same as GAN mode collapse?",
+      "observation": "No. One loses dependence on z; the other loses diversity of generated data."
+    },
+    {
+      "title": "GAN: a learned critic supplies the training signal",
+      "seminars": [
+        4
+      ],
+      "figure": "gan.png",
+      "steps": [
+        [
+          "Generator",
+          "Map random z to a synthetic example."
+        ],
+        [
+          "Discriminator",
+          "Distinguish real data from generated data."
+        ],
+        [
+          "Alternating updates",
+          "Train the discriminator, then backpropagate through it into G."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "There is no paired “correct image” for a particular random z.",
+      "notes": "Проследите две стрелки на рисунке: реальные данные и результат генератора приходят в дискриминатор. При шаге G параметры D заморожены, но его вычисления остаются дифференцируемыми. Для данного z у нас нет заранее заданной целевой фотографии. Поэтому loss сообщает о соответствии распределению через D. Упомяните non-saturating loss: он меняет градиент генератора, сохраняя интуицию игры.",
+      "transition": "Что меняется, если D оценивает не вероятность, а транспортный потенциал?",
+      "refs": [
+        "gan"
+      ],
+      "layout": "wide",
+      "text": ""
+    },
+    {
+      "title": "WGAN: a critic score instead of a probability",
+      "seminars": [
+        4
+      ],
+      "figure": "diagram_14.svg",
+      "steps": [
+        [
+          "Critic objective",
+          "Increase the gap between real and generated scores."
+        ],
+        [
+          "Generator objective",
+          "Increase the critic score of generated samples."
+        ],
+        [
+          "Gradient penalty",
+          "Regularize gradient norms on sampled interpolations."
+        ]
+      ],
+      "eq": [
+        "\\max_{f:\\,\\mathrm{Lip}(f)\\le1}\\mathbb E_p f-\\mathbb E_{p_G}f",
+        "\\lambda\\mathbb E_{\\hat x}(\\|\\nabla f(\\hat x)\\|_2-1)^2"
+      ],
+      "takeaway": "Gradient penalty is a soft, sampled constraint—not a global certificate.",
+      "notes": "У critic нет sigmoid и требования быть вероятностью. В идеальной двойственной формуле разность средних берётся по 1-Lipschitz функциям. В практике WGAN-GP добавляет штраф на нормах градиента вдоль случайных отрезков между real и fake. Это не доказательство ограничения во всём пространстве. Различайте loss critic и генератора: последний максимизирует средний score fake, а не сам gradient penalty.",
+      "transition": "Теперь отделим обучающий сигнал от архитектурного способа управлять генератором.",
+      "refs": [
+        "wgan",
+        "gp"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Real / generated",
+          "Two sample distributions"
+        ],
+        [
+          "Critic f",
+          "Real-valued score"
+        ],
+        [
+          "Constraint",
+          "Control Lipschitz behavior"
+        ]
+      ],
+      "caption": "Course recap · schematic"
+    },
+    {
+      "title": "StyleGAN: separate global style and local randomness",
+      "seminars": [
+        5
+      ],
+      "figure": "style.png",
+      "steps": [
+        [
+          "Mapping network",
+          "Transform z into the intermediate style representation w."
+        ],
+        [
+          "Layer-wise control",
+          "Inject styles at different synthesis resolutions."
+        ],
+        [
+          "Noise inputs",
+          "Supply local stochastic detail separately from style."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "The seminar’s small AdaIN model illustrates StyleGAN1; StyleGAN2 changes the mechanism.",
+      "notes": "Схема относится к учебной StyleGAN1-подобной модели, поэтому здесь AdaIN. Не переносите её дословно на StyleGAN2: там используются modulation/demodulation весов. Смысл общего разделения сохраняется: w управляет синтезом на слоях, а spatial noise даёт локальные детали. Покажите, почему изменение шума не эквивалентно выбору другого глобального latent.",
+      "transition": "Как обменять часть разнообразия на более типичные результаты?",
+      "refs": [
+        "style",
+        "style2"
+      ],
+      "layout": "wide",
+      "text": ""
+    },
+    {
+      "title": "Truncation: move toward familiar styles",
+      "seminars": [
+        5
+      ],
+      "figure": "portraits.png",
+      "steps": [
+        [
+          "A reference style",
+          "Estimate the mean style vector from many samples."
+        ],
+        [
+          "Truncation strength",
+          "Move w toward that mean when the coefficient is below one."
+        ],
+        [
+          "Interpret the trade-off",
+          "More typical samples can mean less variation."
+        ]
+      ],
+      "eq": [
+        "w'=\\bar w+\\psi(w-\\bar w)"
+      ],
+      "takeaway": "To measure truncation, vary ψ while keeping the original seed fixed.",
+      "notes": "Две фотографии — сохранённые результаты семинара, а не измерение эффекта truncation. Для честного опыта нужно фиксировать исходный z и менять ψ. При ψ=1 оставляем исходный w; при ψ=0 приходим в средний. Этот компромисс напоминает сильный guidance, но механизмы различны: здесь меняем latent до генерации, позже будем менять поле во время траектории.",
+      "transition": "Диффузионные методы будут генерировать не одним проходом, а перемещением по полю.",
+      "refs": [
+        "style",
+        "style2"
+      ],
+      "layout": "visual",
+      "text": "",
+      "caption": "Saved StyleGAN2 portraits from Seminar 5 · two seeds, not a truncation sweep"
+    },
+    {
+      "title": "Score: a local direction, not a density value",
+      "seminars": [
+        6
+      ],
+      "figure": "score.png",
+      "steps": [
+        [
+          "Definition",
+          "Gradient of log-density with respect to the sample."
+        ],
+        [
+          "What it tells us",
+          "Which small displacement increases density fastest."
+        ],
+        [
+          "What it does not do",
+          "A single local arrow does not directly assign global mode weights."
+        ]
+      ],
+      "eq": [
+        "\\nabla_x\\log p(x)"
+      ],
+      "takeaway": "The score points locally; sampling requires a dynamical process.",
+      "notes": "Слово score здесь не оценка качества картинки. Это вектор производных по координатам самой точки. На рисунке длина и направление стрелки показывают локальное поведение log p. Нормировочная константа исчезает после логарифма и градиента. Но глобальные массы мод нельзя восстановить подсчётом длин стрелок рядом с их центрами.",
+      "transition": "Мы не знаем p данных. Откуда взять правильный вектор для обучения?",
+      "refs": [
+        "score"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "Denoising score matching gives a known target",
+      "seminars": [
+        6
+      ],
+      "figure": "noise_scales.png",
+      "steps": [
+        [
+          "Corrupt a real sample",
+          "Add Gaussian noise at a chosen scale σ."
+        ],
+        [
+          "Use a conditional target",
+          "The Gaussian corruption score is known analytically."
+        ],
+        [
+          "Average over ambiguity",
+          "The optimal regressor recovers the noisy marginal score."
+        ]
+      ],
+      "eq": [
+        "\\nabla_{x_\\sigma}\\log q(x_\\sigma\\mid x)=-\\frac{x_\\sigma-x}{\\sigma^2}=-\\frac{\\epsilon}{\\sigma}",
+        "\\nabla_{x_\\sigma}\\log q_\\sigma(x_\\sigma)\\approx-\\frac{\\epsilon_\\theta(x_\\sigma,\\sigma)}{\\sigma}"
+      ],
+      "takeaway": "A computable per-pair target teaches an intractable marginal score.",
+      "notes": "Для каждой пары x и xσ знаем шум, потому что добавили его сами. Поэтому знаем conditional score гауссианы. Но при одном xσ возможны разные чистые x. Минимум MSE предсказывает условное среднее этих таргетов; это и равно score зашумлённого распределения. Нельзя говорить, что сеть восстанавливает ровно тот ε для любой новой картинки: она оценивает среднее при доступной информации.\n\nСвязь: Если сеть вместо score предсказывает ε через MSE, её оптимум — E[ε|xσ]. Поэтому marginal score равен минус этому среднему, делённому на σ; последняя строка показывает приближение обученной сетью.",
+      "transition": "Даже с точным score нужны правильные правила перемещения точек.",
+      "refs": [
+        "score"
+      ],
+      "layout": "focus_formula",
+      "text": "Add Gaussian noise to data. The known corruption score supplies a training target."
+    },
+    {
+      "title": "Why Langevin dynamics needs fresh noise",
+      "seminars": [
+        6
+      ],
+      "figure": "langevin.svg",
+      "steps": [
+        [
+          "Gradient only",
+          "Samples climb toward modes and lose within-mode spread."
+        ],
+        [
+          "Add diffusion",
+          "Random perturbations counterbalance that concentration."
+        ],
+        [
+          "Use a small step",
+          "Finite-step discretization introduces bias."
+        ]
+      ],
+      "eq": [
+        "x_{k+1}=x_k+h\\nabla\\log p(x_k)+\\sqrt{2h}\\,\\xi_k"
+      ],
+      "takeaway": "The noise is part of distribution sampling, not an accidental disturbance.",
+      "notes": "На графике сравниваем градиентное движение и Langevin для стандартной гауссианы. Без шума точки стремятся в ноль. С шумом поддерживается ширина облака. Коэффициенты согласованы: при drift h нужен шум sqrt(2h); вариант h/2 и sqrt(h) — другая запись того же масштаба. В дискретном алгоритме даже для гауссианы есть небольшой bias при конечном h; график показывает именно дискретную рекурсию.",
+      "transition": "Однако локально правильная ширина ещё не гарантирует правильные доли между далёкими модами.",
+      "refs": [
+        "score"
+      ],
+      "layout": "visual",
+      "text": "",
+      "caption": "Illustrative one-dimensional Gaussian · analytic evolution"
+    },
+    {
+      "title": "The 10/90 experiment: crossing barriers matters",
+      "seminars": [
+        6
+      ],
+      "figure": "diagram_20.svg",
+      "steps": [
+        [
+          "At low noise",
+          "Chains may stay in their initial basin even with an exact score."
+        ],
+        [
+          "At higher noise",
+          "Smoothing makes transitions between regions easier."
+        ],
+        [
+          "As noise decreases",
+          "The broad distribution becomes more structured."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "Better mixing can recover mode proportions; learning the score is not the reason by itself.",
+      "notes": "Вспомните вопрос с занятия: почему при известном score кучки были одинаковыми? Причина не в том, что точный score хуже нейросети. Инициализация дала примерно поровну точек в бассейнах, а за конечное время они почти не переходили. Большой шум сглаживает провал между модами. Для гауссовых компонент supports не строго раздельны: веса влияют на score в области перекрытия. Annealing помогает, но не гарантирует точные 10/90 при любом бюджете.",
+      "transition": "DDPM организует зашумление в фиксированную цепочку и учит её обращать.",
+      "refs": [
+        "score"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Low noise",
+          "Separated basins"
+        ],
+        [
+          "High noise",
+          "Overlapping smoothed modes"
+        ],
+        [
+          "Anneal noise",
+          "Recover sharper structure"
+        ]
+      ],
+      "caption": "Course recap · schematic",
+      "question": "Why can a 10% / 90% target still produce about 50% / 50%?",
+      "observation": "If initialization splits chains evenly and crossings are rare, finite runs preserve that split."
+    },
+    {
+      "title": "DDPM: jump to any training noise level",
+      "seminars": [
+        7
+      ],
+      "figure": "ddpm_forward.png",
+      "steps": [],
+      "eq": [
+        "x_t=\\sqrt{\\bar\\alpha_t}\\,x_0+\\sqrt{1-\\bar\\alpha_t}\\,\\epsilon,\\qquad\\epsilon\\sim\\mathcal N(0,I)"
+      ],
+      "takeaway": "Training does not require simulating all earlier noising steps.",
+      "notes": "Покажите полоску цифр: сигнал уменьшается, шум растёт. α_t=1−β_t, а ᾱ_t — произведение α от первого шага до t. Благодаря гауссовскому переходу можем получить x_t непосредственно из x_0. Для каждого обучающего примера выбираем t и новый ε. Это распределение соответствует цепочке, но сами предыдущие состояния строить не нужно.",
+      "transition": "Что именно просим предсказать сеть по такой шумной картинке?",
+      "refs": [
+        "ddpm"
+      ],
+      "layout": "focus_formula",
+      "text": "The forward process is fixed; the neural network learns the reverse direction."
+    },
+    {
+      "title": "Noise prediction is a supervised regression task",
+      "seminars": [
+        7
+      ],
+      "figure": "denoise_prediction.png",
+      "steps": [
+        [
+          "Input",
+          "Noisy image xₜ and its noise level t."
+        ],
+        [
+          "Target",
+          "The aggregate Gaussian noise used to construct xₜ."
+        ],
+        [
+          "Objective",
+          "A simple noise MSE; related to a weighted variational objective."
+        ]
+      ],
+      "eq": [
+        "\\mathbb E\\|\\epsilon-\\epsilon_\\theta(x_t,t)\\|^2"
+      ],
+      "takeaway": "The target is not the extra noise from t−1 to t.",
+      "notes": "Вернитесь к частому вопросу: εθ не предсказывает конкретно переход 80→79. Сеть оценивает совокупный ε в формуле x_t из чистого x_0. Поэтому из её ответа можно получить оценку чистого изображения. Простой MSE из DDPM получается после выбора параметризации и упрощения весов; не называйте его буквально неизменённым полным ELBO. На картинке — сохранённый результат прежнего запуска, не новый benchmark.",
+      "transition": "Теперь свяжем это предсказание с одним шагом генерации.",
+      "refs": [
+        "ddpm"
+      ],
+      "layout": "visual",
+      "text": "",
+      "caption": "Saved predictions from the Seminar 7 MNIST notebook"
+    },
+    {
+      "title": "Reverse sampling: predict, combine, add noise",
+      "seminars": [
+        7
+      ],
+      "figure": "diagram_23.svg",
+      "steps": [
+        [
+          "Estimate the signal",
+          "Subtract predicted noise with the correct scale."
+        ],
+        [
+          "Form the reverse mean",
+          "Combine the estimate with the current noisy state."
+        ],
+        [
+          "Sample the transition",
+          "Add fresh noise according to the chosen reverse variance."
+        ]
+      ],
+      "eq": [
+        "\\hat x_0=\\frac{x_t-\\sqrt{1-\\bar\\alpha_t}\\,\\epsilon_\\theta}{\\sqrt{\\bar\\alpha_t}}",
+        "x_{t-1}=\\mu_\\theta(x_t,t)+\\sigma_t\\xi"
+      ],
+      "takeaway": "A clean estimate is an ingredient of the step, not a perfect one-shot reconstruction.",
+      "notes": "Сначала алгебраически решаем формулу зашумления относительно x0 и подставляем оценку ε. Затем строим среднее выбранного обратного гауссовского перехода. Fresh Gaussian noise означает новую независимую ξ, а не повторное использование предсказанной ε. На последнем шаге обычно не добавляем стохастический шум. Если t велико, информация об исходном объекте потеряна, поэтому x̂0 — оценка, а не магическое восстановление единственной истины.",
+      "transition": "DDIM использует ту же обученную сеть, но иначе строит следующий уровень шума.",
+      "refs": [
+        "ddpm"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Noisy x at t",
+          "Network predicts ε"
+        ],
+        [
+          "Clean estimate",
+          "Infer x₀ from xₜ and ε"
+        ],
+        [
+          "Reverse step",
+          "Mean + fresh Gaussian"
+        ]
+      ],
+      "caption": "Course recap · schematic"
+    },
+    {
+      "title": "DDIM: reuse the direction at a different noise level",
+      "seminars": [
+        7
+      ],
+      "figure": "diagram_24.svg",
+      "steps": [
+        [
+          "Same learned predictor",
+          "A different sampling rule can reuse the same DDPM model."
+        ],
+        [
+          "Deterministic case",
+          "With η=0, fix xT and every subsequent state is determined."
+        ],
+        [
+          "The trade-off",
+          "Fewer evaluations can increase numerical and model error."
+        ]
+      ],
+      "eq": [
+        "x_u=\\sqrt{\\bar\\alpha_u}\\,\\hat x_0",
+        "+\\sqrt{1-\\bar\\alpha_u}\\,\\epsilon_\\theta(x_t,t)\\quad(\\eta=0)"
+      ],
+      "takeaway": "A 80 → 60 step uses a level-80 prediction; the network was not retrained for that jump.",
+      "notes": "Объясните словами: по x80 оцениваем чистую картинку и направление шума, затем смешиваем их в пропорции уровня 60. Это не отдельная сеть, которая знает конкретный скачок. Детерминизм относится к фиксированному стартовому шуму, а не к отсутствию случайности во всём генеративном распределении. Другая начальная выборка даёт другую картинку. При η>0 появляются дополнительные стохастические переходы.",
+      "transition": "Как показать разницу честно на нашем MNIST опыте?",
+      "refs": [
+        "ddim"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Current xₜ",
+          "Estimate x₀ and ε"
+        ],
+        [
+          "Choose u < t",
+          "Skip intermediate levels"
+        ],
+        [
+          "Construct xᵤ",
+          "Recombine at level u"
+        ]
+      ],
+      "caption": "Course recap · schematic"
+    },
+    {
+      "title": "Read the MNIST comparison as an experiment",
+      "seminars": [
+        7
+      ],
+      "figure": "ddim.png",
+      "steps": [],
+      "eq": [],
+      "takeaway": "Compare sampler, number of evaluations, seed, quality and diversity separately.",
+      "notes": "Сначала прочитайте подписи: на этом сохранённом рисунке T=200; это не утверждение о сравнении DDPM1000 и DDIM50 из другого блока. Один и тот же обученный checkpoint помогает выделить влияние sampler. Для детерминированного сравнения DDIM фиксируем xT; в DDPM также есть случайность последующих переходов. Несколько красивых цифр не доказывают качество распределения: нужны несколько seeds и количественные оценки.",
+      "transition": "Пока мы получаем случайные цифры. Как попросить конкретную?",
+      "refs": [
+        "ddpm",
+        "ddim"
+      ],
+      "layout": "focus",
+      "text": "Saved output from Seminar 7. Use the labels in this panel: this is a 200-step training schedule."
+    },
+    {
+      "title": "Classifier guidance: steer with a noisy classifier",
+      "seminars": [
+        8
+      ],
+      "figure": "diagram_26.svg",
+      "steps": [
+        [
+          "Train a classifier",
+          "It must recognize labels at the relevant noise levels."
+        ],
+        [
+          "Differentiate its confidence",
+          "Take the gradient with respect to the noisy image."
+        ],
+        [
+          "Add a guidance scale",
+          "Increase the influence of the requested class."
+        ]
+      ],
+      "eq": [
+        "g_y=\\nabla_{x_t}\\log p_t(x_t)",
+        "+\\nabla_{x_t}\\log p_t(y\\mid x_t)"
+      ],
+      "takeaway": "Bayes gives the conditional-score identity; a larger scale changes the direction further.",
+      "notes": "Здесь g_y обозначает точный условный score при коэффициенте один. В формуле Байеса log p(x_t|y)=log p(x_t)+log p(y|x_t)−log p(y); последний член исчезает при градиенте по x_t. Классификатор должен обучаться на шумных входах: обычная MNIST сеть на чистых цифрах не даёт надёжного направления при большом t. При практических моделях оба score лишь приближения.",
+      "transition": "Можно получить такую разность без отдельно обученного классификатора.",
+      "refs": [
+        "cg"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Noisy xₜ",
+          "Unconditional score"
+        ],
+        [
+          "Classifier p(y | xₜ)",
+          "Gradient toward a label"
+        ],
+        [
+          "Guided score",
+          "Add the two directions"
+        ]
+      ],
+      "caption": "Course recap · schematic"
+    },
+    {
+      "title": "CFG: two predictions from one jointly trained model",
+      "seminars": [
+        7,
+        8
+      ],
+      "figure": "guidance.png",
+      "steps": [],
+      "eq": [
+        "\\hat\\epsilon_s=\\epsilon_\\theta(x_t,t,\\varnothing)+s\\,[\\epsilon_\\theta(x_t,t,y)-\\epsilon_\\theta(x_t,t,\\varnothing)]"
+      ],
+      "takeaway": "s=0: unconditional · s=1: ordinary conditional · s>1: extrapolated guidance.",
+      "notes": "Обратите внимание: это одна сеть, которую учили и с меткой, и с null condition. Разность двух score по Байесу соответствует направлению повышения вероятности метки. Благодаря связи score и ε ту же линейную комбинацию записываем для предсказаний шума. Сильный guidance может снижать разнообразие и вызывать артефакты. На фиксированном t есть tilted-density интерпретация, но она не доказывает, что вся обратная цепь точно сэмплирует соответствующее распределение.",
+      "transition": "С метками всё просто: десять классов. Для текста нужен более богатый способ представить условие.",
+      "refs": [
+        "cfg",
+        "cg"
+      ],
+      "layout": "focus_formula",
+      "text": "Training randomly drops the condition. Sampling combines the conditional and null-condition predictions."
+    },
+    {
+      "title": "CLIP learns which image and caption belong together",
+      "seminars": [
+        8
+      ],
+      "figure": "clip.png",
+      "steps": [
+        [
+          "Paired data",
+          "Encode images and captions."
+        ],
+        [
+          "Similarity matrix",
+          "Normalized embeddings; learned temperature."
+        ],
+        [
+          "Two directions",
+          "Image→text and text→image cross-entropy."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "CLIP aligns representations; it does not itself generate an image.",
+      "notes": "В batch из N пар считаем N×N similarities. Диагональ — правильные пары, остальные элементы выступают отрицательными примерами в этом batch. Применяем cross-entropy по строкам и столбцам и усредняем. Нормализация векторов и обучаемая температура определяют масштаб logits. Эмбеддинги несут смысл для retrieval и conditioning, но сами по себе не задают pixel decoder.",
+      "transition": "Ранние text-to-image системы по-разному использовали текстовые и визуальные представления.",
+      "refs": [
+        "clip"
+      ],
+      "layout": "wide",
+      "text": ""
+    },
+    {
+      "title": "Three ways to connect language and image generation",
+      "seminars": [
+        8
+      ],
+      "figure": "dalle.png",
+      "steps": [
+        [
+          "GLIDE",
+          "Text features directly condition the image denoiser."
+        ],
+        [
+          "DALL·E 2",
+          "A prior predicts a CLIP image embedding; the decoder also sees text."
+        ],
+        [
+          "Imagen",
+          "A frozen language encoder conditions a cascaded image generator."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "The condition can enter through tokens, a global embedding, or both.",
+      "notes": "Рисунок слева показывает DALL·E 2: prior учится предсказывать CLIP image embedding по тексту; decoder отдельно учится генерировать картинку с visual embedding и текстовыми фичами. Это не просто decoder от одного вектора и не обязательное end-to-end обучение двух диффузионок. GLIDE и Imagen используют другие пути представления текста. Общее — denoiser получает условие, но конкретные входы различаются.",
+      "transition": "В каскаде появляется ещё один вид условия: уже сгенерированная маленькая картинка.",
+      "refs": [
+        "glide",
+        "dalle",
+        "imagen"
+      ],
+      "layout": "wide",
+      "text": ""
+    },
+    {
+      "title": "Imagen: separate target noise from condition noise",
+      "seminars": [
+        8
+      ],
+      "figure": "imagen.png",
+      "steps": [
+        [
+          "Target at time t",
+          "Noise the high-resolution training image."
+        ],
+        [
+          "Condition at level a",
+          "Corrupt its low-resolution counterpart independently."
+        ],
+        [
+          "Predict target noise",
+          "Use text, both levels and the low-resolution condition."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "a describes the condition’s degradation; t describes the state being denoised.",
+      "notes": "На тренировке есть настоящая большая картинка и её уменьшенная версия. Большую зашумляем на t и её ε просим предсказать. Маленькую дополнительно деградируем на a, чтобы upsampler умел работать с несовершенным выходом предыдущей модели. Во время генерации большой state начинается с шума, а маленький condition уже получен предыдущей стадией. Это два разных тензора, которые не следует путать.",
+      "transition": "Каскад экономит часть работы. Latent diffusion идёт дальше и меняет само пространство генерации.",
+      "refs": [
+        "imagen"
+      ],
+      "layout": "wide",
+      "text": ""
+    },
+    {
+      "title": "Latent diffusion: learn in a compressed image space",
+      "seminars": [
+        9
+      ],
+      "figure": "ldm.png",
+      "steps": [
+        [
+          "Autoencoder",
+          "Learn perceptual image compression."
+        ],
+        [
+          "Diffusion model",
+          "Learn a distribution of encoded latents."
+        ],
+        [
+          "Generation",
+          "Denoise in latent space; decode once at the end."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "The autoencoder and the generative denoiser solve different learning problems.",
+      "notes": "Проследите отдельно reconstruction путь x→encoder→latent→decoder и generative путь noise→denoiser→decoder. VAE здесь не обязан сам давать сильную генерацию выборками из standard normal: распределение реалистичных latents моделирует диффузия. Компрессия с потерями может ограничивать мелкие детали. В исходном LDM компрессор обучается реконструкционными, perceptual и adversarial сигналами с регуляризацией латента.",
+      "transition": "Где именно caption и время вмешиваются в эту latent-сеть?",
+      "refs": [
+        "ldm"
+      ],
+      "layout": "wide",
+      "text": ""
+    },
+    {
+      "title": "Text attention and time modulation do different jobs",
+      "seminars": [
+        9
+      ],
+      "figure": "cross.png",
+      "steps": [
+        [
+          "Text cross-attention",
+          "Image features form queries; text tokens provide keys and values."
+        ],
+        [
+          "Time conditioning",
+          "A timestep embedding modulates feature processing."
+        ],
+        [
+          "Negative prompt",
+          "In a common CFG setup, it replaces the null-text branch."
+        ]
+      ],
+      "eq": [
+        "\\mathrm{Attn}(Q,K,V)=\\mathrm{softmax}(QK^\\top/\\sqrt d)V"
+      ],
+      "takeaway": "Text says what to draw; the noise level says what denoising problem to solve.",
+      "notes": "Query приходит из текущего пространственного признака картинки. Вес attention говорит, какие текстовые значения смешать для этой позиции, но не является гарантированной сегментацией слова. Time embedding обычно входит через блоки feature modulation; не заменяет текстовые K/V. Negative prompt в обычном CFG занимает ветку, где был пустой prompt: εneg+s(εpos−εneg). Если одновременно взять positive, negative и neutral, это уже отдельная выбранная комбинация, а не обязательный стандарт.",
+      "transition": "SDXL добавляет представления текста и геометрии, но сохраняет эту общую логику.",
+      "refs": [
+        "ldm"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "SDXL: geometry conditioning and an optional refiner",
+      "seminars": [
+        9
+      ],
+      "figure": null,
+      "steps": [],
+      "eq": [],
+      "takeaway": "Size/crop IDs describe training geometry; the refiner is a low-noise expert, not an RGB upsampler.",
+      "notes": "Слева полная схема base: токены двух text encoders идут в attention, pooled text и геометрические числа добавляются к time conditioning. Size/crop IDs сообщают исходный размер, crop и target size, но форму генерируемого тензора определяет выбранная latent grid. Справа optional refiner принимает промежуточный шумный latent, а не готовую маленькую RGB картинку. Base может завершить генерацию самостоятельно; refiner не обязателен.",
+      "transition": "Следующее изменение касается уже не столько условий, сколько предсказываемого поля.",
+      "refs": [
+        "sdxl"
+      ],
+      "layout": "standard",
+      "text": "",
+      "figures": [
+        "sdxl.png",
+        "refiner.png"
+      ],
+      "figure_labels": [
+        "Base: text tokens + pooled text + size/crop IDs",
+        "Refiner: continue from a lower-noise latent"
+      ]
+    },
+    {
+      "title": "SD3 family: learn a velocity with flow matching",
+      "seminars": [
+        9,
+        12
+      ],
+      "figure": "diagram_34.svg",
+      "steps": [
+        [
+          "Construct a path",
+          "Mix a data sample and a noise sample."
+        ],
+        [
+          "Learn its velocity",
+          "Regress the conditional path derivative."
+        ],
+        [
+          "Generate backward",
+          "Integrate the learned field from noise to data."
+        ]
+      ],
+      "eq": [
+        "z_t=(1-t)x+t\\epsilon",
+        "\\mathbb E\\|v_\\theta(z_t,t)-(\\epsilon-x)\\|^2"
+      ],
+      "takeaway": "With this time convention, sampling runs from t=1 to t=0.",
+      "notes": "Обязательно закрепите convention: ноль — данные, единица — шум. Для прямого линейного пути производная равна ε−x, её и используем как таргет. Во время генерации шаг Δt отрицательный. Усреднённое нейросетевое поле может давать искривлённые траектории, даже если conditional training paths прямые. Поэтому flow matching не обещает точную генерацию одним Euler шагом. SD3 и SD3.5 связывают этот подход с MMDiT: image и text tokens взаимодействуют через joint attention. Подробный механизм взаимодействия вернётся в блоке FLUX.",
+      "transition": "Теперь у нас есть сильная базовая модель. Как научить её новому объекту или способу управления?",
+      "refs": [
+        "fm",
+        "sd3"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Data x",
+          "t = 0"
+        ],
+        [
+          "Interpolation zₜ",
+          "Data + noise"
+        ],
+        [
+          "Noise ε",
+          "t = 1"
+        ]
+      ],
+      "caption": "Course recap · schematic"
+    },
+    {
+      "title": "LoRA: train a small update to a large matrix",
+      "seminars": [
+        10
+      ],
+      "figure": "lora.png",
+      "steps": [
+        [
+          "Freeze the base",
+          "Keep the pretrained weight matrix unchanged."
+        ],
+        [
+          "Learn a low-rank update",
+          "Optimize two smaller matrices."
+        ],
+        [
+          "Apply the update",
+          "Add it during inference, optionally with a strength scale."
+        ]
+      ],
+      "eq": [
+        "W'=W+\\lambda BA,\\quad\\mathrm{rank}(BA)\\le r"
+      ],
+      "takeaway": "LoRA is a parameterization of adaptation; the task still determines the loss.",
+      "notes": "Здесь ссылки LoRA должны вести на Hu et al., а не LCM-LoRA: это разные понятия. Если W имеет размер d_out×d_in, B имеет d_out×r, A — r×d_in. Обучаем гораздо меньше параметров. LoRA не задаёт автоматически subject, style или distillation: эти свойства определяются данными и loss. λ при применении может менять силу update, но не гарантирует линейного изменения видимого свойства.",
+      "transition": "DreamBooth задаёт задачу персонализации, которую в том числе можно решать через LoRA.",
+      "refs": [
+        "lora"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "DreamBooth: bind a rare token to a specific subject",
+      "seminars": [
+        10
+      ],
+      "figure": "dreambooth.png",
+      "steps": [
+        [
+          "Subject examples",
+          "A few images identify the particular instance."
+        ],
+        [
+          "Unique identifier",
+          "A prompt links that instance to a class noun."
+        ],
+        [
+          "Prior preservation",
+          "A class-level term helps retain broader class behavior."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "DreamBooth defines the personalization objective; LoRA chooses which parameters can move.",
+      "notes": "Отличите конкретную собаку от класса dog. Identifier вместе с class noun связывает новый subject с уже известным понятием. Prior preservation использует class images, чтобы модель не начала считать любой dog именно нашим. Это смягчает language drift и overfitting, но не гарантирует полную неизменность модели. DreamBooth и LoRA не конкурирующие архитектуры: DreamBooth может обучаться с LoRA.",
+      "transition": "А если хотим отдельно переносить subject и стиль?",
+      "refs": [
+        "db"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "B-LoRA and ZipLoRA: two kinds of composition",
+      "seminars": [
+        10
+      ],
+      "figure": null,
+      "steps": [],
+      "eq": [],
+      "takeaway": "Choose where to adapt, or learn how to combine adaptations; these are different operations.",
+      "notes": "Слева B-LoRA: совместно обучаем LoRA в выбранных блоках SDXL, затем используем их обнаруженную склонность контролировать content и style отдельно. Это эмпирическое разделение, не идеальная независимость факторов. Справа ZipLoRA: два ранее обученных update комбинируются с обучаемыми коэффициентами столбцов, чтобы сохранить их поведение и уменьшить конфликт. Не называйте это простым сложением двух полных матриц без обучения.",
+      "transition": "Управление не обязательно требует нового обучения на каждом subject: можно передавать пространственный condition.",
+      "refs": [
+        "b",
+        "zip"
+      ],
+      "layout": "standard",
+      "text": "",
+      "figures": [
+        "blora.png",
+        "zip.png"
+      ],
+      "figure_labels": [
+        "B-LoRA: select blocks for content and style",
+        "ZipLoRA: learn how two pretrained updates merge"
+      ]
+    },
+    {
+      "title": "ControlNet: add a spatial route into the denoiser",
+      "seminars": [
+        10
+      ],
+      "figure": "control.png",
+      "steps": [
+        [
+          "Condition input",
+          "Edges, depth, pose or another spatial signal."
+        ],
+        [
+          "Trainable branch",
+          "Process the condition alongside the noisy target."
+        ],
+        [
+          "Zero-initialized links",
+          "Start with no residual disturbance to the frozen backbone."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "Spatial control asks where things go; it does not automatically specify identity or style.",
+      "notes": "Покажите trainable copy и zero convolutions. Нулевое начало residual links позволяет стартовать с поведения исходной модели; это не означает, что весь branch навсегда имеет нулевой градиент. На обучении нужны пары картинки и условия, часто условие вычисляется из самой картинки. На генерации пользователь подаёт новый pose, depth или edges. Сила контроля влияет на компромисс с текстом и свободой модели.",
+      "transition": "Если condition — референс-фотография, полезен другой путь, через визуальные embeddings.",
+      "refs": [
+        "cn"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "IP-Adapter: a separate attention path for an image",
+      "seminars": [
+        10
+      ],
+      "figure": "ip.png",
+      "steps": [
+        [
+          "Reference encoder",
+          "Extract visual embeddings from a reference image."
+        ],
+        [
+          "Image cross-attention",
+          "Use a separate key/value path alongside text attention."
+        ],
+        [
+          "Combine outputs",
+          "Balance image and text influence inside the denoiser."
+        ]
+      ],
+      "eq": [
+        "h'=\\mathrm{Attn}(Q,K_T,V_T)",
+        "+\\lambda\\,\\mathrm{Attn}(Q,K_I,V_I)"
+      ],
+      "takeaway": "A reference image becomes a condition; it is not simply pasted into the output.",
+      "notes": "У текстового и визуального путей общие queries от image features, но отдельные K/V и attention операции. Это отличается от простого дописывания картинки к prompt. В исходном IP-Adapter backbone и image encoder заморожены, обучается компактный adapter. λ управляет вкладом image attention. Сохранение личности, композиции и стиля — разные критерии; один высокий image similarity ещё не доказывает все три.",
+      "transition": "Мы научились управлять моделью. Теперь как сделать её существенно быстрее?",
+      "refs": [
+        "ip"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "Turbo: teach a few-step generator with two signals",
+      "seminars": [
+        11
+      ],
+      "figure": "turbo.png",
+      "steps": [
+        [
+          "Student output",
+          "Generate an image in a small number of steps."
+        ],
+        [
+          "Teacher signal",
+          "Re-noise the output for diffusion-based supervision."
+        ],
+        [
+          "Adversarial signal",
+          "Encourage generated images to look realistic."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "Distillation changes the learned model; it is more than choosing a faster sampler.",
+      "notes": "Начните с результата ученика, а не с исходной учебной фотографии: его снова зашумляют до выбранного уровня, где teacher умеет давать denoising signal. Это способ оценить выход ученика на шумном уровне, а не требование, чтобы ученик в inference повторял всю teacher цепь. Adversarial loss добавляет другой сигнал про реалистичность. Не смешивайте эту схему с Lightning MSE warm-up.",
+      "transition": "Lightning тоже использует teacher и discriminator, но обучение организовано через последовательное сокращение шагов.",
+      "refs": [
+        "add"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "Lightning: compress a teacher segment into one step",
+      "seminars": [
+        11
+      ],
+      "figure": "lightning.png",
+      "steps": [],
+      "eq": [],
+      "takeaway": "MSE matches teacher endpoints; adversarial stages provide a different distribution-level signal.",
+      "notes": "Проследите верхнюю и нижнюю траектории: одинаковый старт x_t, учитель делает несколько шагов к x_u, ученик должен попасть туда одним. 128→32 означает сокращение полного расписания; локально четыре teacher шага сопоставляются одному student шагу. MSE warm-up и последующие adversarial этапы — разные сигналы. Нельзя описывать Lightning как только discriminator loss, и нельзя говорить, что каждый первый student шаг сразу заменяет все 128 teacher шагов.",
+      "transition": "LCM формулирует ещё другую цель: согласовать результат для точек на одной траектории.",
+      "refs": [
+        "light"
+      ],
+      "layout": "focus",
+      "text": "Start and end at matched noise levels. Progressive training then reduces the step budget."
+    },
+    {
+      "title": "LCM: points on one trajectory should share an endpoint",
+      "seminars": [
+        11
+      ],
+      "figure": "lcm.png",
+      "steps": [
+        [
+          "Consistency function",
+          "Map a noisy state and its time toward the clean endpoint."
+        ],
+        [
+          "Teacher step",
+          "Connect nearby states on the same probability-flow trajectory."
+        ],
+        [
+          "Consistency loss",
+          "Match the student prediction to a stopped-gradient target."
+        ]
+      ],
+      "eq": [
+        "f_\\theta(z_t,t)\\approx f_{\\theta^-}(\\hat z_s,s)"
+      ],
+      "takeaway": "LCM means Latent Consistency Model; few-step sampling uses a model trained for that purpose.",
+      "notes": "На кривой несколько точек соответствуют одной ODE trajectory. Consistency требует, чтобы функция давала для них согласованный endpoint. На практике есть boundary parameterization, teacher solver и EMA target; запись на слайде — краткая идея, не весь training objective. LCM sampling и обычный DDIM с четырьмя шагами — разные вещи. Distilled checkpoint также должен использовать совместимое расписание и настройки guidance.",
+      "transition": "Параллельно с ускорением поменялась архитектура больших denoisers.",
+      "refs": [
+        "lcm"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "FLUX: separate streams, joint communication",
+      "seminars": [
+        11
+      ],
+      "figure": "flux_streams.png",
+      "steps": [
+        [
+          "Double stream",
+          "Separate projections and processing for image and text."
+        ],
+        [
+          "Joint attention",
+          "Concatenate tokens for one attention operation, then split outputs."
+        ],
+        [
+          "Single stream",
+          "Process the combined sequence with shared block parameters."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "Joint attention is self-attention over both modalities, not a new attention equation.",
+      "notes": "Double stream не означает отсутствие общения: image и text Q/K/V соединяются на attention шаге. Текст может читать image tokens, а image — текст. После attention возвращаем части в свои ветки. В single stream параметры обработки становятся общими для объединённой последовательности. Объединение не стирает модальность и позицию токена. Это архитектурный выбор, а не доказанная универсально оптимальная глубина слияния.",
+      "transition": "Как блок получает noise level и понимает расположение этих токенов?",
+      "refs": [
+        "fluxlayers",
+        "fluxmodel"
+      ],
+      "layout": "wide",
+      "text": ""
+    },
+    {
+      "title": "Modulation sets the task; RoPE supplies position",
+      "seminars": [
+        11
+      ],
+      "figure": "flux_mod.png",
+      "steps": [
+        [
+          "Modulation",
+          "Condition-derived scale, shift and gates act on feature channels."
+        ],
+        [
+          "Position IDs",
+          "Identify token coordinates; they are not the diffusion timestep."
+        ],
+        [
+          "RoPE",
+          "Rotate query/key pairs so attention can depend on relative positions."
+        ]
+      ],
+      "eq": [
+        "\\tilde q_p=R(p)q_p,\\quad\\tilde k_r=R(r)k_r",
+        "\\tilde q_p^\\top\\tilde k_r=q_p^\\top R(r-p)k_r"
+      ],
+      "takeaway": "Time conditioning and spatial position are different pieces of information.",
+      "notes": "На схеме modulation: condition embedding превращается в векторы scale, shift и gate по каналам. Они broadcast по токенам; сами по себе не задают отдельную позицию каждой точки. RoPE вращает пары координат Q и K, используя position IDs. Для обычной записи частоты ω_j=θ^(−2j/d), а для многомерных позиций частоты распределяют по осям. θ — заданная базовая константа реализации, не случайный параметр для каждого token. Формула показывает, почему dot product зависит от относительного смещения.",
+      "transition": "Добавим в последовательность визуальный reference: получится естественный путь к редактированию.",
+      "refs": [
+        "fluxlayers",
+        "fluxmath",
+        "roformer"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "Kontext: noise the target, keep the reference available",
+      "seminars": [
+        11
+      ],
+      "figure": "kontext.jpg",
+      "steps": [],
+      "eq": [],
+      "takeaway": "At inference, the unknown target starts from noise; reference tokens provide the visual context.",
+      "notes": "Ответьте на вопрос прошлого занятия: какая картинка получает шум при обучении? Target — та, которую модель должна сгенерировать. Reference остаётся доступным условием вместе с инструкцией. На inference target неизвестен, поэтому его state инициализируется шумом. Reference и target могут иметь разные position IDs, чтобы сеть не путала их токены. По одной схеме нельзя делать выводы о нераскрытых архитектурах других закрытых редакторов.",
+      "transition": "Один хороший edit ещё не говорит, что система выдержит цепочку изменений.",
+      "refs": [
+        "kontext"
+      ],
+      "layout": "focus",
+      "text": "Training uses a reference image, an edit instruction and a paired target. The target state is noised."
+    },
+    {
+      "title": "Kontext & Nano Banana: preserve unedited content",
+      "seminars": [
+        11
+      ],
+      "figure": null,
+      "steps": [],
+      "eq": [],
+      "takeaway": "Kontext examples shown here; test instruction following and preservation over repeated edits.",
+      "notes": "Это примеры последовательного editing из материалов Kontext, не новый сравнительный benchmark с Nano Banana. Спросите аудиторию, что должно было измениться и что должно сохраниться. Каждый следующий edit использует предыдущий результат; маленькие ошибки могут накапливаться. Original Nano Banana / Gemini 2.5 Flash Image тоже обсуждался как редактор, но подробная архитектура не раскрыта — не приписываем ему автоматически FLUX blocks. Здесь важен общий протокол проверки.",
+      "transition": "Если последовательность изображений должна ещё и плавно двигаться, возникает задача видео.",
+      "refs": [
+        "kontext",
+        "gemini"
+      ],
+      "layout": "standard",
+      "text": "",
+      "figures": [
+        "edit0.jpg",
+        "edit1.jpg",
+        "edit2.jpg"
+      ],
+      "figure_labels": [
+        "Original reference",
+        "Edit 1: remove the obstruction",
+        "Edit 2: change the scene"
+      ]
+    },
+    {
+      "title": "Video starts with a much larger representation",
+      "seminars": [
+        12
+      ],
+      "figure": "video_vae.png",
+      "steps": [
+        [
+          "Spatial compression",
+          "Reduce each frame’s height and width."
+        ],
+        [
+          "Temporal compression",
+          "Represent several frames with fewer latent time positions."
+        ],
+        [
+          "Patchification",
+          "Turn latent blocks into a token sequence for the denoiser."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "A causal VAE and a causal denoiser are separate architectural choices.",
+      "notes": "Разведите три операции: VAE с потерями сжимает пространство и время; patchification перестраивает latent в tokens; attention связывает эти tokens. Для Wan2.1 пример 81×480×832 при сжатии времени 4 и пространства 8 даёт latent 21×60×104. С patch 1×2×2 это 32760 tokens. Первый кадр особый, поэтому время считается 1+(F−1)/4 для подходящих F. Causal encoder не делает автоматически denoiser потоковым.",
+      "transition": "С таким числом токенов схема attention становится центральным вычислительным решением.",
+      "refs": [
+        "wan"
+      ],
+      "layout": "wide",
+      "text": ""
+    },
+    {
+      "title": "Video attention: which frames can exchange information?",
+      "seminars": [
+        12
+      ],
+      "figure": "video_attention.png",
+      "steps": [
+        [
+          "Spatial / temporal",
+          "Factorize communication along different axes."
+        ],
+        [
+          "Full attention",
+          "Connect all space-time tokens in one operation."
+        ],
+        [
+          "Causal blocks",
+          "Restrict access to future chunks for streaming."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "The attention mask defines information access; it does not by itself guarantee coherent motion.",
+      "notes": "Прочитайте матрицы как разрешённые пары query-key. Если T временных позиций и S spatial tokens, полное attention имеет квадратичную часть T²S². Раздельное spatial+temporal — порядка TS²+ST². Это оценка attention операций, не точное время всей модели: важны kernels, projections и memory. Causal mask разрешает прошлое, но не будущее; bidirectional модель обычно обрабатывает clip совместно.",
+      "transition": "У видео тоже бывает условие: например, заданный первый кадр.",
+      "refs": [
+        "vdm",
+        "animatediff",
+        "wan",
+        "causvid"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "Image-to-video: condition appearance, generate motion",
+      "seminars": [
+        12
+      ],
+      "figure": "i2v.png",
+      "steps": [
+        [
+          "Visual condition",
+          "Provide a known frame and its position or mask."
+        ],
+        [
+          "Text condition",
+          "Describe intended action and scene."
+        ],
+        [
+          "Noisy video target",
+          "Generate the unknown temporal content jointly or in chunks."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "Image similarity measures appearance; motion and temporal consistency need their own checks.",
+      "notes": "В Wan I2V визуальное условие не просто тот же текстовый prompt: encoded reference и mask сообщают, что известно в видео. Архитектурные детали различаются между системами. При оценке отдельно смотрим соответствие первому кадру, движение, отсутствие мерцания и следование действию. Почти неподвижное видео может иметь высокое сходство с reference, но не выполнять запрос.",
+      "transition": "Чтобы реагировать на команды сразу, мало сократить denoising steps: нужно перестать ждать весь будущий clip.",
+      "refs": [
+        "wan"
+      ],
+      "layout": "wide",
+      "text": ""
+    },
+    {
+      "title": "Streaming: causality, speed and training exposure",
+      "seminars": [
+        12
+      ],
+      "figure": "causvid.png",
+      "steps": [
+        [
+          "Causal generation",
+          "Produce the next chunk using available history."
+        ],
+        [
+          "Distillation",
+          "Reduce denoising evaluations per new chunk."
+        ],
+        [
+          "Rollout robustness",
+          "Train or adapt for histories that include model-generated outputs."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "Fast frames and stable long sequences are distinct goals.",
+      "notes": "CausVid сочетает causal student с сильным bidirectional teacher и distillation; это не только смена attention mask. Teacher trajectories помогают initialization, distribution matching даёт следующий training signal. Self Forcing отдельно выделяет mismatch между обучением на истинной истории и inference на собственных результатах. Длинные rollout всё равно могут дрейфовать. Не обещайте конкретный FPS без указания железа, разрешения и настроек.",
+      "transition": "Вернёмся к общему вычислительному инструменту всех этих траекторий — численному sampler.",
+      "refs": [
+        "causvid",
+        "selfforcing"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "Better solvers and distilled models solve different problems",
+      "seminars": [
+        7,
+        11,
+        12
+      ],
+      "figure": "solver.svg",
+      "steps": [
+        [
+          "Numerical solver",
+          "Change how a fixed learned field is integrated."
+        ],
+        [
+          "Distilled model",
+          "Train new parameters for a smaller step budget."
+        ],
+        [
+          "Fair budget",
+          "Count network evaluations, not just displayed scheduler steps."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "A higher-order solver may need multiple evaluations per step; guidance can add more.",
+      "notes": "График — аналитическая иллюстрация для простого ODE, не измерение качества diffusion checkpoint. Euler использует один наклон, Heun — предсказание и коррекцию с двумя оценками поля. Меньшее число steps не всегда означает меньшее число network calls. CFG часто требует две ветки, иногда batched, что меняет wall time. Distillation меняет саму модель; solver обычно меняет только способ интегрирования уже выученного поля.",
+      "transition": "После всех способов генерации нужно решить, что именно будем считать хорошим результатом.",
+      "refs": [
+        "edm",
+        "dpm",
+        "lcm"
+      ],
+      "layout": "visual",
+      "text": ""
+    },
+    {
+      "title": "Evaluation is a set of questions, not one score",
+      "seminars": [
+        4,
+        7,
+        8,
+        12
+      ],
+      "figure": "diagram_52.svg",
+      "steps": [
+        [
+          "Distribution",
+          "Likelihood, fidelity and coverage answer different questions."
+        ],
+        [
+          "Conditional task",
+          "Check class, text, identity or structural alignment."
+        ],
+        [
+          "System",
+          "Report latency, memory, seeds and the evaluation protocol."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "No single number establishes realism, diversity, control and speed at once.",
+      "notes": "Precision в generative evaluation — близость generated samples к real manifold, recall — покрытие real вариаций. Больше recall обычно означает лучшее покрытие; направление графической оси нужно читать отдельно. IS использует классификатор и не проверяет совпадение с реальным распределением напрямую. FID чувствителен к features и выборке, а CLIP similarity не равен качеству картинки. Для editing отдельно нужен preservation; для video — temporal consistency.",
+      "transition": "Проверим, можем ли мы теперь поставить диагноз по симптомам.",
+      "refs": [
+        "eval"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Realism",
+          "Does it look plausible?"
+        ],
+        [
+          "Coverage",
+          "What variation is missing?"
+        ],
+        [
+          "Condition",
+          "Did it follow the request?"
+        ],
+        [
+          "Preservation",
+          "What changed by accident?"
+        ]
+      ],
+      "caption": "Course recap · schematic"
+    },
+    {
+      "title": "Same symptom, different failure mechanism",
+      "seminars": [
+        3,
+        4,
+        6,
+        8
+      ],
+      "figure": null,
+      "steps": [],
+      "eq": [],
+      "takeaway": "Diagnose the mechanism before changing the architecture.",
+      "notes": "Не превращайте таблицу в однозначный классификатор ошибок. Почти одинаковые картинки могут быть также следствием одинаковых seeds или ошибки кода. Сначала проверяем экспериментальный протокол. Затем различаем отсутствие переходов между модами, неинформативный latent, adversarial mode collapse и чрезмерное условное усиление. Попросите аудиторию выбрать один дополнительный эксперимент для каждого случая.",
+      "transition": "Теперь давайте соберём систему из этих компонентов сами.",
+      "refs": [
+        "course"
+      ],
+      "layout": "standard",
+      "text": "",
+      "table": [
+        [
+          "Observation",
+          "Possible mechanism",
+          "First check"
+        ],
+        [
+          "50/50 instead of 10/90",
+          "Poor mixing between distant modes",
+          "Noise scales, crossings, longer chains"
+        ],
+        [
+          "Almost no effect of z",
+          "Posterior collapse",
+          "KL and sensitivity to latent changes"
+        ],
+        [
+          "Nearly identical outputs",
+          "Mode collapse or strong guidance",
+          "Seeds, guidance sweep, coverage"
+        ],
+        [
+          "Identity drifts after edits",
+          "Accumulated conditional errors",
+          "Preservation over the full chain"
+        ]
+      ]
+    },
+    {
+      "title": "Design a controlled product-image generator",
+      "seminars": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "figure": "diagram_54.svg",
+      "steps": [
+        [
+          "Representation and model",
+          "Choose a latent image generator and an adequate output size."
+        ],
+        [
+          "Conditioning and adaptation",
+          "Separate subject identity, spatial structure and text."
+        ],
+        [
+          "Sampling and evaluation",
+          "Compare settings with fixed inputs and multiple seeds."
+        ]
+      ],
+      "eq": [],
+      "takeaway": "Write the acceptance criteria before choosing the newest model name.",
+      "notes": "Дайте аудитории минуту: есть фотография товара, нужно менять фон, сохранять логотип и соблюдать положение объекта. Какие компоненты выберем? Возможны reference adapter или personalization для subject, ControlNet для структуры, текст для окружения; это не единственный правильный стек. Затем уточните, что конфликтующие условия требуют проверки. Ускоренная модель принимается только после сравнения качества именно на этом сценарии.",
+      "transition": "Вместо списка победителей оставим компактную карту решений.",
+      "refs": [
+        "course"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Must preserve",
+          "Product identity"
+        ],
+        [
+          "Must change",
+          "Scene and camera"
+        ],
+        [
+          "Must obey",
+          "Layout and prompt"
+        ],
+        [
+          "Must fit",
+          "Latency budget"
+        ]
+      ],
+      "caption": "Course recap · schematic",
+      "question": "What would you test before switching to a distilled checkpoint?",
+      "observation": "Identity and prompt fidelity, diversity, preservation, and measured latency on the target hardware."
+    },
+    {
+      "title": "Keep the questions; recognize the reusable ideas",
+      "seminars": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "figure": "diagram_55.svg",
+      "steps": [
+        [
+          "Explain the target",
+          "What is observed, hidden, predicted and conditioned on?"
+        ],
+        [
+          "Trace the data path",
+          "Where does the information enter, and what is frozen?"
+        ],
+        [
+          "Test the behavior",
+          "What experiment could disprove the intended advantage?"
+        ]
+      ],
+      "eq": [],
+      "takeaway": "Read the next paper by locating its change in this map.",
+      "notes": "Финальная реплика: В курсе было много названий, но гораздо меньше повторяющихся идей. Мы выбираем representation, objective, conditioning и sampling procedure. Новая статья обычно меняет несколько из этих решений. Попросите каждого назвать одну связь между темами, которую он раньше не видел: например, VAE и diffusion через ELBO или autoregression и video streaming через причинность. Завершите вопросами аудитории, без добавления новой теории.",
+      "transition": "",
+      "refs": [
+        "course"
+      ],
+      "layout": "visual",
+      "text": "",
+      "diagram": [
+        [
+          "Probability",
+          "Factorize or marginalize"
+        ],
+        [
+          "Representation",
+          "Compress or tokenize"
+        ],
+        [
+          "Learning signal",
+          "Fit a density or a field"
+        ],
+        [
+          "Generation",
+          "Map, decode or integrate"
+        ]
+      ],
+      "caption": "Course recap · schematic"
+    }
+  ],
+  "refs": {
+    "course": [
+      "DGM · MIPT / YSDA · 2026",
+      "https://github.com/r-isachenko/2026-DGM-MIPT-YSDA-course"
+    ],
+    "pixel": [
+      "van den Oord et al. · Pixel RNN/CNN",
+      "https://arxiv.org/abs/1601.06759"
+    ],
+    "var": [
+      "Tian et al. · VAR",
+      "https://arxiv.org/abs/2404.02905"
+    ],
+    "flow": [
+      "Dinh et al. · Real NVP",
+      "https://arxiv.org/abs/1605.08803"
+    ],
+    "vae": [
+      "Kingma & Welling · VAE",
+      "https://arxiv.org/abs/1312.6114"
+    ],
+    "gan": [
+      "Goodfellow et al. · GAN",
+      "https://arxiv.org/abs/1406.2661"
+    ],
+    "wgan": [
+      "Arjovsky et al. · WGAN",
+      "https://arxiv.org/abs/1701.07875"
+    ],
+    "gp": [
+      "Gulrajani et al. · WGAN-GP",
+      "https://arxiv.org/abs/1704.00028"
+    ],
+    "style": [
+      "Karras et al. · StyleGAN",
+      "https://arxiv.org/abs/1812.04948"
+    ],
+    "style2": [
+      "Karras et al. · StyleGAN2",
+      "https://arxiv.org/abs/1912.04958"
+    ],
+    "score": [
+      "Song & Ermon · NCSN",
+      "https://arxiv.org/abs/1907.05600"
+    ],
+    "ddpm": [
+      "Ho et al. · DDPM",
+      "https://arxiv.org/abs/2006.11239"
+    ],
+    "ddim": [
+      "Song et al. · DDIM",
+      "https://arxiv.org/abs/2010.02502"
+    ],
+    "cg": [
+      "Dhariwal & Nichol · Classifier guidance",
+      "https://arxiv.org/abs/2105.05233"
+    ],
+    "cfg": [
+      "Ho & Salimans · CFG",
+      "https://arxiv.org/abs/2207.12598"
+    ],
+    "clip": [
+      "Radford et al. · CLIP",
+      "https://arxiv.org/abs/2103.00020"
+    ],
+    "glide": [
+      "Nichol et al. · GLIDE",
+      "https://arxiv.org/abs/2112.10741"
+    ],
+    "dalle": [
+      "Ramesh et al. · DALL·E 2",
+      "https://arxiv.org/abs/2204.06125"
+    ],
+    "imagen": [
+      "Saharia et al. · Imagen",
+      "https://arxiv.org/abs/2205.11487"
+    ],
+    "ldm": [
+      "Rombach et al. · Latent Diffusion",
+      "https://arxiv.org/abs/2112.10752"
+    ],
+    "sdxl": [
+      "Podell et al. · SDXL",
+      "https://arxiv.org/abs/2307.01952"
+    ],
+    "fm": [
+      "Lipman et al. · Flow Matching",
+      "https://arxiv.org/abs/2210.02747"
+    ],
+    "eval": [
+      "Kynkäänniemi et al. · Precision and recall",
+      "https://arxiv.org/abs/1904.06991"
+    ],
+    "db": [
+      "Ruiz et al. · DreamBooth",
+      "https://arxiv.org/abs/2208.12242"
+    ],
+    "lora": [
+      "Hu et al. · LoRA",
+      "https://arxiv.org/abs/2106.09685"
+    ],
+    "b": [
+      "Frenkel et al. · B-LoRA",
+      "https://arxiv.org/abs/2403.14572"
+    ],
+    "zip": [
+      "Shah et al. · ZipLoRA",
+      "https://arxiv.org/abs/2311.13600"
+    ],
+    "cn": [
+      "Zhang et al. · ControlNet",
+      "https://arxiv.org/abs/2302.05543"
+    ],
+    "ip": [
+      "Ye et al. · IP-Adapter",
+      "https://arxiv.org/abs/2308.06721"
+    ],
+    "add": [
+      "Sauer et al. · ADD · 2023",
+      "https://arxiv.org/abs/2311.17042"
+    ],
+    "light": [
+      "Lin et al. · SDXL-Lightning · 2024",
+      "https://arxiv.org/abs/2402.13929"
+    ],
+    "lcm": [
+      "Luo et al. · Latent Consistency Models · 2023",
+      "https://arxiv.org/abs/2310.04378"
+    ],
+    "kontext": [
+      "Black Forest Labs · FLUX.1 Kontext · 2025",
+      "https://arxiv.org/abs/2506.15742"
+    ],
+    "gemini": [
+      "Google · Gemini 2.5 Flash Image · 2025",
+      "https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/"
+    ],
+    "fluxmodel": [
+      "FLUX.1 · model forward pass",
+      "https://github.com/black-forest-labs/flux/blob/main/src/flux/model.py"
+    ],
+    "fluxlayers": [
+      "BFL · modulation and attention code",
+      "https://github.com/black-forest-labs/flux/blob/main/src/flux/modules/layers.py"
+    ],
+    "fluxmath": [
+      "BFL · RoPE implementation",
+      "https://github.com/black-forest-labs/flux/blob/main/src/flux/math.py"
+    ],
+    "roformer": [
+      "Su et al. · RoFormer / RoPE",
+      "https://arxiv.org/abs/2104.09864"
+    ],
+    "edm": [
+      "Karras et al. · EDM · 2022",
+      "https://arxiv.org/abs/2206.00364"
+    ],
+    "dpm": [
+      "Lu et al. · DPM-Solver · 2022",
+      "https://arxiv.org/abs/2206.00927"
+    ],
+    "sd3": [
+      "Esser et al. · Scaling Rectified Flow Transformers (SD3) · 2024",
+      "https://arxiv.org/abs/2403.03206"
+    ],
+    "vdm": [
+      "Ho et al. · VDM · 2022",
+      "https://arxiv.org/abs/2204.03458"
+    ],
+    "animatediff": [
+      "Guo et al. · AnimateDiff · 2023",
+      "https://arxiv.org/abs/2307.04725"
+    ],
+    "wan": [
+      "Wan Team · Wan 2.1 paper · 2025",
+      "https://arxiv.org/abs/2503.20314"
+    ],
+    "causvid": [
+      "Yin et al. · CausVid · 2024",
+      "https://arxiv.org/abs/2412.07772"
+    ],
+    "selfforcing": [
+      "Huang et al. · Self Forcing · 2025",
+      "https://arxiv.org/abs/2506.08009"
+    ]
+  }
+}

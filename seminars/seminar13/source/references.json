@@ -1,0 +1,186 @@
+{
+  "course": [
+    "DGM · MIPT / YSDA · 2026",
+    "https://github.com/r-isachenko/2026-DGM-MIPT-YSDA-course"
+  ],
+  "pixel": [
+    "van den Oord et al. · Pixel RNN/CNN",
+    "https://arxiv.org/abs/1601.06759"
+  ],
+  "var": [
+    "Tian et al. · VAR",
+    "https://arxiv.org/abs/2404.02905"
+  ],
+  "flow": [
+    "Dinh et al. · Real NVP",
+    "https://arxiv.org/abs/1605.08803"
+  ],
+  "vae": [
+    "Kingma & Welling · VAE",
+    "https://arxiv.org/abs/1312.6114"
+  ],
+  "gan": [
+    "Goodfellow et al. · GAN",
+    "https://arxiv.org/abs/1406.2661"
+  ],
+  "wgan": [
+    "Arjovsky et al. · WGAN",
+    "https://arxiv.org/abs/1701.07875"
+  ],
+  "gp": [
+    "Gulrajani et al. · WGAN-GP",
+    "https://arxiv.org/abs/1704.00028"
+  ],
+  "style": [
+    "Karras et al. · StyleGAN",
+    "https://arxiv.org/abs/1812.04948"
+  ],
+  "style2": [
+    "Karras et al. · StyleGAN2",
+    "https://arxiv.org/abs/1912.04958"
+  ],
+  "score": [
+    "Song & Ermon · NCSN",
+    "https://arxiv.org/abs/1907.05600"
+  ],
+  "ddpm": [
+    "Ho et al. · DDPM",
+    "https://arxiv.org/abs/2006.11239"
+  ],
+  "ddim": [
+    "Song et al. · DDIM",
+    "https://arxiv.org/abs/2010.02502"
+  ],
+  "cg": [
+    "Dhariwal & Nichol · Classifier guidance",
+    "https://arxiv.org/abs/2105.05233"
+  ],
+  "cfg": [
+    "Ho & Salimans · CFG",
+    "https://arxiv.org/abs/2207.12598"
+  ],
+  "clip": [
+    "Radford et al. · CLIP",
+    "https://arxiv.org/abs/2103.00020"
+  ],
+  "glide": [
+    "Nichol et al. · GLIDE",
+    "https://arxiv.org/abs/2112.10741"
+  ],
+  "dalle": [
+    "Ramesh et al. · DALL·E 2",
+    "https://arxiv.org/abs/2204.06125"
+  ],
+  "imagen": [
+    "Saharia et al. · Imagen",
+    "https://arxiv.org/abs/2205.11487"
+  ],
+  "ldm": [
+    "Rombach et al. · Latent Diffusion",
+    "https://arxiv.org/abs/2112.10752"
+  ],
+  "sdxl": [
+    "Podell et al. · SDXL",
+    "https://arxiv.org/abs/2307.01952"
+  ],
+  "fm": [
+    "Lipman et al. · Flow Matching",
+    "https://arxiv.org/abs/2210.02747"
+  ],
+  "eval": [
+    "Kynkäänniemi et al. · Precision and recall",
+    "https://arxiv.org/abs/1904.06991"
+  ],
+  "db": [
+    "Ruiz et al. · DreamBooth",
+    "https://arxiv.org/abs/2208.12242"
+  ],
+  "lora": [
+    "Hu et al. · LoRA",
+    "https://arxiv.org/abs/2106.09685"
+  ],
+  "b": [
+    "Frenkel et al. · B-LoRA",
+    "https://arxiv.org/abs/2403.14572"
+  ],
+  "zip": [
+    "Shah et al. · ZipLoRA",
+    "https://arxiv.org/abs/2311.13600"
+  ],
+  "cn": [
+    "Zhang et al. · ControlNet",
+    "https://arxiv.org/abs/2302.05543"
+  ],
+  "ip": [
+    "Ye et al. · IP-Adapter",
+    "https://arxiv.org/abs/2308.06721"
+  ],
+  "add": [
+    "Sauer et al. · ADD · 2023",
+    "https://arxiv.org/abs/2311.17042"
+  ],
+  "light": [
+    "Lin et al. · SDXL-Lightning · 2024",
+    "https://arxiv.org/abs/2402.13929"
+  ],
+  "lcm": [
+    "Luo et al. · Latent Consistency Models · 2023",
+    "https://arxiv.org/abs/2310.04378"
+  ],
+  "kontext": [
+    "Black Forest Labs · FLUX.1 Kontext · 2025",
+    "https://arxiv.org/abs/2506.15742"
+  ],
+  "gemini": [
+    "Google · Gemini 2.5 Flash Image · 2025",
+    "https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/"
+  ],
+  "fluxmodel": [
+    "FLUX.1 · model forward pass",
+    "https://github.com/black-forest-labs/flux/blob/main/src/flux/model.py"
+  ],
+  "fluxlayers": [
+    "BFL · modulation and attention code",
+    "https://github.com/black-forest-labs/flux/blob/main/src/flux/modules/layers.py"
+  ],
+  "fluxmath": [
+    "BFL · RoPE implementation",
+    "https://github.com/black-forest-labs/flux/blob/main/src/flux/math.py"
+  ],
+  "roformer": [
+    "Su et al. · RoFormer / RoPE",
+    "https://arxiv.org/abs/2104.09864"
+  ],
+  "edm": [
+    "Karras et al. · EDM · 2022",
+    "https://arxiv.org/abs/2206.00364"
+  ],
+  "dpm": [
+    "Lu et al. · DPM-Solver · 2022",
+    "https://arxiv.org/abs/2206.00927"
+  ],
+  "sd3": [
+    "Esser et al. · Scaling Rectified Flow Transformers (SD3) · 2024",
+    "https://arxiv.org/abs/2403.03206"
+  ],
+  "vdm": [
+    "Ho et al. · VDM · 2022",
+    "https://arxiv.org/abs/2204.03458"
+  ],
+  "animatediff": [
+    "Guo et al. · AnimateDiff · 2023",
+    "https://arxiv.org/abs/2307.04725"
+  ],
+  "wan": [
+    "Wan Team · Wan 2.1 paper · 2025",
+    "https://arxiv.org/abs/2503.20314"
+  ],
+  "causvid": [
+    "Yin et al. · CausVid · 2024",
+    "https://arxiv.org/abs/2412.07772"
+  ],
+  "selfforcing": [
+    "Huang et al. · Self Forcing · 2025",
+    "https://arxiv.org/abs/2506.08009"
+  ]
+}

@@ -1,0 +1,4 @@
+source/qa/
+source/__pycache__/
+source/review_*.txt
+source/image_inventory.json

@@ -1,0 +1,134 @@
+[
+  {
+    "path": "seminars/seminar1/seminar1_Part1.ipynb",
+    "cells": 48,
+    "markdown_cells": 44,
+    "sha256": "a9afa618db426a0e7a07a205b45fa4a1927cf7317f25705ea6d12e2549707d9e"
+  },
+  {
+    "path": "seminars/seminar1/seminar1_Part2_PixelCNN.ipynb",
+    "cells": 52,
+    "markdown_cells": 34,
+    "sha256": "ded679438c256dd4fa0a01cea0289d36426a42565b6a4d0bdcc0eb763c055cc2"
+  },
+  {
+    "path": "seminars/seminar1/seminar1_Part3_VAR.ipynb",
+    "cells": 11,
+    "markdown_cells": 9,
+    "sha256": "44ecfedbf27c152cefcda63d590b42d68a2cf9701e5d73360899e9c3bfdf305d"
+  },
+  {
+    "path": "seminars/seminar2/seminar2.ipynb",
+    "cells": 42,
+    "markdown_cells": 35,
+    "sha256": "73faed6b2799e7fa93f2ed4a74909e50a9cabe56c9e71334c384aaa6e60aaf07"
+  },
+  {
+    "path": "seminars/seminar2/seminar2_planar_flow.ipynb",
+    "cells": 42,
+    "markdown_cells": 14,
+    "sha256": "bb44bbef855c1a61a7f439720404516009945d2cd962526250a0de372e896eb4"
+  },
+  {
+    "path": "seminars/seminar2/seminar2_real_nvp.ipynb",
+    "cells": 33,
+    "markdown_cells": 33,
+    "sha256": "d9e86afb83d5b521a793d9bc5e754ce217e4ac898542d52da07375bdc55c035d"
+  },
+  {
+    "path": "seminars/seminar3/seminar3_vae.ipynb",
+    "cells": 102,
+    "markdown_cells": 40,
+    "sha256": "d0b7484effc23f14145ca7ab10833942d1ffa0d303d29d5689ef0b0e744c047d"
+  },
+  {
+    "path": "seminars/seminar3/seminar_3.ipynb",
+    "cells": 67,
+    "markdown_cells": 39,
+    "sha256": "4801a6aa98559d7bc35227a2427a8745d4b2d588a5d791148e63a4e9831ae6c0"
+  },
+  {
+    "path": "seminars/seminar4/seminar4.ipynb",
+    "cells": 102,
+    "markdown_cells": 40,
+    "sha256": "3f3fe57ce91ef323d71e9e8ff774de87ab6f5ff33e9f4c5f7924042f1b104af4"
+  },
+  {
+    "path": "seminars/seminar4/seminar4_wgan.ipynb",
+    "cells": 53,
+    "markdown_cells": 22,
+    "sha256": "0a64d74477c3daccda9bf292dc0052e9d1ee73aea8f4da1379d5a4e347e513a2"
+  },
+  {
+    "path": "seminars/seminar5/seminar5_stylegan.ipynb",
+    "cells": 109,
+    "markdown_cells": 36,
+    "sha256": "1ee714b59a793de06b24734a049bbd8387bb3acba706e10b117018dadecfc1a6"
+  },
+  {
+    "path": "seminars/seminar6/denoising_model.ipynb",
+    "cells": 18,
+    "markdown_cells": 8,
+    "sha256": "25cd05de5223d5b2a6bb196f9b4c30b01e14f9272099620767d525d1f52cf3f9"
+  },
+  {
+    "path": "seminars/seminar6/ncsn.ipynb",
+    "cells": 37,
+    "markdown_cells": 17,
+    "sha256": "355a394250a937e80f4a2f1ad8edaa2ede4543ffaf748f25d5cd1fa4034840e5"
+  },
+  {
+    "path": "seminars/seminar6/seminar6.ipynb",
+    "cells": 20,
+    "markdown_cells": 15,
+    "sha256": "c8371d2f446cbf75a293d3da87a950f1c654d2642d4a57f46dac83d47835f64d"
+  },
+  {
+    "path": "seminars/seminar7/seminar7.ipynb",
+    "cells": 29,
+    "markdown_cells": 24,
+    "sha256": "5c64ffffb021e612856af733c122bd73bb97bbf1ccd622e04369ace35c49c8a2"
+  },
+  {
+    "path": "seminars/seminar7/seminar7_ddpm_mnist.ipynb",
+    "cells": 66,
+    "markdown_cells": 32,
+    "sha256": "aee252f9515a53869b890009217bb9ae176529c336c0f98215f1870a31a04a1f"
+  },
+  {
+    "path": "seminars/seminar8/seminar8.ipynb",
+    "cells": 31,
+    "markdown_cells": 26,
+    "sha256": "da3b7cab3b3110890c318af9f2ed7a90f6491f7d12eec4c606843d4c5e91449a"
+  },
+  {
+    "path": "seminars/seminar8/seminar8_mnist_guidance.ipynb",
+    "cells": 17,
+    "markdown_cells": 8,
+    "sha256": "b76222724111566e7cce55bbeb787a9f83af01ba7da3c4e13cfa5abb7757c055"
+  },
+  {
+    "path": "seminars/seminar9/seminar9.ipynb",
+    "cells": 35,
+    "markdown_cells": 24,
+    "sha256": "626cb7a72cffbbead722abb3726f51bb85983d4ed4780ebd8f095b35c378bf78"
+  },
+  {
+    "path": "seminars/seminar10/seminar10.ipynb",
+    "cells": 59,
+    "markdown_cells": 49,
+    "sha256": "4d04f9deff8f852d3d7c34d3039e59055f9988cc1add3bbf2241297d8e7eb856"
+  },
+  {
+    "path": "seminars/seminar11/seminar11.ipynb",
+    "cells": 57,
+    "markdown_cells": 48,
+    "sha256": "32384274e9b956c8f1c2b338e3521ec91b65306de5a1cc26ee9dc4cd12e507ac"
+  },
+  {
+    "path": "seminars/seminar12/seminar12.ipynb",
+    "cells": 62,
+    "markdown_cells": 50,
+    "sha256": "55690dc1dc7b71431b8e42ed8c7a287bd9f94969b4b912a2b52eb59bdae1ab8d"
+  }
+]

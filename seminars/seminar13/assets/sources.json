@@ -1,0 +1,311 @@
+[
+  {
+    "file": "sdxl.png",
+    "source": "seminars/seminar9/seminar9.ipynb",
+    "cell_zero_based": 24,
+    "image_index": 5,
+    "sha256": "3343ff07399c677af23c5cb6fae89f6c1a51a4c57190bee6fdf6b876d46a50c2"
+  },
+  {
+    "file": "refiner.png",
+    "source": "seminars/seminar9/seminar9.ipynb",
+    "cell_zero_based": 25,
+    "image_index": 1,
+    "sha256": "a618885a94a67998371635c9f1e0c0f9ce7403790825d0d19746a108259c3d44"
+  },
+  {
+    "file": "cross.png",
+    "source": "seminars/seminar9/seminar9.ipynb",
+    "cell_zero_based": 8,
+    "image_index": 0,
+    "sha256": "1012b32f1143fa57a6414424284e000515af5b8f82819361b175f34ae227f821"
+  },
+  {
+    "file": "pixel_mask.png",
+    "source": "seminars/seminar1/seminar1_Part2_PixelCNN.ipynb",
+    "cell_zero_based": 16,
+    "image_index": 0,
+    "sha256": "fc7aa9fd1d917ef9e15ecac78991c83bb4ff561d16baf9c0aec2c7b7ce32e634"
+  },
+  {
+    "file": "var.png",
+    "source": "seminars/seminar1/seminar1_Part3_VAR.ipynb",
+    "cell_zero_based": 7,
+    "image_index": 0,
+    "sha256": "086e6b2bf1d8d1765c0e1a63cfe26f29fd428fc47aed4012f94f1762a0b79e87"
+  },
+  {
+    "file": "flow.png",
+    "source": "seminars/seminar2/seminar2.ipynb",
+    "cell_zero_based": 3,
+    "image_index": 0,
+    "sha256": "7cbad44e547a5073ce9a95f4529db15ede793a45a15629cb2ec033d67b9604ed"
+  },
+  {
+    "file": "coupling.png",
+    "source": "seminars/seminar2/seminar2_real_nvp.ipynb",
+    "cell_zero_based": 11,
+    "image_index": 0,
+    "sha256": "bfe84f60d06d46773378ecb9ca1a32290ef1a3cb0ab7cf725a706133ca9465db"
+  },
+  {
+    "file": "gmm.png",
+    "source": "seminars/seminar3/seminar_3.ipynb",
+    "cell_zero_based": 45,
+    "image_index": 0,
+    "sha256": "a82bc98c5a34fa727067e920be531ad9ceeae7a8fcb27cfbe6ade3958887984f"
+  },
+  {
+    "file": "elbo.png",
+    "source": "seminars/seminar3/seminar_3.ipynb",
+    "cell_zero_based": 35,
+    "image_index": 0,
+    "sha256": "c66831e8f750d1f87cdd1a959e0b2e3a09a0f724749ba0a88632da987d7fe2ca"
+  },
+  {
+    "file": "vae.png",
+    "source": "seminars/seminar3/seminar3_vae.ipynb",
+    "cell_zero_based": 3,
+    "image_index": 0,
+    "sha256": "275addf0050dcde73579e91e0e7b79651c8fd9b4458571cc5e98475813fa77c9"
+  },
+  {
+    "file": "collapse.png",
+    "source": "seminars/seminar3/seminar3_vae.ipynb",
+    "cell_zero_based": 69,
+    "image_index": 0,
+    "sha256": "b5046ca1658d2b961daab190a23ea40d6250e2dc2c929dcc0936867d35271ef3"
+  },
+  {
+    "file": "gan.png",
+    "source": "seminars/seminar4/seminar4_wgan.ipynb",
+    "cell_zero_based": 5,
+    "image_index": 0,
+    "sha256": "a49d5943724906f30922266c09c1a5d5f2e83a38615efe94637f570614a176de"
+  },
+  {
+    "file": "gan_gradients.png",
+    "source": "seminars/seminar4/seminar4_wgan.ipynb",
+    "cell_zero_based": 8,
+    "image_index": 0,
+    "sha256": "1d2510105b2b9d825ddc7590acf4b6920441152dad191ec6784b55d93a21225a"
+  },
+  {
+    "file": "style.png",
+    "source": "seminars/seminar5/seminar5_stylegan.ipynb",
+    "cell_zero_based": 5,
+    "image_index": 0,
+    "sha256": "1ccbd0d8aba593881286a3464d20ed34a3515ceb361927d690bdb0678a996aa3"
+  },
+  {
+    "file": "truncation.png",
+    "source": "seminars/seminar5/seminar5_stylegan.ipynb",
+    "cell_zero_based": 7,
+    "image_index": 0,
+    "sha256": "e9ecc818c93f855eb8f69f093063af8e58548be5a379ab0b46d774c5aede1d1f"
+  },
+  {
+    "file": "portraits.png",
+    "source": "seminars/seminar5/seminar5_stylegan.ipynb",
+    "cell_zero_based": 98,
+    "image_index": 0,
+    "sha256": "4652dd23220c18be1ef46ad3f641145a78a2705c9e9da28ca3e967690cb9e868"
+  },
+  {
+    "file": "score.png",
+    "source": "seminars/seminar6/ncsn.ipynb",
+    "cell_zero_based": 10,
+    "image_index": 0,
+    "sha256": "0f7dd2a0f2e6bff10a7a58aadef8e62ab029a959ad26cc68ad856112bbffdcff"
+  },
+  {
+    "file": "noise_scales.png",
+    "source": "seminars/seminar6/ncsn.ipynb",
+    "cell_zero_based": 19,
+    "image_index": 0,
+    "sha256": "0338df30408fe7fa8fa339078051a2b87207bd32448d018d963b326c11350cc8"
+  },
+  {
+    "file": "ncsn.png",
+    "source": "seminars/seminar6/ncsn.ipynb",
+    "cell_zero_based": 25,
+    "image_index": 0,
+    "sha256": "a98b5a7a65f87914c5a39cb44e0ad1ddda50adea5fe0d256b98185cc220fb94c"
+  },
+  {
+    "file": "ddpm_forward.png",
+    "source": "seminars/seminar7/seminar7.ipynb",
+    "cell_zero_based": 24,
+    "image_index": 0,
+    "sha256": "40fcf65f01b975c45fea5244095823d93f5fbd7f7e77818364dcb6b95045638e"
+  },
+  {
+    "file": "denoise_prediction.png",
+    "source": "seminars/seminar7/seminar7_ddpm_mnist.ipynb",
+    "cell_zero_based": 15,
+    "image_index": 0,
+    "sha256": "aea7e2db4aab11484e7a9bd52eace150df5c747409b1a6f928e6366a66528bfc"
+  },
+  {
+    "file": "ddim.png",
+    "source": "seminars/seminar7/seminar7_ddpm_mnist.ipynb",
+    "cell_zero_based": 22,
+    "image_index": 0,
+    "sha256": "da6459c01d24719187aaee9d83ec905a48aed1e11db8549324a42d7f4fb08362"
+  },
+  {
+    "file": "guidance.png",
+    "source": "seminars/seminar8/seminar8.ipynb",
+    "cell_zero_based": 9,
+    "image_index": 1,
+    "sha256": "6511904864371879ac8c5eaac3dd72942c8741833786081a7d2b7d82c48cd382"
+  },
+  {
+    "file": "clip.png",
+    "source": "seminars/seminar8/seminar8.ipynb",
+    "cell_zero_based": 11,
+    "image_index": 0,
+    "sha256": "920876e30fc19e1668d1a51ff19cee2746db87486ccf84ad7d7aac194a6f9535"
+  },
+  {
+    "file": "glide.png",
+    "source": "seminars/seminar8/seminar8.ipynb",
+    "cell_zero_based": 17,
+    "image_index": 0,
+    "sha256": "37c3f3d8ca6220ea83003a031b5911dbe8a6f98718b79636328177c10532b715"
+  },
+  {
+    "file": "dalle.png",
+    "source": "seminars/seminar8/seminar8.ipynb",
+    "cell_zero_based": 20,
+    "image_index": 0,
+    "sha256": "18d01111ca4cc5570498c14c76404bcb7ec311443302f7f1635b12254db525b1"
+  },
+  {
+    "file": "imagen.png",
+    "source": "seminars/seminar8/seminar8.ipynb",
+    "cell_zero_based": 25,
+    "image_index": 0,
+    "sha256": "d6a0691d37875efd81a860fb58bb828ce29967459b1753ddfe61039aec769465"
+  },
+  {
+    "file": "ldm.png",
+    "source": "seminars/seminar10/assets/ldm-original.png",
+    "sha256": "058efa812f6e1241b1ca410c96ace5999e67c62b2194976ee3755af1c346a13f"
+  },
+  {
+    "file": "lora.png",
+    "source": "seminars/seminar10/assets/lora-paper.png",
+    "sha256": "a7e4c4a268026d473b618415fe40d7a17970879eb056a5510233c056c489b077"
+  },
+  {
+    "file": "dreambooth.png",
+    "source": "seminars/seminar10/assets/dreambooth-system.png",
+    "sha256": "9bbab7997f7fa42ddf5b64d8aa0f36f94a76af9c65b33e7799d9109feb0d46d2"
+  },
+  {
+    "file": "blora.png",
+    "source": "seminars/seminar10/assets/blora-paper-method.png",
+    "sha256": "b30eb2c07a3067a75e1436ab60fcf8a3e824a8ddd9c4bcebc74e34504ef811b4"
+  },
+  {
+    "file": "zip.png",
+    "source": "seminars/seminar10/assets/zip-columns-detail.png",
+    "sha256": "c35e5741556a2d37b25e02a1ed74e930908d4fd74498c089494dc3486cf79ad9"
+  },
+  {
+    "file": "control.png",
+    "source": "seminars/seminar10/assets/control-block.png",
+    "sha256": "d8e57a07d7221c245e144117a22708027a0be3a51d445e02eda619100c499cb6"
+  },
+  {
+    "file": "control_maps.jpg",
+    "source": "seminars/seminar10/assets/control-maps.jpg",
+    "sha256": "1b0f5853e7043779a56d1252898b6343bd15dc67016c55af0a634bfbf849c0ce"
+  },
+  {
+    "file": "ip.png",
+    "source": "seminars/seminar10/assets/ip-attention-detail.png",
+    "sha256": "3d60b8bed96848866cde71dc2aae12f934a58b8dfede2698992939782f584559"
+  },
+  {
+    "file": "lightning.png",
+    "source": "seminars/seminar11/assets/detail_lightning_mse.png",
+    "sha256": "12bb2b1ece746e4d57a69080fd9ba711571c9e4065a605275062b0e8002966c0"
+  },
+  {
+    "file": "lcm.png",
+    "source": "seminars/seminar11/assets/consistency.png",
+    "sha256": "68e8ffd59afd2854c384145d9dbc87875337d09ce396cdf4d8941f42e8dd0242"
+  },
+  {
+    "file": "turbo.png",
+    "source": "seminars/seminar11/assets/add_trim.png",
+    "sha256": "4f54d9ff972d1b8c92846e0240143885676b3cac55254ec97e18114c55986d09"
+  },
+  {
+    "file": "flux_streams.png",
+    "source": "seminars/seminar11/assets/detail_joint_streams.png",
+    "sha256": "c222fa418516591d63ea83e0ecb5d40586140c0660e682714a43495660bed134"
+  },
+  {
+    "file": "flux_mod.png",
+    "source": "seminars/seminar11/assets/detail_flux_modulation_compact.png",
+    "sha256": "d13e10ca762e84954db88f0e6ad6eb958c5b5b36abb90ce1826ddb85d6b7a0f1"
+  },
+  {
+    "file": "rope.png",
+    "source": "seminars/seminar11/assets/detail_rope.png",
+    "sha256": "5b7c5ee5b74a39ee799146ba306f2f5ff608a93c53e2efc9b0629674a3a10688"
+  },
+  {
+    "file": "kontext.jpg",
+    "source": "seminars/seminar11/assets/kontext.jpg",
+    "sha256": "1b9e67dab1075129763dd050ec27643c4c348dcf014914340ae3d3479bd6881d"
+  },
+  {
+    "file": "edit0.jpg",
+    "source": "seminars/seminar11/assets/edit0.jpg",
+    "sha256": "25bb41c00ed620a1e2b8eb320569b38140bf9c593401c7fc08db3fe77f87eab4"
+  },
+  {
+    "file": "edit1.jpg",
+    "source": "seminars/seminar11/assets/edit1.jpg",
+    "sha256": "bcc6bc31c8bb081c2c0e3fbd257b4a519a6c1e83293b19518c5c11af211b794f"
+  },
+  {
+    "file": "edit2.jpg",
+    "source": "seminars/seminar11/assets/edit2.jpg",
+    "sha256": "745d41443f5b755ca328950691051514bc299d895f09346d2298f3c8292156ae"
+  },
+  {
+    "file": "nano.png",
+    "source": "seminars/seminar11/assets/nano_edit.png",
+    "sha256": "f3a48f470c7bdae6520f264b86da40801b10628f25aeac7ff8cdc1a22202b172"
+  },
+  {
+    "file": "video_vae.png",
+    "source": "seminars/seminar12/assets/papers/wan_vae.png",
+    "sha256": "4efefa8e8d398d39a758949b08ef5aca7cb09f558647ce43f729367f35577bef"
+  },
+  {
+    "file": "video_attention.png",
+    "source": "seminars/seminar12/assets/attention_masks.png",
+    "sha256": "9832677998f6056071a79c8cc634bddb20ee12a559abc46f367232e8efe86721"
+  },
+  {
+    "file": "i2v.png",
+    "source": "seminars/seminar12/assets/papers/wan_i2v.png",
+    "sha256": "b2ac0e17250cc4934d04bbcefed98bd6e1024a8d7ad7e6d449ab899a5ed21393"
+  },
+  {
+    "file": "causvid.png",
+    "source": "seminars/seminar12/assets/papers/causvid_method.png",
+    "sha256": "1cff2f90b097aa38ab1bfd35f655625704564f0fd47eaf32c8ce4b2e78a4cda6"
+  },
+  {
+    "file": "stream.png",
+    "source": "seminars/seminar12/assets/diagrams/stream_timeline.png",
+    "sha256": "508f13a5b49bcc57a6f51573bf784516b936a875b3e560cb3c5c9f36e76ef78c"
+  }
+]
