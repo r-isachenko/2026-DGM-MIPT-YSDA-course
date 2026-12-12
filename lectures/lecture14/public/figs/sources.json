@@ -33,5 +33,40 @@
     "source": "https://arxiv.org/abs/2503.09573",
     "description": "Original course illustration of the block factorization in Eq. (4). The same six words are grouped into blocks of one, three, or six tokens.",
     "sha256": "c022c153b6a62e95aa920624250034e793aacf9a5b755ab8d909ffd7eaf5aea7"
+  },
+  "consistency-coefficients.svg": {
+    "source": "https://arxiv.org/abs/2303.01469",
+    "description": "Original course plot of the skip and output coefficients in Song et al. (2023), Appendix C, for epsilon = 0.002 and sigma_data = 0.5. The noise standard deviation spans [0.002, 80] on a logarithmic axis.",
+    "sha256": "b613953e245eb68bfd3a133808cbf8969e6ba52d3525345dc0ad36e286c3f07b"
+  },
+  "consistency-start.png": {
+    "source": "https://arxiv.org/abs/2303.01469",
+    "description": "Original course example of Algorithm 1. Initial Gaussian noise at T = 8, displayed in units of T.",
+    "sha256": "e9b3d3471f8454ecb378614c854a091ed1dc726f161215b0bcef732b27a40dbf"
+  },
+  "consistency-first.png": {
+    "source": "https://arxiv.org/abs/2303.01469",
+    "description": "Original course example of Algorithm 1. First PF-ODE endpoint at epsilon = 0.02 for a diagonal Gaussian centered on a synthetic digit 2.",
+    "sha256": "bb0da2aa0e8724ea0e494684d9aefd13efc4b321154e24099d61c37a0e750b5e"
+  },
+  "consistency-renoised.png": {
+    "source": "https://arxiv.org/abs/2303.01469",
+    "description": "Original course example of Algorithm 1. The first endpoint with fresh independent Gaussian noise added from epsilon = 0.02 to tau_1 = 0.76.",
+    "sha256": "d9094677a3ec1528fa2bb2d85ca81306e630da8bd9f978296be0b8b9d7415803"
+  },
+  "consistency-second.png": {
+    "source": "https://arxiv.org/abs/2303.01469",
+    "description": "Original course example of Algorithm 1. Second PF-ODE endpoint after applying the same Gaussian consistency map at tau_1 = 0.76.",
+    "sha256": "487bd00d0d05343bd68589373c41e8b598855d07df173d74de0a8c1c47f42c64"
+  },
+  "cfg-fox.jpg": {
+    "source": "https://github.com/nipunbatra/generative/blob/main/lectures/lecture4/figures/film/sd/guidance.jpg",
+    "description": "Nipun Batra, Diffusion models (2026), Stable Diffusion v1.5. Five DDIM samples at 50 steps with guidance scales 0, 1, 3, 7.5 and 15. Prompt: \"a red fox sitting in fresh snow, soft morning light, wildlife photograph\". Seed 1. Run metadata: https://github.com/nipunbatra/generative/blob/main/lectures/lecture4/figures/film/provenance.json",
+    "sha256": "b908755f4d71f3f81a7d2eb4c8d981d066862b5e3dffe1bd3c0b840277a0b34e"
+  },
+  "lcm-fox.jpg": {
+    "source": "https://github.com/nipunbatra/generative/blob/main/lectures/lecture4/figures/film/sd/lcm.jpg",
+    "description": "Nipun Batra, Diffusion models (2026), Stable Diffusion v1.5. The slide displays the first three frames of the original strip, generated with latent-consistency/lcm-lora-sdv1-5 at 1, 2 and 4 steps with guidance scale 1. The remaining 8-step and DDIM frames are omitted from the slide. Prompt: \"a red fox sitting in fresh snow, soft morning light, wildlife photograph\". Seed 1. Run metadata: https://github.com/nipunbatra/generative/blob/main/lectures/lecture4/figures/film/provenance.json",
+    "sha256": "1c64f12b19e7cec529cf30bc268836c7dcc6971c32a5f40692cac38ae6f50552"
   }
 }
