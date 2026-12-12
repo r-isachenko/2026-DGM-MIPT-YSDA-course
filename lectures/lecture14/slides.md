@@ -1098,7 +1098,7 @@ section: "Distribution Matching Distillation"
 </div>
 
 ---
-clicks: 3
+clicks: 4
 id: one-step-generator
 class: theorems interactive-slide
 ---
@@ -1109,73 +1109,97 @@ Given the same prompt and seed, must the student draw the same fox as the teache
 
 <div class="block" v-click="1">
 
-**Distribution Matching Distillation (DMD)** trains a one-step generator to match the data distribution across many seeds. We drop the prompt and write the initial VE noise as $\bx_T=T\bz$.
+Suppose the data contain just two equally likely images of the fox, facing left $(-1)$ or right $(+1)$.
 
 $$
-\bz\sim\cN(0,\bI),\qquad \hat{\bx}=\bG_{\btheta}(\bz)\sim\pt,\qquad \pt\approx\pd.
+\text{Noise from the seed}\quad z\sim\cN(0,1),\qquad
+\text{Teacher}\quad x^\star(z)=\operatorname{sign}(z),\qquad
+\text{Student}\quad G_\theta(z)\sim p_\theta.
 $$
 
 </div>
-<div class="block" v-click="2">
+<div class="columns" v-click="2">
+<div>
 
-Let $z\sim\cN(0,1)$. The data take values $-1$ and $+1$ with equal probability.
+**Paired MSE** compares images for the same seed.
 
 $$
-\underbrace{x^\star(z)=\operatorname{sign}(z)}_{\text{teacher}}
-\qquad\qquad
-\underbrace{G_1(z)=\operatorname{sign}(z),\quad G_2(z)=-\operatorname{sign}(z),\quad G_3(z)=1}_{\text{three choices for the student}}
+\bbE_z\bigl[(G_\theta(z)-x^\star(z))^2\bigr]
 $$
 
-Compare **reverse KL** $\KL(\pt\|\pd)$ with the **paired MSE** $\bbE_z[(G(z)-x^\star(z))^2]$.
+</div>
+<div>
 
+**KL divergence** compares image probabilities.
+
+$$
+\text{Forward}\;\KL(\pd\|p_\theta)
+\qquad
+\text{Reverse}\;\KL(p_\theta\|\pd)
+$$
+
+</div>
 </div>
 <div v-click="3">
 
 <DmdPairing :active="$clicks >= 3" />
 
 </div>
+<div class="takeaway" v-click="4">
+
+At a 50/50 split, **both KLs are zero** even if the fox faces the other way for every $z\ne0$.
+
+**Distribution Matching Distillation (DMD)** aims for $\pt\approx\pd$, where $\hat{\bx}=\bG_{\btheta}(\bz)\sim\pt$ and $\bz\sim\cN(0,\bI)$.
+
+</div>
 
 <div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin et al., One-step Diffusion with Distribution Matching Distillation, 2023, Section 3.</a></div>
 
-<!-- The fox images were separate LCM runs. The question here is whether the student must reproduce the teacher's choice for each seed. The two sign maps disagree almost surely, yet both assign probability 1/2 to each output. Always returning +1 misses one mode but has lower paired MSE than flipping signs. These are clean discrete distributions, so reverse KL is the sum over the two possible outcomes. -->
+<!-- The previous fox pictures were separate LCM runs. Now keep the prompt fixed and imagine just two possible images. Each seed determines a noise draw. Start with flipped signs and follow the two arrows from the same input. Switch to same signs to see which metric changes. Both KLs are zero for either pairing. Select Always +1 to see the two directions disagree when the left-facing fox disappears. For the general one-step generator we suppress the prompt and write the initial VE noise as T times a standard Gaussian vector. DMD chooses reverse KL. We will compare the gradients to see why. -->
 
 ---
-clicks: 3
+clicks: 4
 id: dmd-noisy-reverse-kl
 class: theorems
 ---
 
 # Reverse KL at a positive noise level
 
-Reverse KL averages over the generator's own samples. What if the two supports are disjoint?
+**DMD minimizes reverse KL** to match the student's output distribution $\pt$ to the data distribution $\pd$.
 
 <div class="block" v-click="1">
 
-## Two point masses
+## Disjoint supports
 
-Return to the example where every data point equals $a$. If $G_\theta(z)=\theta\ne a$, the data assign zero probability to the generator's only output. The reverse KL is infinite.
-
-Adding Gaussian noise of standard deviation $t>0$ gives two overlapping densities.
-
-$$
-p_t=\cN(a,t^2),\qquad q_{\theta,t}=\cN(\theta,t^2),\qquad
-\KL(q_{\theta,t}\|p_t)=\frac{(\theta-a)^2}{2t^2}.
-$$
+The data assign zero probability to the student's entire support, so $\KL(\pt\|\pd)=+\infty$.
 
 </div>
 <div class="block" v-click="2">
 
-## Apply the same VE noise model to both distributions
+## Add Gaussian noise at the same level $t>0$
 
-For $\bx_0\sim\pd$ and $\hat{\bx}=\bG_{\btheta}(\bz)$, add independent Gaussian noise to each clean sample.
+Draw $\bx_0\sim\pd$, $\bz\sim\cN(0,\bI)$ and fresh noise vectors $\bepsilon',\bepsilon\sim\cN(0,\bI)$ independently.
 
 $$
 \bx_t^{\text{real}}=\bx_0+t\,\bepsilon'\sim p_t,
 \qquad
-\bx_t=\bG_{\btheta}(\bz)+t\,\bepsilon\sim q_{\btheta,t},
-\qquad
-\bepsilon',\bepsilon\sim\cN(0,\bI).
+\bx_t=\bG_{\btheta}(\bz)+t\,\bepsilon\sim q_{\btheta,t}.
 $$
+
+</div>
+<div class="block" v-click="3">
+
+## Both noisy distributions have full support
+
+Each clean sample contributes a Gaussian density that is smooth and positive at every point $\bu$.
+
+$$
+p_t(\bu)=\bbE_{\bx_0\sim\pd}\bigl[\cN(\bu\mid\bx_0,t^2\bI)\bigr]>0,
+\qquad
+q_{\btheta,t}(\bu)=\bbE_{\bz}\bigl[\cN(\bu\mid\bG_{\btheta}(\bz),t^2\bI)\bigr]>0.
+$$
+
+Both scores exist everywhere. For clean samples with finite second moments, reverse KL is finite.
 
 $$
 D_t(\btheta)=\KL(q_{\btheta,t}\|p_t)
@@ -1183,18 +1207,18 @@ D_t(\btheta)=\KL(q_{\btheta,t}\|p_t)
 $$
 
 </div>
-<div class="takeaway" v-click="3">
+<div class="takeaway" v-click="4">
 
-In general, we can sample $\bx_t$ but cannot evaluate either density. Can we get the **gradient** of $D_t$?
+Can we estimate the **gradient** of $D_t$ from student samples without evaluating either density?
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin et al., One-step Diffusion with Distribution Matching Distillation, 2023, Section 3.2, Fig. 4.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1701.07875">Arjovsky et al., Wasserstein GAN, 2017, Section 2.</a> · <a href="https://arxiv.org/abs/2311.18828">Yin et al., One-step Diffusion with Distribution Matching Distillation, 2023, Section 3.2, Fig. 4.</a></div>
 
-<!-- In the scalar example the two squared terms in the log ratio are (x−a)² and (x−θ)². Their expectations under q differ by (θ−a)². The real branch defines the target distribution, so the matching update needs only the teacher's score estimate and generated samples. This fresh noise is used during training. In multistep consistency sampling it prepared the input to the next student call. -->
+<!-- The clean reverse KL stays infinite as long as the supports remain disjoint. Convolving with a nondegenerate Gaussian gives smooth positive densities and well-defined input scores. Full support alone does not guarantee finite KL. To see why finite second moments suffice, draw the two clean samples independently. By joint convexity, the KL between the mixtures is at most the average KL between the two Gaussian kernels. This upper bound is the expected squared distance between the clean samples divided by 2t². Evaluating a mixture density can still be intractable, which motivates working with its score. -->
 
 ---
-clicks: 3
+clicks: 4
 id: kl-gradient-via-score-difference
 class: theorems
 ---
@@ -1203,14 +1227,28 @@ class: theorems
 
 $$
 D_t(\btheta)=\bbE_{\bz,\bepsilon}\bigl[\log q_{\btheta,t}(\bx_t)-\log p_t(\bx_t)\bigr],
-\qquad \bx_t=\bG_{\btheta}(\bz)+t\,\bepsilon.
+\qquad \bx_t(\btheta)=\bG_{\btheta}(\bz)+t\,\bepsilon.
 $$
 
-With $\bz,\bepsilon$ fixed, $\btheta$ enters through both the density $q_{\btheta,t}$ and the point $\bx_t$. Assume $\bG_{\btheta}$ is differentiable and we can differentiate under the integral.
+Fix $\bz,\bepsilon$. Assume $\bG_{\btheta}$ is differentiable and we can differentiate under the integral.
 
 <div class="block" v-click="1">
 
-## Differentiate the density at a fixed point
+## Total derivative of the student log density
+
+$$
+\nabla_{\btheta}\bigl[\log q_{\btheta,t}(\bx_t(\btheta))\bigr]
+=\underbrace{\left.\nabla_{\btheta}\log q_{\btheta,t}(\bu)\right|_{\bu=\bx_t}}_{\text{density changes at fixed }\bu}
++\underbrace{\bJ^\top\nabla_{\bx_t}\log q_{\btheta,t}(\bx_t)}_{\text{input }\bx_t\text{ changes}},
+\qquad \bJ=\frac{\partial\bx_t}{\partial\btheta}
+=\frac{\partial\bG_{\btheta}(\bz)}{\partial\btheta}.
+$$
+
+</div>
+<div class="columns">
+<div v-click="2">
+
+## The first term averages to zero
 
 $$
 \bbE_{\bu\sim q_{\btheta,t}}\bigl[\nabla_{\btheta}\log q_{\btheta,t}(\bu)\bigr]
@@ -1219,34 +1257,97 @@ $$
 $$
 
 </div>
-<div class="block" v-click="2">
+<div v-click="3">
 
-## Differentiate through the generated point
+## $\log p_t(\bx_t)$ depends on $\btheta$ only through $\bx_t$
 
 $$
-\nabla_{\btheta}D_t
-=\bbE_{\bz,\bepsilon}\!\Bigl[
-\bJ^\top\bigl(
-\underbrace{\nabla_{\bx_t}\log q_{\btheta,t}(\bx_t)}_{\bs_{\text{fake}}(\bx_t,t)}
--\underbrace{\nabla_{\bx_t}\log p_t(\bx_t)}_{\bs_{\text{real}}(\bx_t,t)}
-\bigr)\Bigr],
-\qquad \bJ=\frac{\partial\bG_{\btheta}(\bz)}{\partial\btheta}.
+\nabla_{\bx_t}\log\frac{q_{\btheta,t}(\bx_t)}{p_t(\bx_t)}
+=\underbrace{\nabla_{\bx_t}\log q_{\btheta,t}(\bx_t)}_{\bs_{\text{fake}}(\bx_t,t)}
+-\underbrace{\nabla_{\bx_t}\log p_t(\bx_t)}_{\bs_{\text{real}}(\bx_t,t)}.
 $$
-
-For descent, backpropagate $\bs_{\text{real}}-\bs_{\text{fake}}$ evaluated at the **same noisy student output** $\bx_t$.
-
-This difference points toward higher $p_t/q_{\btheta,t}$ and vanishes when the two distributions match.
 
 </div>
-<div class="takeaway" v-click="3">
+</div>
+<div class="takeaway" v-click="4">
 
-For $G_\theta(z)=\theta$, the score difference is $\displaystyle -\frac{x_t-a}{t^2}+\frac{x_t-\theta}{t^2}=\frac{a-\theta}{t^2}$. The update moves $\theta$ toward $a$.
+$$
+\nabla_{\btheta}D_t(\btheta)
+=\bbE_{\bz,\bepsilon}\Bigl[\bJ^\top\bigl(\bs_{\text{fake}}(\bx_t,t)-\bs_{\text{real}}(\bx_t,t)\bigr)\Bigr].
+$$
+
+We can estimate this gradient **without evaluating either density**. For gradient descent, evaluate both scores at the same noisy student output $\bx_t$ and backpropagate $\bs_{\text{real}}-\bs_{\text{fake}}$ through $\bG_{\btheta}$.
 
 </div>
 
 <div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin et al., One-step Diffusion with Distribution Matching Distillation, 2023, Section 3.2, Appendix F.</a></div>
 
 <!-- Reparametrization fixes the noise draws. The partial derivative of log q at fixed u vanishes only in expectation. The other term uses the chain rule with J = d x_t / d theta for VE. For x_t = alpha(t) G_theta(z) + sigma(t) epsilon, multiply J by alpha(t). The real score minus the fake score is the spatial gradient of log(p_t / q_theta,t). It vanishes when the two laws match, even where the teacher score is large. -->
+
+---
+clicks: 3
+id: dmd-forward-and-reverse-kl
+class: theorems
+---
+
+# Choosing the KL direction in DMD
+
+$$
+\nabla_{\btheta}D_t(\btheta)
+=\bbE_{\bz,\bepsilon}\Bigl[\bJ^\top\bigl(\bs_{\text{fake}}(\bx_t,t)-\bs_{\text{real}}(\bx_t,t)\bigr)\Bigr].
+$$
+
+For **reverse KL**, changing $\btheta$ moves the noisy student output $\bx_t=\bG_{\btheta}(\bz)+t\,\bepsilon$. We can backpropagate the score difference through $\bG_{\btheta}$. Can we do the same for **forward KL**?
+
+<div class="block" v-click="1">
+
+**Forward KL** averages over noisy data. The image $\bu\sim p_t$ stays fixed as $\btheta$ changes.
+
+$$
+\begin{aligned}
+\KL(p_t\|q_{\btheta,t})
+&=\bbE_{\bu\sim p_t}\bigl[\log p_t(\bu)-\log q_{\btheta,t}(\bu)\bigr],\\
+\nabla_{\btheta}\KL(p_t\|q_{\btheta,t})
+&=-\bbE_{\bu\sim p_t}\bigl[\nabla_{\btheta}\log q_{\btheta,t}(\bu)\bigr].
+\end{aligned}
+$$
+
+The generator can sample from $q_{\btheta,t}$. It gives us no direct way to evaluate $\log q_{\btheta,t}(\bu)$ for backpropagation.
+
+</div>
+<div class="columns" v-click="2">
+<div>
+
+## Score matching estimates the input gradient
+
+$$
+\bs_{\text{fake}}(\bu,t)=\nabla_{\bu}\log q_{\btheta,t}(\bu)
+$$
+
+Vary the **image** $\bu$ and hold the weights fixed.
+
+</div>
+<div>
+
+## Forward KL needs the parameter gradient
+
+$$
+\nabla_{\btheta}\log q_{\btheta,t}(\bu)
+$$
+
+Vary the **weights** $\btheta$ and hold the image fixed.
+
+</div>
+</div>
+<div class="takeaway" v-click="3">
+
+DMD uses **reverse KL** because we can estimate both input scores at the same student sample $\bx_t$. The teacher estimates $\bs_{\text{real}}$. We can learn $\bs_{\text{fake}}$ from the current generator's samples.
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin et al., One-step Diffusion with Distribution Matching Distillation, 2023, Section 3.2, Appendix F.</a></div>
+
+<!-- Start with the gradient we just derived. For a fixed draw of z and epsilon, changing the generator weights moves the noisy student image. The two input scores tell us how the log density ratio changes along that path. Now switch to a noisy data image. Its value is independent of the student weights, so only the explicit parameter derivative remains. This is the term that averaged to zero under the student distribution. That cancellation need not hold under the data distribution. Even with data, the implicit generator does not give direct access to its log density gradient at a fixed image. The comparison concerns the distribution matching update. The frozen teacher gives us one of the two scores. The other changes with the generator. -->
 
 ---
 clicks: 3

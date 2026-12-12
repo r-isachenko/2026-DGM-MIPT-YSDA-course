@@ -46,8 +46,10 @@ in `public/figs/sources.json`. Resources and fonts must work without network acc
   actually saw and show the change of form. Describe each step using terms
   already defined for the audience. In a plan, name what will be chosen,
   constructed or derived. Use the same step names in the derivation and
-  introduce each specific choice or result at its step. Choose examples
-  students can follow with the tools introduced so far. When proposing or
+  introduce each specific choice or result at its step. Use examples
+  sparingly and choose ones students can follow with the tools introduced
+  so far. Once an example makes the point, return to the general argument.
+  Revisit it when it clarifies a new step. When proposing or
   reviewing a new slide, identify what leads into it, the step it contributes
   and what follows. Check the neighbors across Outline transitions too.
   When moving a topic earlier, rewrite its formulas, algorithm steps and

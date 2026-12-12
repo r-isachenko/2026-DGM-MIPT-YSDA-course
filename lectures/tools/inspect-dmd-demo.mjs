@@ -27,9 +27,9 @@ await page.route('**/*', route => {
 const panel = page.locator('.slidev-layout:visible [data-demo="dmd-pairing"]')
 const button = name => panel.getByRole('button', { name, exact: true })
 const rows = [
-  ['Same signs', '−1', '+1', '50%', '0', '0'],
-  ['Flipped signs', '+1', '−1', '50%', '0', '4'],
-  ['Always +1', '+1', '+1', '100%', '0.693', '2'],
+  ['Same signs', '−1', '+1', '50%', '0', '0', '0'],
+  ['Flipped signs', '+1', '−1', '50%', '4', '0', '0'],
+  ['Always +1', '+1', '+1', '100%', '2', '∞', '0.693'],
 ]
 async function open(suffix = '') {
   await page.goto(`${base}/${slide}?clicks=${clicks}${suffix}`, { waitUntil: 'networkidle' })
@@ -37,17 +37,19 @@ async function open(suffix = '') {
 }
 async function capture(name) {
   const gap = await panel.evaluate(el => {
-    const source = el.closest('.slidev-layout').querySelector('.source')
-    return source.getBoundingClientRect().top - el.getBoundingClientRect().bottom
+    const layout = el.closest('.slidev-layout')
+    const source = layout.querySelector('.source').getBoundingClientRect()
+    const result = layout.querySelector('.takeaway').getBoundingClientRect()
+    return Math.min(source.top - result.bottom, result.top - el.getBoundingClientRect().bottom)
   })
-  assert.ok(gap >= 10, `${name} overlaps the source`)
+  assert.ok(gap >= 10, `${name} leaves too little room for the conclusion`)
   await page.mouse.move(1260, 15)
   await page.screenshot({ path: resolve(output, name + '.png') })
 }
 async function check(index) {
-  const [name, left, right, prob, kl, mse] = rows[index]
+  const [name, left, right, prob, mse, forward, reverse] = rows[index]
   assert.equal(await panel.locator('[aria-pressed=true]').innerText(), name)
-  assert.deepEqual(await panel.locator('.demo-stat strong').allTextContents(), [kl, mse])
+  assert.deepEqual(await panel.locator('.demo-stat strong').allTextContents(), [mse, forward, reverse])
   assert.equal(await panel.locator('.probabilities text').last().textContent(), prob)
   assert.ok((await panel.locator('svg').getAttribute('aria-label')).includes(`${left} and ${right}, respectively`))
   assert.equal(new URL(page.url()).searchParams.get('clicks'), String(clicks))
@@ -65,8 +67,13 @@ try {
   await capture('constant')
   await page.locator('.slidev-layout:visible h1').click()
   await page.keyboard.press('ArrowLeft')
-  await panel.locator('button').first().waitFor({ state: 'attached' })
+  await page.waitForURL(u => Number(u.searchParams.get('clicks')) === clicks - 1)
+  assert.equal(await panel.evaluate(el => el.inert), false)
+  await page.keyboard.press('ArrowLeft')
+  await page.waitForURL(u => Number(u.searchParams.get('clicks')) === clicks - 2)
   assert.equal(await panel.evaluate(el => el.inert), true)
+  await page.keyboard.press('ArrowRight')
+  await page.waitForURL(u => Number(u.searchParams.get('clicks')) === clicks - 1)
   await page.keyboard.press('ArrowRight')
   await check(2)
   await page.keyboard.press('ArrowRight')
@@ -92,6 +99,7 @@ try {
 
   await open('&print')
   assert.equal(await panel.locator('button').count(), 0)
+  assert.deepEqual((await panel.locator('th').allTextContents()).slice(-3), ['Paired MSE', 'Forward KL', 'Reverse KL'])
   const printed = await panel.locator('tbody tr').evaluateAll(trs =>
     trs.map(tr => [...tr.cells].map(cell => cell.innerText)))
   assert.deepEqual(printed, rows)
