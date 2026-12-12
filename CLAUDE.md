@@ -36,10 +36,12 @@ in `public/figs/sources.json`. Resources and fonts must work without network acc
 
 - **Build on what the audience already knows.** Introduce a method through
   the problem it solves. Return to that problem when the result answers it.
-  Give most slides a title that names the central concept or method, or
-  states the main result. Use a question occasionally, when students can
-  already pose it and the slide develops the answer. When an unfamiliar
-  model serves as an example, introduce it through a problem students know.
+  Title slides with the central concept, method or result. Reserve question
+  titles for rare cases where students can already pose the question and
+  answering it is the entire point of the slide. Put questions that motivate
+  a method or connect two slides in the body or speaker notes. When an
+  unfamiliar model serves as an example, introduce it through a problem
+  students know.
   When continuing a derivation, start from the equation in the form students
   actually saw and show the change of form. Describe each step using terms
   already defined for the audience. In a plan, name what will be chosen,
