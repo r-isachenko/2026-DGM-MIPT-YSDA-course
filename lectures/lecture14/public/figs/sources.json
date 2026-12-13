@@ -68,5 +68,33 @@
     "source": "https://github.com/nipunbatra/generative/blob/main/lectures/lecture4/figures/film/sd/lcm.jpg",
     "description": "Nipun Batra, Diffusion models (2026), Stable Diffusion v1.5. The slide displays the first three frames of the original strip, generated with latent-consistency/lcm-lora-sdv1-5 at 1, 2 and 4 steps with guidance scale 1. The remaining 8-step and DDIM frames are omitted from the slide. Prompt: \"a red fox sitting in fresh snow, soft morning light, wildlife photograph\". Seed 1. Run metadata: https://github.com/nipunbatra/generative/blob/main/lectures/lecture4/figures/film/provenance.json",
     "sha256": "1c64f12b19e7cec529cf30bc268836c7dcc6971c32a5f40692cac38ae6f50552"
+  },
+  "dmd-fig4.svg": {
+    "source": "https://arxiv.org/abs/2311.18828",
+    "description": "Yin et al., One-step Diffusion with Distribution Matching Distillation, arXiv:2311.18828v4, Figure 4. Original SVG comparing the scores before and after Gaussian diffusion.",
+    "assetUrl": "https://arxiv.org/html/2311.18828v4/intuition_figure.svg",
+    "license": "CC BY 4.0",
+    "sha256": "0d317b73427abf545779a6d3309790cc10d2b562173b9c7fa694b0946359046c"
+  },
+  "dmd-fig2.png": {
+    "source": "https://arxiv.org/abs/2311.18828",
+    "description": "Yin et al., One-step Diffusion with Distribution Matching Distillation, arXiv:2311.18828v4, Figure 2. DMD training diagram rendered from page 1 of images/overview.pdf in the source archive at 2328 pixels wide.",
+    "assetUrl": "https://arxiv.org/src/2311.18828v4",
+    "license": "CC BY 4.0",
+    "sha256": "3851bc88c7c0529431284249dd85a3fc42a62a7ee9e70cbeb243aeb15182ef34"
+  },
+  "dmd-fig3b.png": {
+    "source": "https://arxiv.org/abs/2311.18828",
+    "description": "Yin et al., One-step Diffusion with Distribution Matching Distillation, arXiv:2311.18828v4, Figure 3(b). Distribution matching alone misses the lower-left mode. Plot rendered from images/matching_sim_figure.pdf at 1008 dpi, crop (1778, 0, 868, 868) in pixels. Caption supplied on the slide.",
+    "assetUrl": "https://arxiv.org/src/2311.18828v4",
+    "license": "CC BY 4.0",
+    "sha256": "b6185a1e3645c589606d4cb413a7e1164ff405c4278d9f279ec156d3f22f5ef8"
+  },
+  "dmd-fig3c.png": {
+    "source": "https://arxiv.org/abs/2311.18828",
+    "description": "Yin et al., One-step Diffusion with Distribution Matching Distillation, arXiv:2311.18828v4, Figure 3(c). Adding paired regression recovers both modes in the same example. Plot rendered from images/matching_sim_figure.pdf at 1008 dpi, crop (2657, 0, 868, 868) in pixels. Caption supplied on the slide.",
+    "assetUrl": "https://arxiv.org/src/2311.18828v4",
+    "license": "CC BY 4.0",
+    "sha256": "b2d6f3f8eef691d3a4f904d1a29a2a3bf68ef38b1b263d19d6405c7d8777aa97"
   }
 }

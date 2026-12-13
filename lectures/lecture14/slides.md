@@ -87,7 +87,7 @@ Each factor $\pt(\bx_{t-1}^i|{\color{#8854c0}\bX_t})$ conditions on the entire n
 </div>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a></div>
 
 ---
 clicks: 0
@@ -135,7 +135,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin et al. Structured denoising diffusion models, 2021.</a> <a href="https://arxiv.org/abs/2406.07524">Sahoo et al. Simple and effective masked diffusion language models, 2024.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a> · <a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
 
 ---
 clicks: 0
@@ -174,7 +174,7 @@ Training estimates this expectation with one draw of $\bX_t$.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin et al. Structured denoising diffusion models, 2021, Appendix A.3.</a> <a href="https://arxiv.org/abs/2406.07524">Sahoo et al. Simple and effective masked diffusion language models, 2024.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a> · <a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
 
 ---
 clicks: 0
@@ -208,7 +208,7 @@ We generate token by token at $s=1$ and denoise the full sequence at $s=m$.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion, 2025, Algorithm 2.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models, 2025</a></div>
 
 ---
 clicks: 0
@@ -250,7 +250,7 @@ $\bX_0^{\pi_{<j}}$ contains the tokens revealed before step $j$ together with th
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024, Secs. 3.3–3.5.</a> <a href="https://arxiv.org/abs/2406.03736">Ou J. et al. Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data, 2024, Secs. 3.1–3.3.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a> · <a href="https://arxiv.org/abs/2406.03736">Ou J. et al. Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data, 2024</a></div>
 
 ---
 clicks: 0
@@ -295,7 +295,7 @@ A random choice gives each position probability $1/2$. **Low-confidence remaskin
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024, Sec. 4.</a> <a href="https://arxiv.org/abs/2502.09992">Nie S. et al. Large Language Diffusion Models, 2025, Sec. 2.4 and Appendix B.4, Table 9.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a> · <a href="https://arxiv.org/abs/2502.09992">Nie S. et al. Large Language Diffusion Models, 2025</a></div>
 
 ---
 clicks: 0
@@ -371,7 +371,7 @@ Can we learn to generate samples of comparable quality in **1–4 network calls*
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song et al., Score-Based Generative Modeling through SDEs, 2020.</a> <a href="https://arxiv.org/abs/2206.00927">Lu et al., DPM-Solver, 2022.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a> · <a href="https://arxiv.org/abs/2206.00927">Lu C. et al. DPM-Solver, 2022</a></div>
 
 ---
 clicks: 0
@@ -446,7 +446,7 @@ Can we learn the guided prediction in **one network call** while keeping control
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song et al., Score-Based Generative Modeling through SDEs, 2020.</a> · <a href="https://arxiv.org/abs/2207.12598">Ho and Salimans, Classifier-Free Diffusion Guidance, 2022.</a><br><a href="https://github.com/nipunbatra/generative/blob/main/lectures/lecture4/figures/film/sd/guidance.jpg">Batra, Diffusion models, 2026. Stable Diffusion v1.5, seed 1, 50 DDIM steps.</a> · <a href="https://arxiv.org/abs/2010.02502">Song et al., Denoising Diffusion Implicit Models, 2020.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a> · <a href="https://arxiv.org/abs/2207.12598">Ho J., Salimans T. Classifier-Free Diffusion Guidance, 2022</a><br><a href="https://github.com/nipunbatra/generative/blob/main/lectures/lecture4/figures/film/sd/guidance.jpg">Batra, Diffusion models, 2026. Stable Diffusion v1.5, seed 1, 50 DDIM steps.</a> · <a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2020</a></div>
 
 <!-- Euler needs one score per step. Since both branches use the same noise standard deviation, combining scores is equivalent to combining noise predictions and dividing by -sigma(t). The images illustrate the effect of guidance at a fixed step count. They were sampled with DDIM, which also needs one noise estimate per step. At gamma = 0 or 1 only one branch is needed. At gamma = 7.5 both predictions contribute. They may share a batch, so twice the evaluations need not mean twice the latency. The full prompt is “a red fox sitting in fresh snow, soft morning light, wildlife photograph”. Return to it when comparing latent consistency samples. -->
 
@@ -490,7 +490,7 @@ The student gives the guided prediction in **one call per step**. Can we also ta
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho et al., Denoising Diffusion Probabilistic Models, 2020.</a> · <a href="https://arxiv.org/abs/2210.03142">Meng et al., On Distillation of Guided Diffusion Models, 2023, Section 3.1.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a> · <a href="https://arxiv.org/abs/2210.03142">Meng C. et al. On Distillation of Guided Diffusion Models, 2023</a></div>
 
 <!-- Draw gamma uniformly over the desired range, independently of the training pair, time and noise. Consider two scales for the same noisy training example. Simply adding gamma as an input leaves the DDPM simple-loss target unchanged. Under squared error the population optimum is the conditional mean of the added noise given x_t, t and y, which is unchanged by conditioning on independent gamma. The distillation target combines two teacher predictions at that point. The student learns this combination in one call. No reverse trajectory is required. This is the first stage of Meng et al., expressed as a per-example squared loss in noise space. Their weighted clean-sample regression corresponds to a time-dependent weight in this parameterization. The course convention is gamma = 1 + w. Only the student is updated. -->
 
@@ -565,7 +565,7 @@ The student takes the same noise as input and returns a **finished sample** $\ha
 .shortcut-samplers :is(th, td):nth-child(3) { text-align: center; }
 </style>
 
-<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song et al., Consistency Models, 2023.</a> <a href="https://arxiv.org/abs/2311.18828">Yin et al., One-step Diffusion with Distribution Matching Distillation, 2023.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song Y. et al. Consistency Models, 2023</a> · <a href="https://arxiv.org/abs/2311.18828">Yin T. et al. One-step Diffusion with Distribution Matching Distillation, 2023</a></div>
 
 ---
 clicks: 0
@@ -619,7 +619,7 @@ $$
 Suppose all scalar data equal $a$. Adding Gaussian noise with standard deviation $t$ gives
 
 $$
-p_t(x)=\cN(x\mid a,t^2),\qquad
+p_t(x)=\cN(a,t^2),\qquad
 \frac{d}{dx}\log p_t(x)=-\frac{x-a}{t^2},\qquad t>0.
 $$
 
@@ -781,7 +781,7 @@ EDM chooses $c_{\text{skip}}$ to minimize $V(a)$. It sets $c_{\text{out}}=\sqrt{
 </div>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2206.00364">Karras et al., Elucidating the Design Space of Diffusion-Based Generative Models, 2022, Appendix B.6.</a> · <a href="https://arxiv.org/abs/2303.01469">Song et al., Consistency Models, 2023, Appendix C.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2206.00364">Karras T. et al. Elucidating the Design Space of Diffusion-Based Generative Models, 2022</a> · <a href="https://arxiv.org/abs/2303.01469">Song Y. et al. Consistency Models, 2023</a></div>
 
 <!-- In EDM, differentiating V(a) gives a = sigma_data² / (sigma_data² + t²). At this optimum the residual standard deviation is sigma_data t / sqrt(sigma_data² + t²). The consistency model targets the PF-ODE endpoint at epsilon. Song et al. adapt the EDM weights by shifting t in the denominator of the skip weight and in the numerator of the output weight. The denominator of the output weight still uses t. At high noise the factor (t - epsilon) / sqrt(t² + sigma_data²) tends to one. -->
 
@@ -834,7 +834,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song et al., Consistency Models, 2023, Eqs. (2)–(3).</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song Y. et al. Consistency Models, 2023</a></div>
 
 ---
 clicks: 2
@@ -881,7 +881,7 @@ The weight $\lambda(t')>0$ scales the distance $d$ (squared $\ell_2$, $\ell_1$, 
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song et al., Consistency Models, 2023, Eqs. (3), (6)–(7).</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song Y. et al. Consistency Models, 2023</a></div>
 
 <!-- The same loss also works with a Heun step, which averages the velocities at the starting point and the Euler estimate. -->
 
@@ -915,7 +915,7 @@ The VE-SDE and its PF-ODE share the same marginal $p_t$, so adding noise to $\bx
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song et al., Consistency Models, 2023, Section 4, Algorithm 2.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song Y. et al. Consistency Models, 2023</a></div>
 
 ---
 clicks: 3
@@ -1029,7 +1029,7 @@ $\hat{\bx}^{(2)}$
 }
 </style>
 
-<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song et al., Consistency Models, 2023, Algorithm 1.</a> · Toy example with a Gaussian model of the digit 2.</div>
+<div class="source"><a href="https://arxiv.org/abs/2303.01469">Song Y. et al. Consistency Models, 2023</a> · Toy example with a Gaussian model of the digit 2.</div>
 
 <!-- Stop at the first prediction for one-step sampling. For two calls, add independent noise and apply the same map at tau_1. The example uses the exact VE PF-ODE of a diagonal Gaussian. Each pixel keeps its standardized value along the trajectory. -->
 
@@ -1078,7 +1078,7 @@ $$
 .lcm-samples img { display: block; width: 294px; height: 294px; object-fit: cover; }
 </style>
 
-<div class="source"><a href="https://arxiv.org/abs/2112.10752">Rombach et al., Latent Diffusion, 2022.</a> · <a href="https://arxiv.org/abs/2310.04378">Luo et al., Latent Consistency Models, 2023.</a> · <a href="https://arxiv.org/abs/2311.05556">Luo et al., LCM-LoRA, 2023.</a><br><a href="https://github.com/nipunbatra/generative/blob/main/lectures/lecture4/figures/film/sd/lcm.jpg">Batra, Diffusion models, 2026. Stable Diffusion v1.5 with LCM-LoRA, seed 1.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2112.10752">Rombach R. et al. High-Resolution Image Synthesis with Latent Diffusion Models, 2022</a> · <a href="https://arxiv.org/abs/2310.04378">Luo S. et al. Latent Consistency Models, 2023</a> · <a href="https://arxiv.org/abs/2311.05556">Luo S. et al. LCM-LoRA, 2023</a><br><a href="https://github.com/nipunbatra/generative/blob/main/lectures/lecture4/figures/film/sd/lcm.jpg">Batra, Diffusion models, 2026. Stable Diffusion v1.5 with LCM-LoRA, seed 1.</a></div>
 
 <!-- The decoder runs once after the final latent prediction. Each column shows a separate sampling run from the same seed. The time grid and injected noise can change the pose. Use the eyes and fur to discuss what extra calls can recover in this example. The full prompt is “a red fox sitting in fresh snow, soft morning light, wildlife photograph”. The first three frames of the source strip use the same LCM-LoRA adapter and guidance scale 1. -->
 
@@ -1153,25 +1153,26 @@ At a 50/50 split, **both KLs are zero** even if the fox faces the other way for 
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin et al., One-step Diffusion with Distribution Matching Distillation, 2023, Section 3.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin T. et al. One-step Diffusion with Distribution Matching Distillation, 2023</a></div>
 
 <!-- The previous fox pictures were separate LCM runs. Now keep the prompt fixed and imagine just two possible images. Each seed determines a noise draw. Start with flipped signs and follow the two arrows from the same input. Switch to same signs to see which metric changes. Both KLs are zero for either pairing. Select Always +1 to see the two directions disagree when the left-facing fox disappears. For the general one-step generator we suppress the prompt and write the initial VE noise as T times a standard Gaussian vector. DMD chooses reverse KL. We will compare the gradients to see why. -->
 
 ---
-clicks: 4
+clicks: 5
 id: dmd-noisy-reverse-kl
 class: theorems
 ---
 
 # Reverse KL at a positive noise level
 
+<div class="takeaway">
+
 **DMD minimizes reverse KL** to match the student's output distribution $\pt$ to the data distribution $\pd$.
 
+</div>
 <div class="block" v-click="1">
 
-## Disjoint supports
-
-The data assign zero probability to the student's entire support, so $\KL(\pt\|\pd)=+\infty$.
+If the supports are **disjoint**, $\pd$ assigns zero probability to the student's support, so $\KL(\pt\|\pd)=+\infty$.
 
 </div>
 <div class="block" v-click="2">
@@ -1191,31 +1192,36 @@ $$
 
 ## Both noisy distributions have full support
 
-Each clean sample contributes a Gaussian density that is smooth and positive at every point $\bu$.
+At each $\bx$, we average smooth, strictly positive Gaussian densities centered at the clean samples.
 
 $$
-p_t(\bu)=\bbE_{\bx_0\sim\pd}\bigl[\cN(\bu\mid\bx_0,t^2\bI)\bigr]>0,
+p_t(\bx)=\bbE_{\bx_0\sim\pd}\bigl[\cN(\bx_0,t^2\bI)\bigr]>0,
 \qquad
-q_{\btheta,t}(\bu)=\bbE_{\bz}\bigl[\cN(\bu\mid\bG_{\btheta}(\bz),t^2\bI)\bigr]>0.
-$$
-
-Both scores exist everywhere. For clean samples with finite second moments, reverse KL is finite.
-
-$$
-D_t(\btheta)=\KL(q_{\btheta,t}\|p_t)
-=\bbE_{\bz,\bepsilon}\bigl[\log q_{\btheta,t}(\bx_t)-\log p_t(\bx_t)\bigr].
+q_{\btheta,t}(\bx)=\bbE_{\bz\sim\cN(0,\bI)}\bigl[\cN(\bG_{\btheta}(\bz),t^2\bI)\bigr]>0.
 $$
 
 </div>
-<div class="takeaway" v-click="4">
+<div class="block" v-click="4">
+
+If both clean distributions have finite second moments, the reverse KL at $t>0$ is finite.
+
+$$
+D_t(\btheta)=\KL(q_{\btheta,t}\|p_t)
+=\bbE_{\bz\sim\cN(0,\bI)}
+\bbE_{\bx_t\sim\cN(\bG_{\btheta}(\bz),t^2\bI)}
+\bigl[\log q_{\btheta,t}(\bx_t)-\log p_t(\bx_t)\bigr].
+$$
+
+</div>
+<div class="takeaway" v-click="5">
 
 Can we estimate the **gradient** of $D_t$ from student samples without evaluating either density?
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1701.07875">Arjovsky et al., Wasserstein GAN, 2017, Section 2.</a> · <a href="https://arxiv.org/abs/2311.18828">Yin et al., One-step Diffusion with Distribution Matching Distillation, 2023, Section 3.2, Fig. 4.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1701.07875">Arjovsky M., Chintala S., Bottou L. Wasserstein GAN, 2017</a> · <a href="https://arxiv.org/abs/2311.18828">Yin T. et al. One-step Diffusion with Distribution Matching Distillation, 2023</a></div>
 
-<!-- The clean reverse KL stays infinite as long as the supports remain disjoint. Convolving with a nondegenerate Gaussian gives smooth positive densities and well-defined input scores. Full support alone does not guarantee finite KL. To see why finite second moments suffice, draw the two clean samples independently. By joint convexity, the KL between the mixtures is at most the average KL between the two Gaussian kernels. This upper bound is the expected squared distance between the clean samples divided by 2t². Evaluating a mixture density can still be intractable, which motivates working with its score. -->
+<!-- The clean reverse KL stays infinite as long as the supports remain disjoint. Convolving with a nondegenerate Gaussian gives smooth positive densities everywhere. Full support alone does not guarantee finite KL. To see why finite second moments suffice, draw the two clean samples independently. By joint convexity, the KL between the mixtures is at most the average KL between the two Gaussian kernels. This upper bound is the expected squared distance between the clean samples divided by 2t². Evaluating either mixture density can still be intractable. Can we differentiate the objective directly? -->
 
 ---
 clicks: 4
@@ -1223,14 +1229,16 @@ id: kl-gradient-via-score-difference
 class: theorems
 ---
 
-# The score difference gives the KL gradient
+# Differentiating reverse KL through the generator
 
 $$
-D_t(\btheta)=\bbE_{\bz,\bepsilon}\bigl[\log q_{\btheta,t}(\bx_t)-\log p_t(\bx_t)\bigr],
-\qquad \bx_t(\btheta)=\bG_{\btheta}(\bz)+t\,\bepsilon.
+D_t(\btheta)=\bbE_{\bz\sim\cN(0,\bI)}
+\bbE_{\bx_t\sim\cN(\bG_{\btheta}(\bz),t^2\bI)}
+\bigl[\log q_{\btheta,t}(\bx_t)-\log p_t(\bx_t)\bigr],
+\qquad \bx_t(\btheta)=\bG_{\btheta}(\bz)+t\,\bepsilon,\quad \bepsilon\sim\cN(0,\bI).
 $$
 
-Fix $\bz,\bepsilon$. Assume $\bG_{\btheta}$ is differentiable and we can differentiate under the integral.
+Hold $\bz,\bepsilon$ fixed as $\btheta$ varies. Assume $\bG_{\btheta}$ is differentiable and we can differentiate under the integral.
 
 <div class="block" v-click="1">
 
@@ -1238,7 +1246,7 @@ Fix $\bz,\bepsilon$. Assume $\bG_{\btheta}$ is differentiable and we can differe
 
 $$
 \nabla_{\btheta}\bigl[\log q_{\btheta,t}(\bx_t(\btheta))\bigr]
-=\underbrace{\left.\nabla_{\btheta}\log q_{\btheta,t}(\bu)\right|_{\bu=\bx_t}}_{\text{density changes at fixed }\bu}
+=\underbrace{\left.\nabla_{\btheta}\log q_{\btheta,t}(\bx)\right|_{\bx=\bx_t}}_{\text{density changes at fixed }\bx}
 +\underbrace{\bJ^\top\nabla_{\bx_t}\log q_{\btheta,t}(\bx_t)}_{\text{input }\bx_t\text{ changes}},
 \qquad \bJ=\frac{\partial\bx_t}{\partial\btheta}
 =\frac{\partial\bG_{\btheta}(\bz)}{\partial\btheta}.
@@ -1251,8 +1259,8 @@ $$
 ## The first term averages to zero
 
 $$
-\bbE_{\bu\sim q_{\btheta,t}}\bigl[\nabla_{\btheta}\log q_{\btheta,t}(\bu)\bigr]
-=\int\nabla_{\btheta}q_{\btheta,t}(\bu)\,d\bu
+\bbE_{\bx\sim q_{\btheta,t}}\bigl[\nabla_{\btheta}\log q_{\btheta,t}(\bx)\bigr]
+=\int\nabla_{\btheta}q_{\btheta,t}(\bx)\,d\bx
 =\nabla_{\btheta}1=0.
 $$
 
@@ -1273,16 +1281,67 @@ $$
 
 $$
 \nabla_{\btheta}D_t(\btheta)
-=\bbE_{\bz,\bepsilon}\Bigl[\bJ^\top\bigl(\bs_{\text{fake}}(\bx_t,t)-\bs_{\text{real}}(\bx_t,t)\bigr)\Bigr].
+=\bbE_{\bz\sim\cN(0,\bI)}
+\bbE_{\bx_t\sim\cN(\bG_{\btheta}(\bz),t^2\bI)}
+\Bigl[\bJ^\top\bigl(\bs_{\text{fake}}(\bx_t,t)-\bs_{\text{real}}(\bx_t,t)\bigr)\Bigr].
 $$
 
 We can estimate this gradient **without evaluating either density**. For gradient descent, evaluate both scores at the same noisy student output $\bx_t$ and backpropagate $\bs_{\text{real}}-\bs_{\text{fake}}$ through $\bG_{\btheta}$.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin et al., One-step Diffusion with Distribution Matching Distillation, 2023, Section 3.2, Appendix F.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin T. et al. One-step Diffusion with Distribution Matching Distillation, 2023</a></div>
 
-<!-- Reparametrization fixes the noise draws. The partial derivative of log q at fixed u vanishes only in expectation. The other term uses the chain rule with J = d x_t / d theta for VE. For x_t = alpha(t) G_theta(z) + sigma(t) epsilon, multiply J by alpha(t). The real score minus the fake score is the spatial gradient of log(p_t / q_theta,t). It vanishes when the two laws match, even where the teacher score is large. -->
+<!-- Reparametrization fixes the noise draws. The partial derivative of log q at fixed x vanishes only in expectation. The other term uses the chain rule with J = d x_t / d theta for VE. For x_t = alpha(t) G_theta(z) + sigma(t) epsilon, multiply J by alpha(t). The real score minus the fake score is the spatial gradient of log(p_t / q_theta,t). It vanishes when the two laws match, even where the teacher score is large. -->
+
+---
+clicks: 2
+id: dmd-disjoint-supports
+class: theorems
+---
+
+# Gaussian noise makes both scores well defined
+
+$$
+\nabla_{\bx_t}\log\frac{q_{\btheta,t}(\bx_t)}{p_t(\bx_t)}
+=\underbrace{\nabla_{\bx_t}\log q_{\btheta,t}(\bx_t)}_{\color{red}\bs_{\text{fake}}(\bx_t,t)}
+-\underbrace{\nabla_{\bx_t}\log p_t(\bx_t)}_{\color{blue}\bs_{\text{real}}(\bx_t,t)}.
+$$
+
+<div class="columns balanced" style="grid-template-columns:1fr 2fr">
+<div>
+<div class="block" v-click="1">
+
+## (a) Disjoint supports
+
+At the red point we can evaluate the student score. The data density is zero there, so the data score is undefined.
+
+</div>
+<div class="block" v-click="2">
+
+## (b) After adding Gaussian noise
+
+Both scores exist at the same noisy student output $\bx_t$.
+
+For **gradient descent**, subtract the red arrow from the blue arrow.
+
+$$
+{\color{blue}\bs_{\text{real}}(\bx_t,t)}-{\color{red}\bs_{\text{fake}}(\bx_t,t)}.
+$$
+
+</div>
+</div>
+
+<img v-click="1" src="/figs/dmd-fig4.svg"
+  alt="At the red point only the student score exists before diffusion. After diffusion, a blue arrow points toward the data mode and a red arrow toward the student mode."
+  style="width:100%;height:auto"
+  :style="{ clipPath: $clicks === 1 ? 'polygon(0 0, 43% 0, 43% 75%, 50% 75%, 50% 100%, 0 100%)' : 'none' }" />
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin T. et al. One-step Diffusion with Distribution Matching Distillation, 2023</a> · Illustration by Yin et al. (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</div>
+
+<!-- The arrows represent input gradients. At the red point in panel (a), the data log density is undefined. After smoothing, the blue arrow is the data score and the red arrow is the student score. For the KL gradient we take red minus blue. For descent we reverse the sign and multiply by the transposed generator Jacobian. Both scores are evaluated at a student sample. Could we do the same for forward KL? -->
 
 ---
 clicks: 3
@@ -1294,25 +1353,27 @@ class: theorems
 
 $$
 \nabla_{\btheta}D_t(\btheta)
-=\bbE_{\bz,\bepsilon}\Bigl[\bJ^\top\bigl(\bs_{\text{fake}}(\bx_t,t)-\bs_{\text{real}}(\bx_t,t)\bigr)\Bigr].
+=\bbE_{\bz\sim\cN(0,\bI)}
+\bbE_{\bx_t\sim\cN(\bG_{\btheta}(\bz),t^2\bI)}
+\Bigl[\bJ^\top\bigl(\bs_{\text{fake}}(\bx_t,t)-\bs_{\text{real}}(\bx_t,t)\bigr)\Bigr].
 $$
 
 For **reverse KL**, changing $\btheta$ moves the noisy student output $\bx_t=\bG_{\btheta}(\bz)+t\,\bepsilon$. We can backpropagate the score difference through $\bG_{\btheta}$. Can we do the same for **forward KL**?
 
 <div class="block" v-click="1">
 
-**Forward KL** averages over noisy data. The image $\bu\sim p_t$ stays fixed as $\btheta$ changes.
+**Forward KL** averages over noisy data. The image $\bx\sim p_t$ stays fixed as $\btheta$ changes.
 
 $$
 \begin{aligned}
 \KL(p_t\|q_{\btheta,t})
-&=\bbE_{\bu\sim p_t}\bigl[\log p_t(\bu)-\log q_{\btheta,t}(\bu)\bigr],\\
+&=\bbE_{\bx\sim p_t}\bigl[\log p_t(\bx)-\log q_{\btheta,t}(\bx)\bigr],\\
 \nabla_{\btheta}\KL(p_t\|q_{\btheta,t})
-&=-\bbE_{\bu\sim p_t}\bigl[\nabla_{\btheta}\log q_{\btheta,t}(\bu)\bigr].
+&=-\bbE_{\bx\sim p_t}\bigl[\nabla_{\btheta}\log q_{\btheta,t}(\bx)\bigr].
 \end{aligned}
 $$
 
-The generator can sample from $q_{\btheta,t}$. It gives us no direct way to evaluate $\log q_{\btheta,t}(\bu)$ for backpropagation.
+The generator can sample from $q_{\btheta,t}$. It gives us no direct way to evaluate $\log q_{\btheta,t}(\bx)$ for backpropagation.
 
 </div>
 <div class="columns" v-click="2">
@@ -1321,10 +1382,10 @@ The generator can sample from $q_{\btheta,t}$. It gives us no direct way to eval
 ## Score matching estimates the input gradient
 
 $$
-\bs_{\text{fake}}(\bu,t)=\nabla_{\bu}\log q_{\btheta,t}(\bu)
+\bs_{\text{fake}}(\bx,t)=\nabla_{\bx}\log q_{\btheta,t}(\bx)
 $$
 
-Vary the **image** $\bu$ and hold the weights fixed.
+Vary the **image** $\bx$ and hold the weights fixed.
 
 </div>
 <div>
@@ -1332,7 +1393,7 @@ Vary the **image** $\bu$ and hold the weights fixed.
 ## Forward KL needs the parameter gradient
 
 $$
-\nabla_{\btheta}\log q_{\btheta,t}(\bu)
+\nabla_{\btheta}\log q_{\btheta,t}(\bx)
 $$
 
 Vary the **weights** $\btheta$ and hold the image fixed.
@@ -1345,39 +1406,82 @@ DMD uses **reverse KL** because we can estimate both input scores at the same st
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin et al., One-step Diffusion with Distribution Matching Distillation, 2023, Section 3.2, Appendix F.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin T. et al. One-step Diffusion with Distribution Matching Distillation, 2023</a></div>
 
 <!-- Start with the gradient we just derived. For a fixed draw of z and epsilon, changing the generator weights moves the noisy student image. The two input scores tell us how the log density ratio changes along that path. Now switch to a noisy data image. Its value is independent of the student weights, so only the explicit parameter derivative remains. This is the term that averaged to zero under the student distribution. That cancellation need not hold under the data distribution. Even with data, the implicit generator does not give direct access to its log density gradient at a fixed image. The comparison concerns the distribution matching update. The frozen teacher gives us one of the two scores. The other changes with the generator. -->
 
 ---
-clicks: 3
+clicks: 2
 id: two-score-networks
 class: theorems
 ---
 
 # Two score networks train a one-step generator
 
-Freeze the teacher $\bs_{\bphi}$. Train $\bs_{\bpsi}$ by **denoising score matching** on samples from the current generator.
+We derived the **reverse KL** gradient. To update $\bG_{\btheta}$, we need $\bs_{\text{real}}-\bs_{\text{fake}}$ at the same noisy student image $\bx_t$.
+
+When the student and data distributions match, the scores cancel. **How do we estimate them?**
 
 <div class="block" v-click="1">
 
+## Score of noisy data
+
+$p_t$ stays fixed. The **frozen teacher** $\bs_{\bphi}$ learned this score from real images.
+
 $$
-\bs_{\bphi}(\bx_t,t)\approx\bs_{\text{real}}(\bx_t,t),\qquad
-\bs_{\bpsi}(\bx_t,t)\approx\bs_{\text{fake}}(\bx_t,t)
-=\bbE\!\left[-\frac{\bepsilon}{t}\,\middle|\,\bx_t,t\right].
+\bs_{\bphi}(\bx_t,t)\approx\bs_{\text{real}}(\bx_t,t)
+=\nabla_{\bx_t}\log p_t(\bx_t).
 $$
 
 </div>
 <div class="block" v-click="2">
 
-## Training (distribution matching)
+## Score of noisy student outputs
 
-For fixed $w(t)>0$, approximate the gradient of $\cL_{\text{match}}=\bbE_t[w(t)D_t(\btheta)]$.
+$q_{\btheta,t}$ changes as $\bG_{\btheta}$ learns. Train $\bs_{\bpsi}$ on fresh generator samples by **denoising score matching**.
+
+$$
+\bs_{\bpsi}(\bx_t,t)\approx\bs_{\text{fake}}(\bx_t,t)
+=\nabla_{\bx_t}\log q_{\btheta,t}(\bx_t)
+=\bbE\!\left[-\frac{\bepsilon}{t}\,\middle|\,\bx_t,t\right].
+$$
+
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin T. et al. One-step Diffusion with Distribution Matching Distillation, 2023</a></div>
+
+<!-- Our goal is to match the data distribution in one generator call. We now know how to update the generator if we can estimate two scores. Why would the teacher alone be insufficient? Imagine that the student already matches a Gaussian target. Away from the mean, the data score still points toward the mean. The student score points exactly the same way, so their difference is zero.
+
+Evaluate both networks on the same noisy student image. The teacher supplies the data score estimate without a batch of real images. The second network tracks the changing generator. -->
+
+---
+clicks: 3
+id: dmd-training-sampling
+class: theorems
+---
+
+# Training and sampling with DMD
+
+Use the frozen teacher $\bs_{\bphi}$ and the learned score network $\bs_{\bpsi}$ to estimate the gradient of the **matching loss**
+
+$$
+\cL_{\text{match}}=\bbE_t[w(t)D_t(\btheta)],\qquad
+D_t(\btheta)=\KL(q_{\btheta,t}\|p_t),\qquad w(t)>0\text{ fixed}.
+$$
+
+<div class="block" v-click="1">
+
+## Training (distribution matching)
 
 1. Sample $\bz,\bepsilon$ independently from $\cN(0,\bI)$ and $t$ uniformly from a grid of positive noise levels.
 2. Compute $\hat{\bx}=\bG_{\btheta}(\bz)$ and $\bx_t=\hat{\bx}+t\,\bepsilon$. Save $\bx_t$ for the score update.
 3. Update $\btheta\leftarrow\btheta+\eta\,w(t)\,\bJ^\top\bigl[\bs_{\bphi}(\bx_t,t)-\bs_{\bpsi}(\bx_t,t)\bigr]$. Hold both score values fixed.
-4. Update $\bpsi$ by minimizing $\|\bs_{\bpsi}(\bx_t,t)+\bepsilon/t\|^2$ on the saved batch with the generator fixed.
+4. Update $\bpsi$ with one gradient step on $\|\bs_{\bpsi}(\bx_t,t)+\bepsilon/t\|^2$ using the saved batch. Hold $\btheta$ fixed.
+
+</div>
+<div v-click="2">
+
+**Continue training $\bs_{\bpsi}$ from its current weights** on fresh samples from the updated generator $\bG_{\btheta}$.
 
 </div>
 <div class="block" v-click="3">
@@ -1389,9 +1493,13 @@ For fixed $w(t)>0$, approximate the gradient of $\cL_{\text{match}}=\bbE_t[w(t)D
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin et al., One-step Diffusion with Distribution Matching Distillation, 2023, Section 3.2, Algorithms 1–2.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin T. et al. One-step Diffusion with Distribution Matching Distillation, 2023</a></div>
 
-<!-- For this VE example, use a fixed positive weight w(t) for each noise level and average the updates over a batch. The paper also normalizes the generator update per sample. Only the Jacobian of the generator is needed. Stop gradients through both score values for the generator update and through the saved generator outputs for the score update. The frozen teacher supplies the data score estimate without a batch of real images. The original DMD algorithm also uses an independent regression batch, introduced next. -->
+<!-- For the descent step, subtract the generator score from the data score and multiply by the transposed generator Jacobian. Hold the score values fixed during this step. For the score update, detach the saved generator outputs.
+
+In DMD, alternate one generator step with one score network step. The saved batch comes from the generator before its update. The next iteration uses fresh samples from the updated generator. Keep the weights of the score network across iterations so it can track the changing distribution. The teacher stays frozen throughout.
+
+In this VE example, average the updates over a batch with a fixed positive weight w(t) for each noise level. The paper also normalizes the generator update per sample. The original DMD algorithm uses an independent regression batch, introduced next. -->
 
 ---
 clicks: 3
@@ -1399,38 +1507,58 @@ id: dmd1-total-loss
 class: theorems
 ---
 
-# Paired regression stabilizes DMD training
+# Stabilizing the generator update in DMD
 
-Flipping the signs preserved the distribution but gave a paired MSE of $4$. Always returning $+1$ missed the $-1$ mode and gave a **smaller** paired MSE of $2$.
+In step 3, we use $\bs_{\bphi}-\bs_{\bpsi}$ at the student's noisy image $\bx_t$. **Is this enough to cover all modes?**
 
+<div class="columns" style="grid-template-columns: 1fr 496px; margin-top: 16px">
+<div>
 <div class="block" v-click="1">
 
-## Missing modes
+## Mode dropping
 
-In the DMD experiments, the generator sometimes missed modes when trained with estimated scores alone. Adding regression toward the teacher's output for each noise draw helped stabilize training.
+The data (blue) have two modes. Almost all student samples (red dots) cluster around the upper-right mode.
 
 </div>
-<div class="block" v-click="2">
+<div v-click="2">
 
-## Two outputs for the same noise draw
+## A second role for the teacher
+
+For selected seeds, the teacher supplies a **target image**. The gradient of the paired loss is independent of $\bs_{\bpsi}$.
 
 $$
 \begin{aligned}
 \text{Teacher}\quad &\bz \xrightarrow{\text{many ODE steps}} \bx^\star
-    &&\text{store the pair }(\bz,\bx^\star)\\
+    &&\text{store }(\bz,\bx^\star)\\
 \text{Student}\quad &\bz \xrightarrow{\text{one network call}} \bG_{\btheta}(\bz)
-    &&\text{recompute during training}
+    &&\text{compare with }\bx^\star
 \end{aligned}
 $$
 
-For class-conditional CIFAR-10, DMD used 100,000 pairs from an 18-step Heun sampler.
+</div>
+</div>
+<div class="columns" style="gap: 16px; text-align: center">
+<div v-click="1">
 
+## Matching only
+
+<img src="/figs/dmd-fig3b.png" alt="Matching alone leaves the lower-left data mode almost empty of student samples." style="display:block;width:100%;height:auto" />
+
+</div>
+<div v-click="2">
+
+## With regression
+
+<img src="/figs/dmd-fig3c.png" alt="With paired regression, the student samples cluster around both data modes." style="display:block;width:100%;height:auto" />
+
+</div>
+</div>
 </div>
 <div class="block" v-click="3">
 
-## DMD objective in the VE example
+## Add paired regression to step 3
 
-Use fresh noise for matching. Compare images from the same seed with the perceptual distance LPIPS.
+Use fresh noise for matching. On stored pairs, measure the perceptual distance with LPIPS.
 
 $$
 \cL_{\text{DMD}}(\btheta)
@@ -1439,58 +1567,102 @@ $$
 \bigl[\operatorname{LPIPS}\bigl(\bG_{\btheta}(\bz),\bx^\star\bigr)\bigr]}_{\cL_{\text{reg}}}.
 $$
 
-Here $w(t)$ is fixed for each noise level. The original DMD update also uses a per-sample normalization.
+In this example, the student recovers both modes. **Can we stabilize training without costly pairs?**
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin et al., One-step Diffusion with Distribution Matching Distillation, 2023, Sections 3.2–3.3, Appendix B.1.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin T. et al. One-step Diffusion with Distribution Matching Distillation, 2023</a> · Plots by Yin et al., cropped (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</div>
 
-<!-- Reproducing the teacher's sign gives zero for both criteria. Flipping the signs keeps both modes and has squared error 4 on every input. The constant student gets one sign right and one wrong. This comparison illustrates how the objectives rank students. It does not predict the dynamics of neural network training. For images the regression term uses LPIPS and the matching term is shown in the simplified VE setting with fixed weights. Use the same class label for both members of a conditional pair. -->
+<!-- Step 3 uses both scores at the student's noisy image. The teacher has not had to generate a target for that seed. In Figure 3, both runs start from the same initialization. With the matching loss alone, the samples spread out near one mode but miss the other. The authors also observed a loss of diversity in images. In Figure 5b, many seeds produced similar gray cars. In the fox example this would correspond to almost every draw facing the same way.
+
+The teacher now has a second role. If it would draw a different car for a given seed, its image gives the student a direct target even when the learned score is inaccurate. The generator update includes the LPIPS gradient. The score update in step 4 and one-step sampling stay the same. Regression helped stabilize training in these experiments.
+
+For this VE example, keep w(t) fixed. The original implementation also normalizes the generator update per sample. Use the same class label for both members of a conditional pair. For class-conditional CIFAR-10, DMD used 100,000 pairs from an 18-step Heun sampler. That offline cost motivates asking whether the pairs are necessary. -->
 
 ---
-clicks: 5
+clicks: 2
+id: dmd-training-diagram
+class: theorems
+---
+
+# Two network updates in DMD
+
+<img src="/figs/dmd-fig2.png" alt="A one-step generator draws an eagle. Two denoisers process the same noisy eagle to estimate the matching gradient. Stored teacher images supply the regression targets." style="display:block;width:100%;height:auto" />
+
+<div class="columns" style="margin-top:16px">
+<div v-click="1">
+
+## One-step generator $\bG_{\btheta}$
+
+Matching (red) uses the score difference at $\bx_t$.<br>
+Regression (green) pairs images from the same $\bz$.
+
+</div>
+<div v-click="2">
+
+## Score network $\bs_{\bpsi}$
+
+The blue path trains $\bs_{\bpsi}$ to denoise student images. The teacher $\bs_{\bphi}$ stays frozen.
+
+</div>
+</div>
+
+<div class="source"><a href="https://arxiv.org/abs/2311.18828">Yin T. et al. One-step Diffusion with Distribution Matching Distillation, 2023</a> · Illustration by Yin et al. (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</div>
+
+<!-- Start with the generated eagle. The two images labeled real score and fake score show denoised predictions for the same noisy image. Their difference gives the score difference up to a noise-dependent factor. The matching and regression updates use separate batches. Only the green path requires stored teacher outputs. What happens if we remove it? -->
+
+---
+clicks: 3
 id: dmd2-improvements
 class: theorems
 ---
 
 # DMD2 trains without paired teacher outputs
 
-The authors changed one part of DMD at a time. Each experiment keeps the previous changes.
+Without paired regression, step 3 updates the generator using the difference between two score estimates.
 
-<table>
-<thead><tr><th>One-step generator on ImageNet 64 × 64</th><th>FID ↓</th></tr></thead>
-<tbody>
-<tr><td>Original DMD</td><td>2.62</td></tr>
-<tr v-click="1"><td>Remove paired regression.</td><td>3.48</td></tr>
-<tr v-click="2"><td>Update the score network for generated images five times per generator update.</td><td>2.61</td></tr>
-<tr v-click="3"><td>Add a GAN loss using real and generated images.</td><td>1.51</td></tr>
-</tbody>
-</table>
+$$
+\underbrace{\bs_{\bphi}(\bx_t,t)}_{\text{data score}}
+-
+\underbrace{\bs_{\bpsi}(\bx_t,t)}_{\text{student score}}
+$$
 
 <div class="block" v-click="1">
 
-Without regression, $\bs_{\bpsi}$ can lag behind the generator and distort its update.
+## The score network can fall behind the generator
+
+Suppose a generator update makes $q_{\btheta,t}=p_t$. The true scores cancel. If $\bs_{\bpsi}$ still describes the **previous** student distribution, the next update can push the student away from $p_t$.
 
 </div>
-<div v-click="3">
+<div class="block" v-click="2">
 
-The teacher only approximates the data score. The discriminator learns directly from real images.
+**DMD2 repeats step 4.** Hold $\bG_{\btheta}$ fixed and use a fresh batch of student images for each update of $\bs_{\bpsi}$.
+
+<table>
+<thead><tr><th>Paired regression</th><th>Score network updates per generator update</th><th>FID ↓ on ImageNet 64 × 64</th></tr></thead>
+<tbody>
+<tr><td>Yes (DMD)</td><td>1</td><td>2.62</td></tr>
+<tr><td>No</td><td>1</td><td>3.48</td></tr>
+<tr v-click="3"><td>No</td><td><strong>5</strong></td><td><strong>2.61</strong></td></tr>
+</tbody>
+</table>
 
 </div>
-<div class="takeaway" v-click="4">
+<div class="takeaway" v-click="3">
 
-DMD2 reached FID **1.51 in one call** and **1.28** after longer training. The EDM teacher with the SDE sampler reached FID **1.36 in 511 calls**.
-
-</div>
-<div v-click="5">
-
-For **four-step SDXL** sampling, the student receives its own re-noised outputs. DMD2 simulates these inputs during training.
+The extra training updates restored DMD's FID **without pairs**. Sampling still takes **one generator call**.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2405.14867">Yin et al., Improved Distribution Matching Distillation for Fast Image Synthesis, 2024, Sections 4.2–4.4, Tables 1–3.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2405.14867">Yin T. et al. Improved Distribution Matching Distillation for Fast Image Synthesis, 2024</a></div>
 
-<!-- The ablation uses class-conditional ImageNet at 64 × 64. Lower FID is better. Removing the regression term destabilized training as the learned score lagged behind the generator. Five score updates per generator update restored the baseline quality. The longer training run is separate from the ablation. Network evaluations measure model calls, not elapsed time. The SDXL experiment uses a different model and task. Return to the course question. In one step we can draw an image without ever evaluating its density. -->
+<!-- Remove the green path from the previous diagram. The frozen teacher still estimates the data score on the noisy student image. We no longer run its ODE sampler to produce a target for each seed.
+
+Point to the second term. Each generator update can change the distribution that this network has to learn. Even with an exact teacher, an outdated student score can give a nonzero difference at a perfect match. Which update in the diagram would you repeat? Give the blue path more steps before following the red path again.
+
+Use the first three rows of the ImageNet ablation in Table 3. Lower FID is better. Dropping regression alone raises FID from 2.62 to 3.48. What would you expect if we gave the score network five updates between generator updates? Reveal the last row. The FID of 2.61 is essentially the same as DMD's 2.62. This comparison isolates the effect of the update schedule. Five is the setting the authors tested here.
+
+At sampling time, we only need the generator. We can now draw a whole image in one call without ever evaluating its density. How did we get here from a table of probabilities for binary images? -->
 
 ---
 clicks: 0
@@ -1624,7 +1796,7 @@ Fit the map by maximum likelihood. To generate a point on one of the arcs, draw 
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1605.08803">Dinh L. et al. Density Estimation Using Real NVP, 2016.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1605.08803">Dinh L., Sohl-Dickstein J., Bengio S. Density Estimation Using Real NVP, 2016</a></div>
 
 ---
 clicks: 2
@@ -1661,7 +1833,7 @@ To generate a new example, start at the prior and use the decoder. The encoder w
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D. P. and Welling M. Auto-Encoding Variational Bayes, 2013.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D. P., Welling M. Auto-Encoding Variational Bayes, 2013</a></div>
 
 ---
 clicks: 2
@@ -1692,7 +1864,7 @@ For a new image, sample a grid from the prior, look up its code vectors, and dec
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1711.00937">van den Oord A. et al. Neural Discrete Representation Learning, 2017.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1711.00937">van den Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
 
 ---
 clicks: 2
@@ -1720,7 +1892,7 @@ A generator that draws only convincing sevens may achieve high **precision** and
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1406.2661">Goodfellow I. et al. Generative Adversarial Nets, 2014.</a> · <a href="https://arxiv.org/abs/1701.07875">Arjovsky M. et al. Wasserstein GAN, 2017.</a><br><a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi T. et al. Improved Precision and Recall Metric for Assessing Generative Models, 2019.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1406.2661">Goodfellow I. J. et al. Generative Adversarial Networks, 2014</a> · <a href="https://arxiv.org/abs/1701.07875">Arjovsky M., Chintala S., Bottou L. Wasserstein GAN, 2017</a><br><a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi T. et al. Improved Precision and Recall Metric for Assessing Generative Models, 2019</a></div>
 
 ---
 clicks: 2
@@ -1755,7 +1927,7 @@ To sample, read the figure **right to left**. Annealed Langevin dynamics combine
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1907.05600">Song Y. and Ermon S. Generative Modeling by Estimating Gradients of the Data Distribution, 2019.</a> · <a href="https://yang-song.net/blog/2021/score/">Figure from Song Y., score-model tutorial, 2021.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1907.05600">Song Y., Ermon S. Generative Modeling by Estimating Gradients of the Data Distribution, 2019</a><br>Image credit: <a href="https://yang-song.net/blog/2021/score/">Song Y. Generative Modeling by Estimating Gradients of the Data Distribution, blog post, 2021</a></div>
 
 ---
 clicks: 2
@@ -1790,7 +1962,7 @@ Rescaling the prediction by $-1/\sqrt{1-\bar\alpha_t}$ estimates the noisy-data 
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
 
 ---
 clicks: 2
@@ -1831,7 +2003,7 @@ At $\gamma=1$ we recover the conditional prediction. At $\gamma>1$ we amplify th
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2010.02502">Song J. et al. Denoising Diffusion Implicit Models, 2020.</a> · <a href="https://arxiv.org/abs/2207.12598">Ho J. and Salimans T. Classifier-Free Diffusion Guidance, 2022.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2020</a> · <a href="https://arxiv.org/abs/2207.12598">Ho J., Salimans T. Classifier-Free Diffusion Guidance, 2022</a></div>
 
 ---
 clicks: 1
@@ -1857,7 +2029,7 @@ Integrate the velocity to generate a sample. Track the divergence along the same
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018.</a> · <a href="https://arxiv.org/abs/1810.01367">Grathwohl W. et al. FFJORD, 2018.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018</a> · <a href="https://arxiv.org/abs/1810.01367">Grathwohl W. et al. FFJORD: Free-form Continuous Dynamics for Scalable Reversible Generative Models, 2018</a></div>
 
 ---
 clicks: 1
@@ -1902,7 +2074,7 @@ With the exact score and the same terminal distribution $p_T$, both give the sam
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 <!-- The SDE uses the forward drift f(x,t), scalar diffusion coefficient g(t) and a reverse-time Wiener process. The sign convention is dt < 0 for both backward solves. In the figure, data are on the left at time zero. -->
 
@@ -1939,7 +2111,7 @@ The target is available without an ODE solve during training. To generate, draw 
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y. et al. Flow Matching for Generative Modeling, 2022.</a> · <a href="https://arxiv.org/abs/2209.03003">Liu X. et al. Flow Straight and Fast, 2022.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y. et al. Flow Matching for Generative Modeling, 2022</a> · <a href="https://arxiv.org/abs/2209.03003">Liu X., Gong C., Liu Q. Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow, 2022</a></div>
 
 ---
 clicks: 2
@@ -1966,7 +2138,7 @@ Start fully masked. Predict at every masked position, reveal some tokens, then p
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021.</a> · <a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a> · <a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
 
 ---
 clicks: 1
@@ -1987,7 +2159,7 @@ These choices can work together. In **VQ-VAE**, an autoregressive model draws th
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1711.00937">VQ-VAE example from van den Oord A. et al. Neural Discrete Representation Learning, 2017.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1711.00937">van den Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
 
 ---
 clicks: 2
@@ -2010,7 +2182,7 @@ We began with $2^{784}$ possible images. A generative model can represent such a
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models, 2025.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models, 2025</a></div>
 
 ---
 clicks: 0
@@ -2023,5 +2195,5 @@ class: summary
 - **Guidance distillation** trains a student to predict the teacher's guided noise estimate in one call. This reduces the cost per step while keeping the same number of steps.
 - **Consistency models** predict the same endpoint $\bx_\epsilon$ along a PF-ODE trajectory, so $df_{\btheta}/dt=0$ and $f_{\btheta}(\bx_\epsilon,\epsilon)=\bx_\epsilon$. Distillation matches predictions at two points on the teacher's trajectory.
 - **Latent consistency models** predict the endpoint in latent space. After one or a few student calls, the decoder maps the final code to an image.
-- **Distribution Matching Distillation** evaluates the frozen teacher and a learned score network on the same noisy student output. Their score difference guides the generator. DMD also uses paired teacher outputs. **DMD2** drops the pairs.
+- **Distribution Matching Distillation** evaluates the frozen teacher and a learned score network on the same noisy student output. Their score difference guides the generator. **DMD2** drops paired regression and updates the score network more often to track the changing generator.
 - A model can represent a high-dimensional distribution by learning how to draw a sample. Block diffusion generates blocks in order and denoises the tokens within each block.
