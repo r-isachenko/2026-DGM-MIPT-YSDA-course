@@ -92,7 +92,7 @@ Recap keeps the global-error/NFE comparison needed by the solver discussion.
 Euler and Heun's displayed global orders assume a smooth field on a fixed interval.
 -->
 
-<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018</a><br><a href="https://fncbook.com/rk/">Driscoll T. A., Braun R. J. Fundamentals of Numerical Computation: Runge–Kutta methods</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018</a><br><a href="https://fncbook.com/">Driscoll T. A., Braun R. J. Fundamentals of Numerical Computation, 2017</a></div>
 
 ---
 clicks: 0
@@ -233,7 +233,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018</a><br><a href="https://arxiv.org/abs/1810.01367">Grathwohl W. et al. FFJORD: Free-form Continuous Dynamics for Scalable Reversible Generative Models, 2018</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018</a> · <a href="https://arxiv.org/abs/1810.01367">Grathwohl W. et al. FFJORD: Free-form Continuous Dynamics for Scalable Reversible Generative Models, 2018</a></div>
 
 ---
 clicks: 0
@@ -355,7 +355,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2506.02070">Holderrieth P., Erives E. An Introduction to Flow Matching and Diffusion Models, 2025, §3.3</a><br><a href="https://www.stats.ox.ac.uk/~teh/research/compstats/WelTeh2011a.pdf">Welling M. Bayesian Learning via Stochastic Gradient Langevin Dynamics, 2011</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2506.02070">Holderrieth P., Erives E. An Introduction to Flow Matching and Diffusion Models, 2025</a><br><a href="https://www.stats.ox.ac.uk/~teh/research/compstats/WelTeh2011a.pdf">Welling M., Teh Y. W. Bayesian Learning via Stochastic Gradient Langevin Dynamics, 2011</a></div>
 
 ---
 clicks: 0
@@ -457,7 +457,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 2
@@ -502,7 +502,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 3
@@ -551,7 +551,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 1
@@ -591,7 +591,7 @@ Variance is preserved as long as $\bx(0)$ has unit variance.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 4
@@ -674,7 +674,7 @@ $$
 </div>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1907.05600">Song &amp; Ermon, Generative Modeling by Estimating Gradients of the Data Distribution, 2019</a> · <a href="https://arxiv.org/abs/2006.11239">Ho et al., Denoising Diffusion Probabilistic Models, 2020</a><br><a href="https://arxiv.org/abs/2011.13456">Song et al., Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1907.05600">Song Y., Ermon S. Generative Modeling by Estimating Gradients of the Data Distribution, 2019</a> · <a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a><br><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 0
@@ -746,7 +746,7 @@ From the same $p_0$, this ODE gives the **same density $p_t$ at every time $t$**
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen et al., Neural Ordinary Differential Equations, 2018</a> · <a href="https://arxiv.org/abs/2011.13456">Song et al., Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018</a> · <a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 1
@@ -775,7 +775,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 3
@@ -813,7 +813,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 2
@@ -862,7 +862,7 @@ Starting from the same $p_0$, the ODE and SDE have the same density $p_t$ at eve
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 2
@@ -908,7 +908,7 @@ The white curves show the smooth ODE trajectories. The colored curves show SDE t
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 0
@@ -922,7 +922,7 @@ Both dynamics have density $p_t(x)=\tfrac12\cN(x\mid-a,v_t)+\tfrac12\cN(x\mid a,
 
 <ProbabilityPathDemo />
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 <!--
 After the PF-ODE theorem and proof, compare paths and densities. Reveal the distinction through time and fresh-noise controls; this prepares the deterministic-sampling discussion. The 1D toy starts from an equal mixture N(-1.8,0.25), N(1.8,0.25), with forward variance rate 2. Quantile transport is the exact 1D PF-ODE flow. Curves join sampled time points, not smooth Brownian paths. Histogram errors are finite-sample effects. No network is trained. The print state uses t=4/3.
@@ -973,7 +973,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song et al., Score-Based Generative Modeling through SDEs, 2020</a> · <a href="https://arxiv.org/abs/1806.07366">Chen et al., Neural Ordinary Differential Equations, 2018</a><br><a href="https://arxiv.org/abs/2206.00364">Karras et al., Elucidating the Design Space of Diffusion-Based Generative Models, 2022</a> · <a href="https://arxiv.org/abs/2206.00927">Lu et al., DPM-Solver, 2022</a> · <a href="https://arxiv.org/abs/2211.01095">Lu et al., DPM-Solver++, 2022</a> · <a href="https://arxiv.org/abs/2302.04867">Zhao et al., UniPC, 2023</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a> · <a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018</a><br><a href="https://arxiv.org/abs/2206.00364">Karras T. et al. Elucidating the Design Space of Diffusion-Based Generative Models, 2022</a> · <a href="https://arxiv.org/abs/2206.00927">Lu C. et al. DPM-Solver, 2022</a> · <a href="https://arxiv.org/abs/2211.01095">Lu C. et al. DPM-Solver++, 2022</a> · <a href="https://arxiv.org/abs/2302.04867">Zhao W. et al. UniPC, 2023</a></div>
 
 ---
 clicks: 0
@@ -1046,7 +1046,7 @@ For $d\bx=\bff(\bx,t)\,dt+g(t)\,d\bw$, what are the **drift** and **diffusion** 
 
 </div>
 
-<div class="source"><a href="https://chihaozhang.com/teaching/SP2022spring/notes/lec11.pdf">Zhang, Brownian Motion and Brownian Bridge, 2022</a> · <a href="https://doi.org/10.1016/0304-4149(82)90051-5">Anderson, Reverse-time diffusion equation models, 1982</a></div>
+<div class="source"><a href="https://chihaozhang.com/teaching/SP2022spring/notes/lec11.pdf">Zhang C. Brownian Motion and Brownian Bridge, 2022</a> · <a href="https://doi.org/10.1016/0304-4149(82)90051-5">Anderson B. D. O. Reverse-time diffusion equation models, 1982</a></div>
 
 ---
 clicks: 2
@@ -1114,7 +1114,7 @@ Convert the reversed probability flow ODE back to an SDE.
 
 </div>
 
-<div class="source"><a href="https://doi.org/10.1016/0304-4149(82)90051-5">Anderson B. D. O. Reverse-time diffusion equation models, 1982</a><br><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://doi.org/10.1016/0304-4149(82)90051-5">Anderson B. D. O. Reverse-time diffusion equation models, 1982</a> · <a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 3
@@ -1173,7 +1173,7 @@ $$
 
 </ol>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 4
@@ -1246,7 +1246,7 @@ Starting at $x_1=1$, one backward step gives $x_{1-h}\approx 1-h+\sqrt h\,\epsil
 
 </div>
 
-<div class="source"><a href="https://doi.org/10.1016/0304-4149(82)90051-5">Anderson, Reverse-time diffusion equation models, 1982</a> · <a href="https://arxiv.org/abs/2011.13456">Song et al., Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://doi.org/10.1016/0304-4149(82)90051-5">Anderson B. D. O. Reverse-time diffusion equation models, 1982</a> · <a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 <style>
 .wiener-example td p { margin: 0; }
@@ -1295,7 +1295,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 0
@@ -1309,7 +1309,7 @@ Start from the same noisy samples: two dynamics, the same evolving density.
 
 <ProbabilityPathDemo reverse />
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 <!--
 After the reverse-SDE proof, compare exact reverse-SDE dynamics and PF-ODE on a horizontal time axis; the next slide specializes the formulas to VE/VP. Here f=0 and g=sqrt(2): the reverse SDE drift in forward tau time is +2 score(x,2-tau), while the reverse PF-ODE drift is +score(x,2-tau). Exact reverse transition: sample the mixture component conditional on the current state, then the Gaussian conditional at the earlier time. It reverses the law, not the particular forward Brownian realization. All methods start from the exact terminal mixture, not an approximate Gaussian prior.
@@ -1432,7 +1432,7 @@ For the reverse SDE, $dt<0$ and $\bar{\bw}$ is a reverse-time Wiener process.
 .ve-vp-comparison td > p { margin: 0; }
 </style>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 0
@@ -1492,7 +1492,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 0
@@ -1578,7 +1578,7 @@ How do $\bmu(\bx(0),t)$ and $\sigma^2(t)$ evolve under the VE and VP forward SDE
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song et al., Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a> · <a href="https://users.aalto.fi/~asolin/sde-book/sde-book.pdf">Särkkä &amp; Solin, Applied Stochastic Differential Equations, §6.1, 2019</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a> · <a href="https://users.aalto.fi/~asolin/sde-book/sde-book.pdf">Särkkä S., Solin A. Applied Stochastic Differential Equations, 2019</a></div>
 
 ---
 clicks: 2
@@ -1636,7 +1636,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://users.aalto.fi/~asolin/sde-book/sde-book.pdf">Särkkä S., Solin A. Applied stochastic differential equations, 2019</a></div>
+<div class="source"><a href="https://users.aalto.fi/~asolin/sde-book/sde-book.pdf">Särkkä S., Solin A. Applied Stochastic Differential Equations, 2019</a></div>
 
 ---
 clicks: 2
@@ -1738,7 +1738,7 @@ $$
 .conditional-moments th .katex { color: var(--navy); }
 </style>
 
-<div class="source"><a href="https://users.aalto.fi/~asolin/sde-book/sde-book.pdf">Särkkä &amp; Solin, Applied Stochastic Differential Equations, §6.1, 2019</a> · <a href="https://arxiv.org/abs/2011.13456">Song et al., Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://users.aalto.fi/~asolin/sde-book/sde-book.pdf">Särkkä S., Solin A. Applied Stochastic Differential Equations, 2019</a> · <a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 2
@@ -1808,7 +1808,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 1
@@ -1860,7 +1860,7 @@ An Euler step of the probability flow ODE is deterministic given the current sta
 
 </ul>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 <!--
 The VP example uses a standard Gaussian prior when the forward process has nearly erased the signal. The next slide compares one reverse SDE step and one PF-ODE step from the same state.
@@ -1924,7 +1924,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 0

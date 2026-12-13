@@ -152,7 +152,7 @@ Keep triangular diagonals nonzero to preserve invertibility.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1807.03039">Kingma D. P., et al. Glow: Generative Flow with Invertible 1x1 Convolutions, 2018</a><br><a href="https://arxiv.org/abs/1901.11137">Hoogeboom E., et al. Emerging Convolutions for Generative Normalizing Flows, 2019</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1807.03039">Kingma D. P. et al. Glow: Generative Flow with Invertible 1x1 Convolutions, 2018</a><br><a href="https://arxiv.org/abs/1901.11137">Hoogeboom E. et al. Emerging Convolutions for Generative Normalizing Flows, 2019</a></div>
 
 ---
 clicks: 0
@@ -280,7 +280,7 @@ $$
 
 Exact continuous density evaluation gives a **lower bound** on discrete log-likelihood.
 
-<div class="source"><a href="https://arxiv.org/abs/1511.01844">Theis L., van den Oord A., Bethge M. A Note on the Evaluation of Generative Models, 2015. Section 3.1.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1511.01844">Theis L., van den Oord A., Bethge M. A Note on the Evaluation of Generative Models, 2015</a></div>
 
 <!--
 The preceding AR/coupling recap recalls tractable continuous densities; this slide distinguishes them from probabilities of discrete image bins. Recall the bin integral, the uniform-noise construction and its Jensen bound without replaying the proof. The next recap introduces latent-variable marginalization, preparing another intractable likelihood and lower-bound construction. This is a separate slide because the full bin/noise/bound formulas concern discrete observations, distinct from the already dense coupling/Jacobian slide. No posterior or variational dequantization is introduced.
@@ -562,7 +562,7 @@ Here we got the intuition about variational distribution $q(\bz)$: it estimates 
 </div>
 <ElboDemo v-click="5" />
 
-<div class="source">Bishop C. Pattern Recognition and Machine Learning, 2006</div>
+<div class="source"><a href="https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/">Bishop C. Pattern Recognition and Machine Learning, 2006</a></div>
 
 ---
 clicks: 7
@@ -774,7 +774,7 @@ class: theorems
 .takeaway { margin-top: 22px !important; }
 </style>
 
-<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D.P., Welling M. Auto-Encoding Variational Bayes, 2013</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D. P., Welling M. Auto-Encoding Variational Bayes, 2013</a></div>
 
 ---
 clicks: 0
@@ -806,7 +806,7 @@ For fixed $\btheta$, optimizing $\bphi$ within a restricted family need not clos
 
 </div>
 
-<div class="source">Bishop C., Deep Learning: Foundations and Concepts, 2024</div>
+<div class="source"><a href="https://www.bishopbook.com/">Bishop C., Bishop H. Deep Learning: Foundations and Concepts, 2024</a></div>
 
 ---
 clicks: 2
@@ -967,7 +967,7 @@ $$
 </div>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D.P., Welling M. Auto-Encoding Variational Bayes, 2013</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D. P., Welling M. Auto-Encoding Variational Bayes, 2013</a></div>
 
 ---
 clicks: 3
@@ -1013,7 +1013,7 @@ During backpropagation, **keep $\bepsilon^*$ fixed** and differentiate through $
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D.P., Welling M. Auto-Encoding Variational Bayes, 2013</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D. P., Welling M. Auto-Encoding Variational Bayes, 2013</a></div>
 
 ---
 clicks: 4
@@ -1149,7 +1149,7 @@ Update $\bphi$, $\btheta$ via stochastic gradient ascent.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D.P., Welling M. Auto-Encoding Variational Bayes, 2013</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D. P., Welling M. Auto-Encoding Variational Bayes, 2013</a></div>
 
 ---
 clicks: 1
@@ -1173,7 +1173,7 @@ VAEs are widely used as a preliminary stage of projecting data onto low-dimensio
 
 </div>
 
-<div class="source"><a href="http://ijdykeman.github.io/ml/2016/12/21/cvae.html">image credit: http://ijdykeman.github.io/ml/2016/12/21/cvae.html</a><br><a href="https://arxiv.org/abs/1906.02691">Kingma D. P., Welling M., An Introduction to Variational Autoencoders, 2019</a></div>
+<div class="source"><a href="http://ijdykeman.github.io/ml/2016/12/21/cvae.html">Image credit: http://ijdykeman.github.io/ml/2016/12/21/cvae.html</a><br><a href="https://arxiv.org/abs/1906.02691">Kingma D. P., Welling M. An Introduction to Variational Autoencoders, 2019</a></div>
 
 ---
 clicks: 0
@@ -1189,7 +1189,7 @@ class: theorems
 <img src="/figs/vae-encoder.png" alt="Encoder predicts a Gaussian distribution in latent space" class="wide-figure" style="height: 170px; margin: 14px auto" />
 <img src="/figs/vae-decoder.png" alt="Decoder predicts the parameters of the observed data distribution" class="wide-figure" style="height: 190px; margin: 14px auto" />
 
-<div class="source"><a href="https://arxiv.org/abs/2403.18103">Chan S., Tutorial on Diffusion Models for Imaging and Vision, 2024</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2403.18103">Chan S. Tutorial on Diffusion Models for Imaging and Vision, 2024</a></div>
 
 ---
 clicks: 1
@@ -1218,7 +1218,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2007.02731">Nielsen D., et al., SurVAE Flows: Surjections to Bridge the Gap Between VAEs and Flows, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2007.02731">Nielsen D. et al. SurVAE Flows: Surjections to Bridge the Gap Between VAEs and Flows, 2020</a></div>
 
 ---
 clicks: 0

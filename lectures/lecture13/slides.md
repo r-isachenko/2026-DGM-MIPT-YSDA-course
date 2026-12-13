@@ -70,7 +70,7 @@ $$
 Here $\bepsilon\sim\cN(\bzero,\bI)$. Positive Gaussian scales give smooth densities;
 the desired Dirac endpoints require the endpoint scales to vanish.
 
-<div class="source"><a href="https://arxiv.org/abs/2302.00482">Tong A. et al. Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport, 2023.</a><br><a href="https://dl.heeere.com/conditional-flow-matching/blog/conditional-flow-matching">A Visual Dive into Conditional Flow Matching.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2302.00482">Tong A. et al. Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport, 2023</a> · <a href="https://dl.heeere.com/conditional-flow-matching/blog/conditional-flow-matching">A Visual Dive into Conditional Flow Matching</a></div>
 
 ---
 clicks: 0
@@ -106,7 +106,7 @@ The resulting target also applies in the deterministic limit.
 
 <ConditioningDemo static-view />
 
-<div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y. et al. Flow Matching for Generative Modeling, 2022.</a><br><a href="https://arxiv.org/abs/2302.00482">Tong A. et al. Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport, 2023.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y. et al. Flow Matching for Generative Modeling, 2022</a> · <a href="https://arxiv.org/abs/2302.00482">Tong A. et al. Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport, 2023</a></div>
 
 ---
 clicks: 0
@@ -142,7 +142,7 @@ Fix a data point $\bx_1$ and a noise draw $\bepsilon\sim\cN(\bzero,\bI)$. For $0
 
 With the usual VE and VP schedules, $\bx_t$ is **nonlinear in $t$** and its velocity varies along the path.
 
-<div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y., et al. Flow Matching for Generative Modeling, 2022</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y. et al. Flow Matching for Generative Modeling, 2022</a></div>
 
 ---
 clicks: 0
@@ -183,7 +183,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y., et al. Flow Matching for Generative Modeling, 2022</a> · <a href="https://arxiv.org/abs/2302.00482">Tong A. et al. Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport, 2023.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2210.02747">Lipman Y. et al. Flow Matching for Generative Modeling, 2022</a> · <a href="https://arxiv.org/abs/2302.00482">Tong A. et al. Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport, 2023</a></div>
 
 ---
 clicks: 0
@@ -233,7 +233,7 @@ class: theorems
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2502.09992">Nie S. et al. Large language diffusion models, 2025.</a> <a href="https://arxiv.org/abs/2505.22618">Wu C. et al. Fast-dLLM, 2025.</a><br><a href="https://arxiv.org/abs/2412.10193">Schiff Y. et al. Simple guidance mechanisms for discrete diffusion models, 2025.</a> <a href="https://arxiv.org/abs/2503.00307">Wang G. et al. Remasking discrete diffusion models with inference-time scaling, 2025.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2502.09992">Nie S. et al. Large Language Diffusion Models, 2025</a> · <a href="https://arxiv.org/abs/2505.22618">Wu C. et al. Fast-dLLM, 2025</a><br><a href="https://arxiv.org/abs/2412.10193">Schiff Y. et al. Simple guidance mechanisms for discrete diffusion models, 2025</a> · <a href="https://arxiv.org/abs/2503.00307">Wang G. et al. Remasking discrete diffusion models with inference-time scaling, 2025</a></div>
 
 ---
 clicks: 0
@@ -277,7 +277,7 @@ $$
 
 **Absorbing diffusion.** With probability $\beta_t$, replace the token by the mask $m$.
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a></div>
 
 ---
 clicks: 0
@@ -309,7 +309,7 @@ Both schemes gradually destroy information, but differ in their stationary limit
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a></div>
 
 ---
 clicks: 0
@@ -357,7 +357,7 @@ In discrete diffusion, $\cL_t$ is the **expected cross-entropy** between the for
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a></div>
 
 ---
 clicks: 0
@@ -417,7 +417,7 @@ $$
 </section>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a></div>
 
 <!--
 At $t=1$, $\Ent(\bx_0,\bp)=-\log\pt(\bx_0|\bx_1)$ is the reconstruction loss.
@@ -510,7 +510,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a></div>
 
 ---
 clicks: 3
@@ -558,7 +558,7 @@ The token chains are independent given $\bX_0$, so Bayes’ rule gives this prod
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a></div>
 
 ---
 clicks: 1
@@ -590,7 +590,7 @@ Each term compares two distributions for the token at step $t-1$. How does it si
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured denoising diffusion models in discrete state-spaces, 2021.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a></div>
 
 ---
 clicks: 0
@@ -665,7 +665,7 @@ How does this distribution simplify for the absorbing transition matrix?
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin et al. Structured denoising diffusion models, 2021.</a> <a href="https://arxiv.org/abs/2406.07524">Sahoo et al. Simple and effective masked diffusion language models, 2024.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a> · <a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
 
 ---
 clicks: 2
@@ -724,7 +724,7 @@ If $\bx_t=\bx_0$, both weights go to $\bx_0$, so $q(\bx_{t-1}=\bx_0\mid\bx_t,\bx
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and effective masked diffusion language models, 2024</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
 
 ---
 clicks: 2
@@ -777,7 +777,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and effective masked diffusion language models, 2024</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
 
 ---
 clicks: 1
@@ -812,7 +812,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and effective masked diffusion language models, 2024</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
 
 ---
 clicks: 2
@@ -860,7 +860,7 @@ Training estimates this expectation with one draw of $\bX_t$.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin et al. Structured denoising diffusion models, 2021, Appendix A.3.</a> <a href="https://arxiv.org/abs/2406.07524">Sahoo et al. Simple and effective masked diffusion language models, 2024.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2107.03006">Austin J. et al. Structured Denoising Diffusion Models in Discrete State-Spaces, 2021</a> · <a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
 
 <!--
 An auxiliary loss on all original tokens replaces $\rho_t[\bx_t^i=\be_m]$ by $1$.
@@ -933,7 +933,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and effective masked diffusion language models, 2024</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
 
 <!--
 At a masked position the full reverse cross-entropy equals
@@ -1009,7 +1009,7 @@ Return the fully unmasked sequence $\bX_0$ ($\rho_1=1$).
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and effective masked diffusion language models, 2024</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
 
 ---
 clicks: 3
@@ -1050,7 +1050,7 @@ The absorbing sampler keeps revealed tokens fixed.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Factorized reverse process and sampling: Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
 
 ---
 clicks: 0
@@ -1096,7 +1096,7 @@ One OpenWebText experiment split each window of $m=1024$ tokens into $B=64$ bloc
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models, 2025.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models, 2025</a></div>
 
 <!--
 Use the middle row to connect the formula to the next slide. When the target
@@ -1139,7 +1139,7 @@ Concatenate the noisy and clean copies ($2m$ tokens) for **one forward pass over
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion, 2025, Sec. 3.2 and Appendix B.3, Eq. (16).</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models, 2025</a></div>
 
 <!--
 In this training example, “New” can use “York” on its right and “We flew to”
@@ -1177,7 +1177,7 @@ class: theorems
   <img v-click="3" src="/figs/block-sampling.svg" style="clip-path:inset(65% 0 0 0)" alt="New York City joins the fixed prefix. The third block starts with three masks." />
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion, 2025, Algorithm 2.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2503.09573">Arriola M. et al. Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models, 2025</a></div>
 
 <style scoped>
 .block-sampling-trace { display: grid; max-width: 1060px; margin: 12px auto 0; }
@@ -1261,7 +1261,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2406.03736">Ou J. et al. Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data, 2024, Secs. 3.1–3.2.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.03736">Ou J. et al. Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data, 2024</a></div>
 
 <!--
 Return to the state just before New and City were filled together in the block
@@ -1338,7 +1338,7 @@ The same model can take two steps ($1\to0.3\to0$) or three ($1\to0.6\to0.3\to0$)
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024, Secs. 3.3–3.5.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
 
 <!--
 Start with the finite-step loss from absorbing diffusion. It sums the clean-token
@@ -1397,7 +1397,7 @@ $\bX_0^{\pi_{<j}}$ contains the tokens revealed before step $j$ together with th
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2406.03736">Ou J. et al. Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data, 2024, Sec. 3.3.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.03736">Ou J. et al. Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data, 2024</a></div>
 
 <!--
 Relate the random order to any-order ImageGPT. The predictor sees the revealed
@@ -1456,7 +1456,7 @@ A coarser grid saves model calls by drawing more tokens per pass from the same c
 </div>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024, Sec. 4.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2406.07524">Sahoo S. et al. Simple and Effective Masked Diffusion Language Models, 2024</a></div>
 
 <!--
 A mask at the smaller rate is one of the masks at the larger rate. Their
@@ -1501,7 +1501,7 @@ LLaDA-8B Base, a masked diffusion language model, generated 256 tokens in 256 st
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2502.09992">Nie S. et al. Large Language Diffusion Models, 2025, Sec. 2.4 and Appendix B.4, Table 9.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2502.09992">Nie S. et al. Large Language Diffusion Models, 2025</a></div>
 
 <!--
 The probability beside each candidate is the model's probability of that token

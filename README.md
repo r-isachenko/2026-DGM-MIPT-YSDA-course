@@ -60,7 +60,7 @@ The course is supported by seminars and hands-on assignments that help build int
 |  |  | <b>Seminar 12:</b> Materials not posted. <!-- Video Diffusion: from 3D U-Net and temporal attention to DiT-based models (Sora, CogVideoX, HunyuanVideo, Wan, LTX) and autoregressive video --> | — |
 | 13 | December, 10 | <b>Lecture 13:</b><ul><li>Discrete Diffusion<ul><li>From Token to Sequence</li><li>Absorbing Diffusion</li><li>Block Diffusion</li><li>Training and Sampling in Masked Diffusion Language Models</li></ul></li></ul> | [PDF](lectures/lecture13/Lecture13.pdf) |
 |  |  | <b>Seminar 13:</b> Final course recap (55 slides): likelihood and latent-variable models, GANs, score and diffusion, guidance, personalization, distillation, image editing and video generation. | [Notebook](seminars/seminar13/seminar13.ipynb) · [HTML slides](seminars/seminar13/seminar13.slides.html) · [Download HTML](https://github.com/r-isachenko/2026-DGM-MIPT-YSDA-course/raw/refs/heads/main/seminars/seminar13/seminar13.slides.html) · [Teaching notes](seminars/seminar13/seminar13_script.md) |
-| 14 | December, 17 | <b>Lecture 14:</b><ul><li>Diffusion Model Distillation<ul><li>Guidance Distillation</li><li>Consistency Models</li><li>Distribution Matching Distillation</li></ul></li><li>Course Overview</li></ul> | [PDF](lectures/lecture14/Lecture14.pdf) |
+| 14 | December, 17 | <b>Lecture 14:</b><ul><li>Diffusion Model Distillation<ul><li>Distilling the Sampler</li><li>Consistency Models</li><li>Distribution Matching</li></ul></li><li>Course Overview</li></ul> | [PDF](lectures/lecture14/Lecture14.pdf) |
 |  |  | <b>Seminar 14:</b> Materials not posted. <!-- The Final Recap --> | — |
 
 ## Homeworks

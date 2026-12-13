@@ -34,6 +34,11 @@
     "description": "Original course illustration of the block factorization in Eq. (4). The same six words are grouped into blocks of one, three, or six tokens.",
     "sha256": "c022c153b6a62e95aa920624250034e793aacf9a5b755ab8d909ffd7eaf5aea7"
   },
+  "reflow-paths.svg": {
+    "source": "https://arxiv.org/abs/2209.03003",
+    "description": "Original course illustration of reflow using odePaths from lectures/lecture11/lib/path-comparison.mjs. Twenty scalar teacher trajectories are integrated with 320 RK4 steps from Gaussian noise to a two-component Gaussian mixture. The straight training paths interpolate between each trajectory's own endpoints. Both panels highlight the same pair.",
+    "sha256": "b87659c9046ea1c7cd67a938c54246da33d32724be048ac6b76a56808e42c757"
+  },
   "consistency-coefficients.svg": {
     "source": "https://arxiv.org/abs/2303.01469",
     "description": "Original course plot of the skip and output coefficients in Song et al. (2023), Appendix C, for epsilon = 0.002 and sigma_data = 0.5. The noise standard deviation spans [0.002, 80] on a logarithmic axis.",
@@ -96,5 +101,33 @@
     "assetUrl": "https://arxiv.org/src/2311.18828v4",
     "license": "CC BY 4.0",
     "sha256": "b2d6f3f8eef691d3a4f904d1a29a2a3bf68ef38b1b263d19d6405c7d8777aa97"
+  },
+  "dmd2-bear-full.jpg": {
+    "source": "https://arxiv.org/abs/2405.14867",
+    "description": "Yin et al., Improved Distribution Matching Distillation for Fast Image Synthesis, arXiv:2405.14867v2, Figure 7, second row, column 1. Four-step SDXL full DMD2. Unmodified JPEG Im13 from images/sdxl_ablation_large.pdf. Prompt: a teddy bear on a skateboard in times square.",
+    "assetUrl": "https://arxiv.org/src/2405.14867v2",
+    "license": "CC BY 4.0",
+    "sha256": "6ed6bbd9b021393bfe3abbf3ca1f4c99d4d14cbca9f56fec666884e24c1a3379"
+  },
+  "dmd2-bear-no-matching.jpg": {
+    "source": "https://arxiv.org/abs/2405.14867",
+    "description": "Yin et al., Improved Distribution Matching Distillation for Fast Image Synthesis, arXiv:2405.14867v2, Figure 7, second row, column 2. Four-step SDXL without distribution matching. Unmodified JPEG Im16 from images/sdxl_ablation_large.pdf. Prompt: a teddy bear on a skateboard in times square.",
+    "assetUrl": "https://arxiv.org/src/2405.14867v2",
+    "license": "CC BY 4.0",
+    "sha256": "21ffe960613775fc28a8ed5a1a593e2e9ef5cf8595280bae9e110b6d92763326"
+  },
+  "dmd2-bear-no-gan.jpg": {
+    "source": "https://arxiv.org/abs/2405.14867",
+    "description": "Yin et al., Improved Distribution Matching Distillation for Fast Image Synthesis, arXiv:2405.14867v2, Figure 7, second row, column 3. Four-step SDXL without the GAN loss. Unmodified JPEG Im14 from images/sdxl_ablation_large.pdf. Prompt: a teddy bear on a skateboard in times square.",
+    "assetUrl": "https://arxiv.org/src/2405.14867v2",
+    "license": "CC BY 4.0",
+    "sha256": "037dd99a1e79560817f08055ca886e1f266f39742f032f15ec4253c0322ccc1d"
+  },
+  "dmd2-bear-no-simulation.jpg": {
+    "source": "https://arxiv.org/abs/2405.14867",
+    "description": "Yin et al., Improved Distribution Matching Distillation for Fast Image Synthesis, arXiv:2405.14867v2, Figure 7, second row, column 4. Four-step SDXL without backward simulation. Unmodified JPEG Im15 from images/sdxl_ablation_large.pdf. Prompt: a teddy bear on a skateboard in times square.",
+    "assetUrl": "https://arxiv.org/src/2405.14867v2",
+    "license": "CC BY 4.0",
+    "sha256": "afd1fda9fb3163656c2f73a1cda9918feb72fb44e5d4e355a9a59f87e96fe007"
   }
 }

@@ -99,7 +99,7 @@ class: theorems
 
 
 
-<div class="source"><a href="https://arxiv.org/abs/1505.05770">Rezende D. J., Mohamed S. Variational Inference with Normalizing Flows, 2015</a><br><a href="https://arxiv.org/abs/2510.21890">Lai C. H. et al. The principles of diffusion models, 2025.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1505.05770">Rezende D. J., Mohamed S. Variational Inference with Normalizing Flows, 2015</a><br><a href="https://arxiv.org/abs/2510.21890">Lai C. H. et al. The Principles of Diffusion Models, 2025</a></div>
 
 ---
 clicks: 0
@@ -149,7 +149,7 @@ $$
 
 **Codebook collapse:** Only a small subset of entries is used across the data; restart an unused code at an encoder output.
 
-<div class="source"><a href="https://arxiv.org/abs/1711.00937">Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a><br><a href="https://arxiv.org/abs/2004.02088">Zhao Y. et al. Feature Quantization Improves GAN Training, 2020</a> · <a href="https://arxiv.org/abs/2309.15505">Mentzer F. et al. Finite Scalar Quantization, 2023</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1711.00937">van den Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a><br><a href="https://arxiv.org/abs/2004.02088">Zhao Y. et al. Feature Quantization Improves GAN Training, 2020</a> · <a href="https://arxiv.org/abs/2309.15505">Mentzer F. et al. Finite Scalar Quantization: VQ-VAE Made Simple, 2023</a></div>
 
 ---
 clicks: 0
@@ -198,7 +198,7 @@ The independent uniform prior is used during tokenizer training. Then fix the to
 
 
 
-<div class="source"><a href="https://arxiv.org/abs/1711.00937">Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1711.00937">van den Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
 
 ---
 clicks: 0
@@ -289,7 +289,7 @@ Sample $\bx\sim\pt(\bx|\bz_q)$.
 </div>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1711.00937">Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1711.00937">van den Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
 
 ---
 clicks: 0
@@ -733,7 +733,7 @@ Train the autoencoder to **fool $D$**.
 </div>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2012.09841">Esser P., Rombach R., Ommer B. Taming Transformers for High-Resolution Image Synthesis, 2021. Figure 12.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2012.09841">Esser P., Rombach R., Ommer B. Taming Transformers for High-Resolution Image Synthesis, 2021</a></div>
 
 <!--
 The displayed viewport selects the first three columns of the original Figure 12
@@ -814,7 +814,7 @@ Both recipes freeze the autoencoder before learning a prior that models its **ag
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2012.09841">Esser P. et al. Taming Transformers for High-Resolution Image Synthesis, 2021.</a><br /><a href="https://arxiv.org/abs/2112.10752">Rombach R. et al. High-Resolution Image Synthesis with Latent Diffusion Models, 2022.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2012.09841">Esser P., Rombach R., Ommer B. Taming Transformers for High-Resolution Image Synthesis, 2021</a><br><a href="https://arxiv.org/abs/2112.10752">Rombach R. et al. High-Resolution Image Synthesis with Latent Diffusion Models, 2022</a></div>
 
 <!--
 The continuous example is a KL-regularized autoencoder (the KL-reg
@@ -906,7 +906,7 @@ The minimum cost of moving and transforming a pile of “dirt” shaped like one
 
 
 
-<div class="source"><a href="https://udlbook.github.io/udlbook/">Simon J.D. Prince. Understanding Deep Learning, 2023</a></div>
+<div class="source"><a href="https://udlbook.github.io/udlbook/">Prince S. J. D. Understanding Deep Learning, 2023</a></div>
 
 ---
 clicks: 1
@@ -1322,7 +1322,7 @@ Result: only two.
 </div>
 </div>
 
-<div class="source">Illustrative failure cases created for this lecture.<br><a href="https://arxiv.org/abs/1511.01844">Theis L. et al. A Note on the Evaluation of Generative Models, 2016</a> · <a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi T. et al. Improved Precision and Recall Metric for Assessing Generative Models, 2019</a><br><a href="https://arxiv.org/abs/2404.01291">Lin Z. et al. Evaluating Text-to-Visual Generation with Image-to-Text Generation, 2024</a></div>
+<div class="source">Illustrative failure cases created for this lecture.<br><a href="https://arxiv.org/abs/1511.01844">Theis L., van den Oord A., Bethge M. A Note on the Evaluation of Generative Models, 2015</a> · <a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi T. et al. Improved Precision and Recall Metric for Assessing Generative Models, 2019</a><br><a href="https://arxiv.org/abs/2404.01291">Lin Z. et al. Evaluating Text-to-Visual Generation with Image-to-Text Generation, 2024</a></div>
 
 <!--
 The author requested replacing the dated Sharpness / Diversity introduction with
@@ -1605,7 +1605,7 @@ class: theorems
 
 
 
-<div class="source"><a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi T. et al. Improved precision and recall metric for assessing generative models, 2019</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi T. et al. Improved Precision and Recall Metric for Assessing Generative Models, 2019</a></div>
 
 ---
 clicks: 4
@@ -1649,7 +1649,7 @@ Embed the samples using a pretrained network (as in FID).
 
 
 
-<div class="source"><a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi T. et al. Improved precision and recall metric for assessing generative models, 2019</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi T. et al. Improved Precision and Recall Metric for Assessing Generative Models, 2019</a></div>
 
 ---
 clicks: 1
@@ -1671,7 +1671,7 @@ Here, stronger truncation (smaller $\psi$) favors precision over recall.
 
 
 
-<div class="source"><a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi T. et al. Improved precision and recall metric for assessing generative models, 2019</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi T. et al. Improved Precision and Recall Metric for Assessing Generative Models, 2019</a></div>
 
 ---
 clicks: 0
@@ -1783,7 +1783,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2404.01291">Lin Z. et al. Evaluating Text-to-Visual Generation with Image-to-Text Generation, 2024</a><br><a href="https://arxiv.org/abs/2310.11513">Ghosh D. et al. GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment, 2023</a><br><a href="https://arxiv.org/abs/2403.05135">Hu X. et al. ELLA: Equip Diffusion Models with LLM for Enhanced Semantic Alignment, 2024 (DPG-Bench)</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2404.01291">Lin Z. et al. Evaluating Text-to-Visual Generation with Image-to-Text Generation, 2024</a><br><a href="https://arxiv.org/abs/2310.11513">Ghosh D. et al. GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment, 2023</a><br><a href="https://arxiv.org/abs/2403.05135">Hu X. et al. ELLA (DPG-Bench), 2024</a></div>
 
 <!--
 Original schematic, not generated samples and not a measured CLIP/VQA experiment.
@@ -1837,7 +1837,7 @@ class: theorems
 
 </div>
 
-<div class="source"><a href="https://habr.com/ru/companies/yandex/articles/1058630/">Yandex. Alice AI ART 2.0: A Unified Model for Image Generation and Editing</a></div>
+<div class="source"><a href="https://habr.com/ru/companies/yandex/articles/1058630/">Yandex. Alice AI ART 2.0</a></div>
 
 <!--
 The author requested this exact image and article. It illustrates evaluation of

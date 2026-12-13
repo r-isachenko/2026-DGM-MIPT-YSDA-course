@@ -296,7 +296,7 @@ class: figure-slide
 # VAE — The First Scalable Approach for Image Generation
 
 <img class="hero" src="/figs/vae.png" alt="vae" />
-<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D.P., Welling M. Auto-Encoding Variational Bayes, 2013</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D. P., Welling M. Auto-Encoding Variational Bayes, 2013</a></div>
 
 
 ---
@@ -345,7 +345,7 @@ class: figure-slide
 
 <img class="hero" src="/figs/stanford-llm-progress-2026.png" alt="Stanford AI Index 2026: Arena scores of leading closed and open-weight models from 2023 to early 2026" />
 
-<div class="source"><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf">Stanford HAI. AI Index Report 2026, Figure 2.1.2, p. 77. Source: Arena historical leaderboard, March 2026.</a><br>Arena scores summarize human preferences in pairwise comparisons.</div>
+<div class="source"><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf">Stanford HAI. AI Index Report 2026</a> · Arena historical leaderboard, March 2026.<br>Arena scores summarize human preferences in pairwise comparisons.</div>
 
 ---
 clicks: 0
@@ -402,7 +402,7 @@ Restore tokens across the sequence.
 </div>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2502.09992">Nie S. et al. Large Language Diffusion Models, 2025.</a> · <a href="https://ml-gsai.github.io/LLaDA-demo/">LLaDA project page</a><br>Schematic selected sampling steps; [M] denotes a masked token. Example words stand in for tokens.</div>
+<div class="source"><a href="https://arxiv.org/abs/2502.09992">Nie S. et al. Large Language Diffusion Models, 2025</a> · <a href="https://ml-gsai.github.io/LLaDA-demo/">LLaDA project page</a><br>Schematic selected sampling steps; [M] denotes a masked token. Example words stand in for tokens.</div>
 
 ---
 clicks: 0
@@ -781,7 +781,7 @@ Generated $\bx$
 </tbody>
 </table>
 
-<div class="source"><a href="https://arxiv.org/abs/2203.02155">Ouyang L. et al. InstructGPT, 2022.</a> · <a href="https://arxiv.org/abs/2107.03374">Chen M. et al. Codex, 2021.</a> · <a href="https://arxiv.org/abs/2301.12597">Li J. et al. BLIP-2, 2023.</a> · <a href="https://arxiv.org/abs/2301.12503">Liu H. et al. AudioLDM, 2023.</a><br><a href="https://arxiv.org/abs/2211.09800">Brooks T. et al. InstructPix2Pix, 2023.</a> · <a href="https://arxiv.org/abs/2112.10752">Rombach R. et al. Latent Diffusion, 2022.</a> · <a href="https://arxiv.org/abs/2503.20314">Wan Team. Wan, 2025.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2203.02155">Ouyang L. et al. InstructGPT, 2022</a> · <a href="https://arxiv.org/abs/2107.03374">Chen M. et al. Codex, 2021</a> · <a href="https://arxiv.org/abs/2301.12597">Li J. et al. BLIP-2, 2023</a> · <a href="https://arxiv.org/abs/2301.12503">Liu H. et al. AudioLDM, 2023</a><br><a href="https://arxiv.org/abs/2211.09800">Brooks T. et al. InstructPix2Pix, 2023</a> · <a href="https://arxiv.org/abs/2112.10752">Rombach R. et al. High-Resolution Image Synthesis with Latent Diffusion Models, 2022</a> · <a href="https://arxiv.org/abs/2503.20314">Wan Team. Wan, 2025</a></div>
 
 <style>
 .conditional-task-table { margin-top: 24px; table-layout: fixed; }
@@ -1163,7 +1163,7 @@ $$
 </div>
 
 </div>
-<div class="source"><a href="https://arxiv.org/abs/1601.06759">Oord A., Kalchbrenner N., Kavukcuoglu K. Pixel Recurrent Neural Networks, 2016</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1601.06759">van den Oord A., Kalchbrenner N., Kavukcuoglu K. Pixel Recurrent Neural Networks, 2016</a></div>
 
 
 ---

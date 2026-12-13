@@ -176,7 +176,7 @@ class: theorems
 </section>
 </div>
 
-<div class="source"><a href="https://jmtomczak.github.io/blog/2/2_ARM.html">Image credit: https://jmtomczak.github.io/blog/2/2_ARM.html</a><br><a href="https://arxiv.org/abs/1601.06759">Oord A., Kalchbrenner N., Kavukcuoglu K. Pixel Recurrent Neural Networks, 2016</a><br><a href="https://cdn.openai.com/papers/Generative_Pretraining_from_Pixels_V2.pdf">Chen M. et al. Generative Pretraining from Pixels, 2020</a></div>
+<div class="source"><a href="https://jmtomczak.github.io/blog/2/2_ARM.html">Image credit: https://jmtomczak.github.io/blog/2/2_ARM.html</a><br><a href="https://arxiv.org/abs/1601.06759">van den Oord A., Kalchbrenner N., Kavukcuoglu K. Pixel Recurrent Neural Networks, 2016</a><br><a href="https://cdn.openai.com/papers/Generative_Pretraining_from_Pixels_V2.pdf">Chen M. et al. Generative Pretraining from Pixels, 2020</a></div>
 
 ---
 clicks: 0
@@ -628,7 +628,7 @@ Structured factorizations (e.g. LU or QR) simplify determinant and inverse calcu
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1912.02762">Papamakarios G. et al. Normalizing Flows for Probabilistic Modeling and Inference, 2019</a><br><a href="https://arxiv.org/abs/1807.03039">Kingma D. P., et al. Glow: Generative Flow with Invertible 1x1 Convolutions, 2018</a><br><a href="https://arxiv.org/abs/1901.11137">Hoogeboom E., et al. Emerging Convolutions for Generative Normalizing Flows, 2019</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1912.02762">Papamakarios G. et al. Normalizing Flows for Probabilistic Modeling and Inference, 2019</a><br><a href="https://arxiv.org/abs/1807.03039">Kingma D. P. et al. Glow: Generative Flow with Invertible 1x1 Convolutions, 2018</a><br><a href="https://arxiv.org/abs/1901.11137">Hoogeboom E. et al. Emerging Convolutions for Generative Normalizing Flows, 2019</a></div>
 
 <!--
 Why the determinant sign matters:
@@ -890,7 +890,7 @@ The Jacobian stays **triangular**. Positive scales ensure invertibility; $\bz_1=
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2412.06329">Zhai S. et al. Normalizing Flows are Capable Generative Models, 2024. Section 2.2.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2412.06329">Zhai S. et al. Normalizing Flows are Capable Generative Models, 2024</a></div>
 
 <!--
 Teaching bridge: combine the autoregressive dependence of Gaussian AR NF with
@@ -931,7 +931,7 @@ Use a **causal Transformer** to predict the shifts and scales of each AR flow bl
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2412.06329">Zhai S. et al. Normalizing Flows are Capable Generative Models, 2024. Figure 2.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2412.06329">Zhai S. et al. Normalizing Flows are Capable Generative Models, 2024</a></div>
 
 <!--
 TarFlow is a patchwise extension of Masked Autoregressive Flow, operating directly
@@ -989,7 +989,7 @@ Exact continuous density evaluation gives a **lower bound** on discrete log-like
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1511.01844">Theis L., van den Oord A., Bethge M. A Note on the Evaluation of Generative Models, 2015. Section 3.1.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1511.01844">Theis L., van den Oord A., Bethge M. A Note on the Evaluation of Generative Models, 2015</a></div>
 
 <!--
 Adapted from the author's Supplementary: Data dequantization, especially Uniform
@@ -1023,7 +1023,7 @@ AFHQ $256\times256$ (left); ImageNet $128\times128$ and $64\times64$ (right).
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2412.06329">Zhai S. et al. Normalizing Flows are Capable Generative Models, 2024. Figure 3: samples from the paper's full generation setup.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2412.06329">Zhai S. et al. Normalizing Flows are Capable Generative Models, 2024</a></div>
 
 <!--
 These are examples reported by the authors, not samples generated for this course.
@@ -1237,7 +1237,7 @@ $$
 </div>
 </div>
 
-<div class="source">Bishop C. Pattern Recognition and Machine Learning, 2006</div>
+<div class="source"><a href="https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/">Bishop C. Pattern Recognition and Machine Learning, 2006</a></div>
 
 ---
 clicks: 0

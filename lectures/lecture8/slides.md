@@ -68,7 +68,7 @@ $$
 
 For finite $T$, choose $\bar{\alpha}_T\ll1$ so the residual signal $\sqrt{\bar{\alpha}_T}\bx_0$ is negligible; then $q(\bx_T)\approx\cN(0,\bI)$.
 
-<div class="source"><a href="http://proceedings.mlr.press/v37/sohl-dickstein15.pdf">Sohl-Dickstein J. Deep Unsupervised Learning using Nonequilibrium Thermodynamics, 2015</a><br><a href="https://arxiv.org/abs/2403.18103">Chan S. Tutorial on Diffusion Models for Imaging and Vision, 2024</a><br><a href="https://arxiv.org/abs/1907.05600">Song Y. et al. Generative Modeling by Estimating Gradients of the Data Distribution, 2019</a></div>
+<div class="source"><a href="http://proceedings.mlr.press/v37/sohl-dickstein15.pdf">Sohl-Dickstein J. et al. Deep Unsupervised Learning using Nonequilibrium Thermodynamics, 2015</a><br><a href="https://arxiv.org/abs/2403.18103">Chan S. Tutorial on Diffusion Models for Imaging and Vision, 2024</a><br><a href="https://arxiv.org/abs/1907.05600">Song Y., Ermon S. Generative Modeling by Estimating Gradients of the Data Distribution, 2019</a></div>
 
 <!-- Recap coverage: moved from the former Lecture 7 recap after forward diffusion
 became new Lecture 7 material. Recall alpha/alpha_bar and independent Gaussian
@@ -195,7 +195,7 @@ $$
 q(\bx_{t-1}|\bx_t,{\color{olive}\bx_0})=\cN(\tilde{\bmu}_t(\bx_t,\bx_0),\tilde{\beta}_t\,\bI)
 $$
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. Denoising Diffusion Probabilistic Models, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
 
 ---
 clicks: 0
@@ -224,7 +224,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://ayandas.me/blog-tut/2021/12/04/diffusion-prob-models.html">Das A. An Introduction to Diffusion Probabilistic Models, blog post, 2021</a><br><a href="https://arxiv.org/abs/2006.11239">Ho J. Denoising Diffusion Probabilistic Models, 2020</a></div>
+<div class="source"><a href="https://ayandas.me/blog-tut/2021/12/04/diffusion-prob-models.html">Das A. An Introduction to Diffusion Probabilistic Models, blog post, 2021</a><br><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
 
 ---
 clicks: 0
@@ -263,7 +263,7 @@ $$
 
 **<span style="color:teal">Intermediate denoising:</span>** match each learned reverse step to its known conditioned target, $t\ge2$.
 
-<div class="source"><a href="https://ayandas.me/blog-tut/2021/12/04/diffusion-prob-models.html">Das A. An Introduction to Diffusion Probabilistic Models, blog post, 2021</a><br><a href="https://arxiv.org/abs/2006.11239">Ho J. Denoising Diffusion Probabilistic Models, 2020</a></div>
+<div class="source"><a href="https://ayandas.me/blog-tut/2021/12/04/diffusion-prob-models.html">Das A. An Introduction to Diffusion Probabilistic Models, blog post, 2021</a><br><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
 
 ---
 clicks: 0
@@ -304,7 +304,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. Denoising Diffusion Probabilistic Models, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
 
 <!-- Recalls the retained Gaussian-KL reduction and known target. The preceding
 recap preserves the full ELBO; this separate static slide provides the bridge
@@ -381,7 +381,7 @@ Use fresh $\bepsilon_t\sim\cN(0,\bI)$ at each step.
 </div>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. Denoising Diffusion Probabilistic Models, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
 
 <!-- Recalls the approved Training/Sampling algorithm before the new mean
 reparameterization section. Keep this separate from the preceding Gaussian-KL
@@ -482,7 +482,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. Denoising Diffusion Probabilistic Models, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
 
 ---
 clicks: 4
@@ -536,7 +536,7 @@ Train the network to predict the Gaussian noise $\bepsilon$ used to construct $\
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. Denoising Diffusion Probabilistic Models, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
 
 ---
 clicks: 0
@@ -606,7 +606,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. Denoising Diffusion Probabilistic Models, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
 
 ---
 clicks: 0
@@ -682,7 +682,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. Denoising Diffusion Probabilistic Models, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
 
 <!-- Conceptual bridge from taxonomy to the next Training/Sampling algorithms.
 The preceding reparameterization makes the learned reverse mean a known function
@@ -733,7 +733,7 @@ Return the decoder mean $\hat{\bx}_0=\bmu_{\btheta,1}(\bx_1)$.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. Denoising Diffusion Probabilistic Models, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
 
 ---
 clicks: 3
@@ -783,7 +783,7 @@ $$
 
 </div>
 
-<div class="source"><a href="http://www.iro.umontreal.ca/~vincentp/Publications/smdae_techreport.pdf">Vincent P. A Connection Between Score Matching and Denoising Autoencoders, 2010</a><br><a href="https://arxiv.org/abs/2006.11239">Ho J., et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
+<div class="source"><a href="http://www.iro.umontreal.ca/~vincentp/Publications/smdae_techreport.pdf">Vincent P. A Connection Between Score Matching and Denoising Autoencoders, 2010</a><br><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
 
 <!-- Narrative: after DDPM Training/Sampling, derive the same training objective
 from DSM. Differentiate the conditional Gaussian, substitute its score and the
@@ -830,7 +830,7 @@ For a fixed perturbation, replacing the DDPM ELBO weights also changes the objec
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J., et al. Denoising Diffusion Probabilistic Models, 2020</a><br><a href="https://arxiv.org/abs/1907.05600">Song Y., Ermon S. Generative Modeling by Estimating Gradients of the Data Distribution, 2019</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a><br><a href="https://arxiv.org/abs/1907.05600">Song Y., Ermon S. Generative Modeling by Estimating Gradients of the Data Distribution, 2019</a></div>
 
 ---
 clicks: 2
@@ -932,7 +932,7 @@ Next, compare the sampling rules: ancestral updates and Langevin dynamics.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2021</a><br><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2020</a><br><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 <!-- Narrative: the previous slide connects time sampling to weights for a fixed
 perturbation. Now keep the DDPM forward sample and divide by its positive signal
@@ -991,7 +991,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J., et al. Denoising Diffusion Probabilistic Models, 2020</a><br><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2021</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a><br><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 <!-- Narrative: the previous slide reconciles DDPM and NCSN training losses by
 rescaling coordinates. To compare sampling next, start with the exact model-mean
@@ -1059,7 +1059,7 @@ All step noises are independent $\cN(0,\bI)$ samples.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J., et al. Denoising Diffusion Probabilistic Models, 2020</a><br><a href="https://arxiv.org/abs/2011.13456">Song Y., et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2021</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a><br><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 <!-- Narrative: the previous slide derives the DDPM mean in score form from the
 previously taught noise-prediction mean. Substitute that result into the unchanged
@@ -1184,7 +1184,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2021</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2020</a></div>
 
 <!--
 Narrative: the preceding DDPM/NCSN comparison separates training from sampling.
@@ -1280,7 +1280,7 @@ The noise schedule is unchanged; the learned sampling step is approximate.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2021</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2020</a></div>
 
 <!--
 Narrative: the previous slide constructs a whole path from x_0 and one epsilon.
@@ -1326,7 +1326,7 @@ class: interactive-slide
 
 <DdimPathsDemo />
 
-<div class="source">Original two-point illustration. <a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2021</a></div>
+<div class="source">Original two-point illustration. <a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2020</a></div>
 
 <!--
 Narrative: the preceding slide derives a single deterministic transition from
@@ -1429,7 +1429,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2021</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2020</a></div>
 
 <!--
 The preceding comparison shows how both coefficients and transition noise change.
@@ -1535,7 +1535,7 @@ Sushi restaurant with a red "OPEN" sign.
 </div>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2207.12598">Ho J., Salimans T. Classifier-Free Diffusion Guidance, 2022.</a><br><a href="https://docs.bfl.ai/guides/prompting_guide_flux2">Black Forest Labs. FLUX.2 Prompting Guide. Published model outputs; text conditions abridged.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2207.12598">Ho J., Salimans T. Classifier-Free Diffusion Guidance, 2022</a><br><a href="https://docs.bfl.ai/guides/prompting_guide_flux2">Black Forest Labs. FLUX.2 Prompting Guide. Published model outputs; text conditions abridged.</a></div>
 
 <!--
 Narrative: after changing the sampling rule with DDIM, introduce control through
@@ -1592,7 +1592,7 @@ Generated $\bx$
 </tbody>
 </table>
 
-<div class="source"><a href="https://arxiv.org/abs/2203.02155">Ouyang L. et al. InstructGPT, 2022.</a> · <a href="https://arxiv.org/abs/2107.03374">Chen M. et al. Codex, 2021.</a> · <a href="https://arxiv.org/abs/2301.12597">Li J. et al. BLIP-2, 2023.</a> · <a href="https://arxiv.org/abs/2301.12503">Liu H. et al. AudioLDM, 2023.</a><br><a href="https://arxiv.org/abs/2211.09800">Brooks T. et al. InstructPix2Pix, 2023.</a> · <a href="https://arxiv.org/abs/2112.10752">Rombach R. et al. Latent Diffusion, 2022.</a> · <a href="https://arxiv.org/abs/2503.20314">Wan Team. Wan, 2025.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2203.02155">Ouyang L. et al. InstructGPT, 2022</a> · <a href="https://arxiv.org/abs/2107.03374">Chen M. et al. Codex, 2021</a> · <a href="https://arxiv.org/abs/2301.12597">Li J. et al. BLIP-2, 2023</a> · <a href="https://arxiv.org/abs/2301.12503">Liu H. et al. AudioLDM, 2023</a><br><a href="https://arxiv.org/abs/2211.09800">Brooks T. et al. InstructPix2Pix, 2023</a> · <a href="https://arxiv.org/abs/2112.10752">Rombach R. et al. High-Resolution Image Synthesis with Latent Diffusion Models, 2022</a> · <a href="https://arxiv.org/abs/2503.20314">Wan Team. Wan, 2025</a></div>
 
 <style>
 .conditional-task-table { margin-top: 24px; table-layout: fixed; }
@@ -1641,7 +1641,7 @@ class: figure-slide
 
 <img class="hero" src="/figs/label_conditioning.png" alt="Ostrich class-conditional image samples" />
 
-<div class="source"><a href="https://arxiv.org/abs/1906.00446">Razavi A., Oord A., et al. Generating Diverse High-Fidelity Images with VQ-VAE-2, 2019</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1906.00446">Razavi A., van den Oord A., Vinyals O. Generating Diverse High-Fidelity Images with VQ-VAE-2, 2019</a></div>
 
 ---
 clicks: 0
@@ -1681,7 +1681,7 @@ $\gamma=6.5$
 </div>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2410.03941">Kasymov A., et al. AutoLoRA: AutoGuidance Meets Low-Rank Adaptation for Diffusion Models, 2024. Fig. 3, top row (selected columns).</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2410.03941">Kasymov A. et al. AutoLoRA: AutoGuidance Meets Low-Rank Adaptation for Diffusion Models, 2024</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
 
 <!--
 Published baseline CFG samples, not the AutoLoRA row: SDXL with Disney Princess
@@ -2172,7 +2172,7 @@ Outside the interval, $\gamma_t=1$: **conditioning remains**. Sampling runs **ri
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2404.07724">Kynkäänniemi T. et al. Applying Guidance in a Limited Interval Improves Sample and Distribution Quality in Diffusion Models, 2024. Fig. 2.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2404.07724">Kynkäänniemi T. et al. Applying Guidance in a Limited Interval Improves Sample and Distribution Quality in Diffusion Models, 2024</a></div>
 
 <!--
 Figure 2 from PDF v1, page 3: all panels and their original labels are preserved.
@@ -2256,7 +2256,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2210.03142">Meng C. et al. On Distillation of Guided Diffusion Models, 2023.</a><br><a href="https://huggingface.co/black-forest-labs/FLUX.2-dev">Black Forest Labs. FLUX.2 [dev] model card: guidance distillation.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2210.03142">Meng C. et al. On Distillation of Guided Diffusion Models, 2023</a><br><a href="https://huggingface.co/black-forest-labs/FLUX.2-dev">Black Forest Labs. FLUX.2 [dev] model card: guidance distillation.</a></div>
 
 <!--
 This slide covers guidance distillation only: the first stage of Meng et al.,

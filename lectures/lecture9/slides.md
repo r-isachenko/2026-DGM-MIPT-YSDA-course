@@ -134,7 +134,7 @@ Return the decoder mean $\hat{\bx}_0=\bmu_{\btheta,1}(\bx_1)$.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. Denoising Diffusion Probabilistic Models, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a></div>
 
 ---
 clicks: 0
@@ -172,7 +172,7 @@ $$
 
 </div>
 
-<div class="source"><a href="http://www.iro.umontreal.ca/~vincentp/Publications/smdae_techreport.pdf">Vincent P. A Connection Between Score Matching and Denoising Autoencoders, 2010</a><br><a href="https://arxiv.org/abs/2006.11239">Ho J., et al. Denoising Diffusion Probabilistic Models, 2020</a><br><a href="https://arxiv.org/abs/2107.00630">Kingma D. et al. Variational Diffusion Models, 2021</a><br><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
+<div class="source"><a href="http://www.iro.umontreal.ca/~vincentp/Publications/smdae_techreport.pdf">Vincent P. A Connection Between Score Matching and Denoising Autoencoders, 2010</a><br><a href="https://arxiv.org/abs/2006.11239">Ho J. et al. Denoising Diffusion Probabilistic Models, 2020</a><br><a href="https://arxiv.org/abs/2107.00630">Kingma D. et al. Variational Diffusion Models, 2021</a><br><a href="https://arxiv.org/abs/2011.13456">Song Y. et al. Score-Based Generative Modeling through Stochastic Differential Equations, 2020</a></div>
 
 ---
 clicks: 0
@@ -253,7 +253,7 @@ Same Gaussian marginals $q(\bx_t\mid\bx_0)$; a different joint $q(\bx_{1:T}\mid\
 
 **Fewer steps:** choose $K\ll T$ on the original schedule: $K$ network evaluations, no retraining.
 
-<div class="source"><a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2021</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2010.02502">Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models, 2020</a></div>
 
 ---
 clicks: 0
@@ -386,7 +386,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://lilianweng.github.io/lil-log/2018/10/13/flow-based-deep-generative-models.html">https://lilianweng.github.io/lil-log/2018/10/13/flow-based-deep-generative-models.html</a></div>
+<div class="source"><a href="https://lilianweng.github.io/lil-log/2018/10/13/flow-based-deep-generative-models.html">Image credit: https://lilianweng.github.io/lil-log/2018/10/13/flow-based-deep-generative-models.html</a></div>
 
 ---
 clicks: 2
@@ -555,7 +555,7 @@ Euler drops the higher-order terms: the **local error is $\cO(h^2)$**.
 
 </div>
 
-<div class="source"><a href="https://en.wikipedia.org/wiki/Euler_method">Euler method; original one-step illustration</a><br><a href="https://fncbook.com/rk/">Driscoll T. A., Braun R. J. Fundamentals of Numerical Computation: Runge–Kutta methods</a></div>
+<div class="source"><a href="https://en.wikipedia.org/wiki/Euler_method">Euler method; original one-step illustration</a><br><a href="https://fncbook.com/">Driscoll T. A., Braun R. J. Fundamentals of Numerical Computation, 2017</a></div>
 
 ---
 clicks: 1
@@ -594,7 +594,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://fncbook.com/rk/">Driscoll T. A., Braun R. J. Fundamentals of Numerical Computation: Runge–Kutta methods</a></div>
+<div class="source"><a href="https://fncbook.com/">Driscoll T. A., Braun R. J. Fundamentals of Numerical Computation, 2017</a></div>
 
 ---
 clicks: 0
@@ -622,7 +622,7 @@ $$
 
 </OdeSolverDemo>
 
-<div class="source"><a href="https://fncbook.com/rk/">Driscoll T. A., Braun R. J. Fundamentals of Numerical Computation: Runge–Kutta methods</a></div>
+<div class="source"><a href="https://fncbook.com/">Driscoll T. A., Braun R. J. Fundamentals of Numerical Computation, 2017</a></div>
 
 ---
 clicks: 0
@@ -662,7 +662,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018</a><br><a href="https://arxiv.org/abs/1810.01367">Grathwohl W. et al. FFJORD: Free-form Continuous Dynamics for Scalable Reversible Generative Models, 2018</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018</a> · <a href="https://arxiv.org/abs/1810.01367">Grathwohl W. et al. FFJORD: Free-form Continuous Dynamics for Scalable Reversible Generative Models, 2018</a></div>
 
 ---
 clicks: 3
@@ -776,7 +776,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018</a><br><a href="https://arxiv.org/abs/1810.01367">Grathwohl W. et al. FFJORD: Free-form Continuous Dynamics for Scalable Reversible Generative Models, 2018</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018</a> · <a href="https://arxiv.org/abs/1810.01367">Grathwohl W. et al. FFJORD: Free-form Continuous Dynamics for Scalable Reversible Generative Models, 2018</a></div>
 
 ---
 clicks: 2
@@ -839,7 +839,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018</a><br><a href="https://arxiv.org/abs/1810.01367">Grathwohl W. et al. FFJORD: Free-form Continuous Dynamics for Scalable Reversible Generative Models, 2018</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1806.07366">Chen R. T. Q. et al. Neural Ordinary Differential Equations, 2018</a> · <a href="https://arxiv.org/abs/1810.01367">Grathwohl W. et al. FFJORD: Free-form Continuous Dynamics for Scalable Reversible Generative Models, 2018</a></div>
 
 ---
 clicks: 0
@@ -963,7 +963,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2510.21890">Lai C. et al. The Principles of Diffusion Models, 2025</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2510.21890">Lai C. H. et al. The Principles of Diffusion Models, 2025</a></div>
 
 ---
 clicks: 3
@@ -1122,7 +1122,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2506.02070">Holderrieth P., Erives E. An Introduction to Flow Matching and Diffusion Models, 2025, §3.3</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2506.02070">Holderrieth P., Erives E. An Introduction to Flow Matching and Diffusion Models, 2025</a></div>
 
 ---
 clicks: 2
@@ -1163,7 +1163,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2506.02070">Holderrieth P., Erives E. An Introduction to Flow Matching and Diffusion Models, 2025, §3.3</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2506.02070">Holderrieth P., Erives E. An Introduction to Flow Matching and Diffusion Models, 2025</a></div>
 
 ---
 clicks: 3
@@ -1214,7 +1214,7 @@ If $\bx(0)\sim p_0$, then $\bx(t)\sim p_0$ for every $t$.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2506.02070">Holderrieth P., Erives E. An Introduction to Flow Matching and Diffusion Models, 2025, §3.3</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2506.02070">Holderrieth P., Erives E. An Introduction to Flow Matching and Diffusion Models, 2025</a></div>
 
 ---
 clicks: 2
@@ -1262,7 +1262,7 @@ For a finite step size, this update approximates the continuous-time Langevin SD
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2506.02070">Holderrieth P., Erives E. An Introduction to Flow Matching and Diffusion Models, 2025, §3.3</a><br><a href="https://www.stats.ox.ac.uk/~teh/research/compstats/WelTeh2011a.pdf">Welling M. Bayesian Learning via Stochastic Gradient Langevin Dynamics, 2011</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2506.02070">Holderrieth P., Erives E. An Introduction to Flow Matching and Diffusion Models, 2025</a><br><a href="https://www.stats.ox.ac.uk/~teh/research/compstats/WelTeh2011a.pdf">Welling M., Teh Y. W. Bayesian Learning via Stochastic Gradient Langevin Dynamics, 2011</a></div>
 
 ---
 clicks: 0
@@ -1274,7 +1274,7 @@ class: interactive-slide
 
 <StationaryLangevinDemo />
 
-<div class="source"><a href="https://www.stats.ox.ac.uk/~teh/research/compstats/WelTeh2011a.pdf">Welling M. Bayesian Learning via Stochastic Gradient Langevin Dynamics, 2011</a></div>
+<div class="source"><a href="https://www.stats.ox.ac.uk/~teh/research/compstats/WelTeh2011a.pdf">Welling M., Teh Y. W. Bayesian Learning via Stochastic Gradient Langevin Dynamics, 2011</a></div>
 
 ---
 clicks: 0

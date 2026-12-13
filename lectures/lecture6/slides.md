@@ -187,7 +187,7 @@ $$
 </div>
 
 
-<div class="source"><a href="https://udlbook.github.io/udlbook/">Simon J.D. Prince. Understanding Deep Learning, 2023</a><br><a href="https://arxiv.org/abs/1701.07875">Arjovsky M., Chintala S., Bottou L. Wasserstein GAN, 2017</a></div>
+<div class="source"><a href="https://udlbook.github.io/udlbook/">Prince S. J. D. Understanding Deep Learning, 2023</a><br><a href="https://arxiv.org/abs/1701.07875">Arjovsky M., Chintala S., Bottou L. Wasserstein GAN, 2017</a></div>
 
 ---
 clicks: 0
@@ -345,7 +345,7 @@ $$
 Embed the samples using a pretrained network (as in FID).
 
 
-<div class="source"><a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi T. et al. Improved precision and recall metric for assessing generative models, 2019</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi T. et al. Improved Precision and Recall Metric for Assessing Generative Models, 2019</a></div>
 
 ---
 clicks: 0
@@ -381,7 +381,7 @@ For image editing, assess:
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2103.00020">Radford A. et al. Learning Transferable Visual Models From Natural Language Supervision, 2021</a> · <a href="https://arxiv.org/abs/2305.01569">Kirstain Y. et al. Pick-a-Pic, 2023</a><br><a href="https://arxiv.org/abs/2404.01291">Lin Z. et al. Evaluating Text-to-Visual Generation with Image-to-Text Generation, 2024</a><br><a href="https://arxiv.org/abs/2310.11513">Ghosh D. et al. GenEval, 2023</a> · <a href="https://arxiv.org/abs/2403.05135">Hu X. et al. ELLA (DPG-Bench), 2024</a> · <a href="https://habr.com/ru/companies/yandex/articles/1058630/">Yandex. Alice AI ART 2.0</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2103.00020">Radford A. et al. Learning Transferable Visual Models From Natural Language Supervision, 2021</a> · <a href="https://arxiv.org/abs/2305.01569">Kirstain Y. et al. Pick-a-Pic: An Open Dataset of User Preferences for Text-to-Image Generation, 2023</a><br><a href="https://arxiv.org/abs/2404.01291">Lin Z. et al. Evaluating Text-to-Visual Generation with Image-to-Text Generation, 2024</a><br><a href="https://arxiv.org/abs/2310.11513">Ghosh D. et al. GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment, 2023</a> · <a href="https://arxiv.org/abs/2403.05135">Hu X. et al. ELLA (DPG-Bench), 2024</a> · <a href="https://habr.com/ru/companies/yandex/articles/1058630/">Yandex. Alice AI ART 2.0</a></div>
 
 <!--
 Merged the learned-metric and human-evaluation recaps at the author's request.
@@ -539,7 +539,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2510.21890">Lai C. H. et al. The principles of diffusion models, 2025.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2510.21890">Lai C. H. et al. The Principles of Diffusion Models, 2025</a></div>
 
 <!-- The continuous Langevin diffusion has stationary density p_theta under suitable conditions. This unadjusted discretization at fixed nonzero eta generally has a biased invariant distribution; finite simulation time also limits mixing. The same eta/2 and sqrt(eta) convention is used in the demo and subsequent score-based sampler. -->
 
@@ -699,7 +699,7 @@ Modeling $\bs(\bx)$ is as expressive as modeling $p(\bx)$ itself, while often mo
 </div>
 
 
-<div class="source"><a href="https://arxiv.org/abs/2510.21890">Lai C. H. et al. The principles of diffusion models, 2025.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2510.21890">Lai C. H. et al. The Principles of Diffusion Models, 2025</a></div>
 
 ---
 clicks: 0
@@ -1247,7 +1247,7 @@ $$
 </div>
 
 
-<div class="source"><a href="https://arxiv.org/abs/1907.05600">Song Y. et al. Generative Modeling by Estimating Gradients of the Data Distribution, 2019</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1907.05600">Song Y., Ermon S. Generative Modeling by Estimating Gradients of the Data Distribution, 2019</a></div>
 
 ---
 clicks: 3
@@ -1290,7 +1290,7 @@ How do we sample from such a model?
 </div>
 
 
-<div class="source"><a href="https://arxiv.org/abs/1907.05600">Song Y. et al. Generative Modeling by Estimating Gradients of the Data Distribution, 2019</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1907.05600">Song Y., Ermon S. Generative Modeling by Estimating Gradients of the Data Distribution, 2019</a></div>
 
 ---
 clicks: 2
@@ -1331,7 +1331,7 @@ High noise helps explore different modes; lower noise restores detail. Nearby no
 </div>
 
 
-<div class="source"><a href="https://arxiv.org/abs/2006.09011">Song Y. et al. Improved Techniques for Training Score-Based Generative Models, 2020</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2006.09011">Song Y., Ermon S. Improved Techniques for Training Score-Based Generative Models, 2020</a></div>
 
 ---
 clicks: 0

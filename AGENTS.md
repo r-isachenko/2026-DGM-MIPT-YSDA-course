@@ -69,17 +69,28 @@ or handwritten `D_{KL}`. Search current lectures before adding new notation.
 Examples: `\bx`, `\bz`, `\btheta`, `\bepsilon`, `\cN`, `\bbE`, `\KL`, `\pt`, `\qagg`.
 Add missing macros to `theme/setup/macros.json`, never local lecture definitions.
 Keep parameters, indices, conditioning and operators consistent across lectures.
+Reuse familiar symbols throughout a derivation. Introduce a new letter only
+when it helps the audience distinguish quantities that appear together.
 Use lowercase letters for random variables, including scalar processes such as
 $x_t$ and Wiener noise $w_t$. Use the shared lowercase bold macros for random vectors.
 Write a Gaussian with two arguments, its mean and covariance, as
 `\cN(\bmu,\bSigma)` or `\cN(\mu,\sigma^2)` in one dimension. For a density,
 show the evaluation point on the left, as in `p_t(x)=\cN(a,t^2)`.
 
-Every paper-derived result, figure or claim needs a visible `.source` block with
-its original link and short author/title/year citation. Prefer canonical arXiv
-`https://arxiv.org/abs/<id>` links. Local illustrations use `/figs/...`; shared
-assets are imported by theme components. Record new image provenance and hashes
-in `public/figs/sources.json`. Resources and fonts must work without network access.
+Every paper-derived result, figure or claim needs a visible `.source` block.
+Link to the paper as a whole, preferably `https://arxiv.org/abs/<id>`.
+Use only authors, short title and year in the link text, as in
+`Ho J. et al. Denoising Diffusion Probabilistic Models, 2020`. Reuse the same
+citation for the same work throughout the course, including Recaps. Separate
+citations with ` · ` on one line or put them on separate lines.
+Omit section, chapter, appendix, page, theorem, equation, algorithm, figure
+and table references from both the footnote and its links. Keep such details
+in speaker notes or figure provenance when useful. Keep image credits and
+license links separate from the paper citation.
+
+Local illustrations use `/figs/...`. Theme components import shared assets.
+Record new image provenance and hashes in `public/figs/sources.json`.
+Resources and fonts must work without network access.
 
 ## Author's slide style
 
@@ -95,7 +106,9 @@ in `public/figs/sources.json`. Resources and fonts must work without network acc
   actually saw and show the change of form. Describe each step using terms
   already defined for the audience. In a plan, name what will be chosen,
   constructed or derived. Use the same step names in the derivation and
-  introduce each specific choice or result at its step. Use examples
+  introduce each specific choice or result at its step. Once an algorithm
+  is out of view, refer to a step by naming the operation and the quantities
+  it affects. Omit the step number. Use examples
   sparingly and choose ones students can follow with the tools introduced
   so far. Once an example makes the point, return to the general argument.
   Revisit it when it clarifies a new step. When proposing or
@@ -138,10 +151,13 @@ in `public/figs/sources.json`. Resources and fonts must work without network acc
   can often fit beside the method it qualifies. In a Recap, select the exact
   results students need to recall. Build the Summary around the lecture's main
   ideas and the steps that connect them. Use formulas or examples to make those
-  steps concrete. In a course overview, return to the original modeling
-  problem. Give students a recognizable result for each major method,
-  show how the methods connect, and close with one idea they can carry
-  across the course.
+  steps concrete. In a course overview, name each major method and show
+  how its central idea leads to a recognizable result. When different
+  approaches lead to similar methods, show the shared prediction or
+  equation and what changes between them. Place special cases beside
+  the general method they illustrate. Return to the original modeling
+  problem at the end and close with one idea students can carry across
+  the course.
 
 ## Course structure and terminology
 

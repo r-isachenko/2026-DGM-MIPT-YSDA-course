@@ -276,7 +276,7 @@ Update $\bphi$, $\btheta$ via stochastic gradient ascent.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D.P., Welling M. Auto-Encoding Variational Bayes, 2013</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1312.6114">Kingma D. P., Welling M. Auto-Encoding Variational Bayes, 2013</a></div>
 
 ---
 clicks: 0
@@ -319,7 +319,7 @@ Typically $\cN(0,\bI)$; used for sampling.
 </div>
 </div>
 
-<div class="source"><a href="http://ijdykeman.github.io/ml/2016/12/21/cvae.html">image credit: http://ijdykeman.github.io/ml/2016/12/21/cvae.html</a><br><a href="https://arxiv.org/abs/1906.02691">Kingma D. P., Welling M., An Introduction to Variational Autoencoders, 2019</a></div>
+<div class="source"><a href="http://ijdykeman.github.io/ml/2016/12/21/cvae.html">Image credit: http://ijdykeman.github.io/ml/2016/12/21/cvae.html</a><br><a href="https://arxiv.org/abs/1906.02691">Kingma D. P., Welling M. An Introduction to Variational Autoencoders, 2019</a></div>
 
 ---
 clicks: 0
@@ -615,7 +615,7 @@ Latents that **reconstruct well** may be **hard for the prior to model**.
 
 </div>
 
-<div class="source"><a href="http://approximateinference.org/accepted/HoffmanJohnson2016.pdf">Hoffman M. D., Johnson M. J. ELBO Surgery, 2016.</a><br /><a href="https://arxiv.org/abs/2608.29335">Zheng G. et al. GenFirst: Generation Before Reconstruction for Stable End-to-End Latent Generative Modeling, 2026.</a></div>
+<div class="source"><a href="http://approximateinference.org/accepted/HoffmanJohnson2016.pdf">Hoffman M. D., Johnson M. J. ELBO Surgery: Yet Another Way to Carve Up the Variational Evidence Lower Bound, 2016</a><br /><a href="https://arxiv.org/abs/2608.29335">Zheng G. et al. GenFirst: Generation Before Reconstruction for Stable End-to-End Latent Generative Modeling, 2026</a></div>
 
 <!--
 Recall the preceding ELBO surgery identity: average the conditional KL over the
@@ -668,7 +668,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2510.21890">Lai C. H. et al. The principles of diffusion models, 2025.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2510.21890">Lai C. H. et al. The Principles of Diffusion Models, 2025</a></div>
 
 ---
 clicks: 2
@@ -705,7 +705,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2510.21890">Lai C. H. et al. The principles of diffusion models, 2025.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2510.21890">Lai C. H. et al. The Principles of Diffusion Models, 2025</a></div>
 
 ---
 clicks: 0
@@ -825,7 +825,7 @@ $$
 <img src="/figs/vae-decoder.png" alt="Decoder to be conditioned on a discrete random variable" class="wide-figure" style="height: 150px; margin: 12px auto" />
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2403.18103">Chan S., Tutorial on Diffusion Models for Imaging and Vision, 2024</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2403.18103">Chan S. Tutorial on Diffusion Models for Imaging and Vision, 2024</a></div>
 
 ---
 clicks: 0
@@ -886,7 +886,7 @@ Move it to an encoder output; assignments and Voronoi regions change.
 </div>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/2004.02088">Zhao Y. et al. Feature Quantization Improves GAN Training, 2020.</a> <a href="https://arxiv.org/abs/2309.15505">Mentzer F. et al. Finite Scalar Quantization: VQ-VAE Made Simple, 2023.</a></div>
+<div class="source"><a href="https://arxiv.org/abs/2004.02088">Zhao Y. et al. Feature Quantization Improves GAN Training, 2020</a> · <a href="https://arxiv.org/abs/2309.15505">Mentzer F. et al. Finite Scalar Quantization: VQ-VAE Made Simple, 2023</a></div>
 
 <!-- Click 1: drag one encoder output (arrows/Home after focus). Click 2: a fixed toy dataset uses only two of eight codes. Click 3: restart e_4 at one of the SAME encoder outputs; three codes are now used. This is an illustration, not an optimization run or a guarantee of full codebook utilization. The old position and usage count remain visible in the handout. Unequal frequencies alone are not collapse. Unlike posterior collapse, this is underuse of the dictionary. At the final algorithm, point out that the codebook loss only updates selected entries; the stage-2 prior does not retrain the tokenizer. -->
 
@@ -928,7 +928,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1711.00937">Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1711.00937">van den Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
 
 ---
 clicks: 4
@@ -974,7 +974,7 @@ The deterministic map and independent uniform training prior give $\KL=M\log K$.
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1711.00937">Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1711.00937">van den Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
 
 <!-- At each (i,j), the encoder produces an L-dimensional vector. Quantization stores one index c_ij; codebook lookup gives z_q(c)_ij = e_{c_ij}. Equal colors in the code map and decoder inputs denote equal codebook vectors, not equal channel values. Quantization is pointwise; this does not imply independent code usage across the dataset. The next slide's Jacobian treats the spatial tensors as flattened vectors; straight-through copies each location's gradient. -->
 
@@ -1014,7 +1014,7 @@ $$
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1711.00937">Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1711.00937">van den Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
 
 ---
 clicks: 2
@@ -1054,7 +1054,7 @@ $p_{\bpsi}(\bc)$ → **code map** → **codebook lookup** → **decoder** → $\
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1711.00937">Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1711.00937">van den Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
 
 ---
 clicks: 0
@@ -1073,7 +1073,7 @@ VQ-VAE-2 combines code maps at **multiple resolutions**.
 <img src="/figs/vqvae2_diversity.png" alt="Class-conditional samples from VQ-VAE-2 with learned autoregressive priors, compared with BigGAN deep" class="wide-figure" style="height: 390px; margin: 12px auto" />
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1906.00446">Razavi A., Oord A., Vinyals O. Generating Diverse High-Fidelity Images with VQ-VAE-2, 2019</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1906.00446">Razavi A., van den Oord A., Vinyals O. Generating Diverse High-Fidelity Images with VQ-VAE-2, 2019</a></div>
 
 ---
 clicks: 1
@@ -1164,7 +1164,7 @@ Sample $\bx\sim\pt(\bx|\bz_q)$.
 </div>
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1711.00937">Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1711.00937">van den Oord A., Vinyals O., Kavukcuoglu K. Neural Discrete Representation Learning, 2017</a></div>
 
 ---
 clicks: 0
@@ -1229,7 +1229,7 @@ This model contains mostly noisy, irrelevant samples; for high dimensions, $\log
 
 </div>
 
-<div class="source"><a href="https://arxiv.org/abs/1511.01844">Theis L., Oord A., Bethge M. A Note on the Evaluation of Generative Models, 2015</a></div>
+<div class="source"><a href="https://arxiv.org/abs/1511.01844">Theis L., van den Oord A., Bethge M. A Note on the Evaluation of Generative Models, 2015</a></div>
 
 ---
 clicks: 3
