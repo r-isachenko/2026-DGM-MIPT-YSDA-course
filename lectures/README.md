@@ -23,8 +23,6 @@ Slidev — единственный рабочий формат лекций. О
 | 13 | [slides.md](lecture13/slides.md) | [Lecture13.pdf](lecture13/Lecture13.pdf) |
 | 14 | [slides.md](lecture14/slides.md) | [Lecture14.pdf](lecture14/Lecture14.pdf) |
 
-Lecture 14 остаётся черновиком.
-
 ## Запуск
 
 Версия Node задана в [.nvmrc](.nvmrc), зависимости — в lock-файле.
