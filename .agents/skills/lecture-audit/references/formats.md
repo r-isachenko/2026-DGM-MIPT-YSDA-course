@@ -1,6 +1,6 @@
 # Shared context for lecture checks
 
-Read [course conventions](../../../../CLAUDE.md),
+Read [course conventions](../../../../AGENTS.md),
 [author decisions](../../../../.codex/project-context.md), and
 [commands/catalog](../../../../lectures/README.md).
 

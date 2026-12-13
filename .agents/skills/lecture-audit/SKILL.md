@@ -46,14 +46,16 @@ checked. A source-only audit does not authorize rebuilding PDFs.
   is absent or freshness cannot be established, report the gap; do not export in
   report-only mode or certify an older artifact from a matching page count alone.
 - Compare recurring notation and recap blocks with the approved Lecture 1 and the
-  relevant previous Slidev lecture in PDF and browser, as required by CLAUDE.md shared-style rules.
+  relevant previous Slidev lecture in PDF and browser. Follow the
+  [shared style rules](../../../AGENTS.md#shared-visual-style-and-reveals).
   Record the actual pairs and formats inspected. Check source-footnote clearance,
   clipping, overlap, hidden future material, and a self-contained fully revealed PDF.
 - One coordinator owns browser inspection. Use a suitable running local server or
   start an isolated inspection session only when it will not conflict with other
   Slidev activity. Read current inspector limits; test missing interactions manually.
   Report unavailable browser/device checks instead of declaring them passed.
-- Shared mechanism changes require checking their consumers under CLAUDE.md validation rules.
+- When a shared mechanism changes, check its consumers under the
+  [validation rules](../../../AGENTS.md#validation-and-presentation).
   Reuse current evidence only when it demonstrably covers the same source revision
   and scope. Browser success does not prove physical tablet/projector behavior.
 

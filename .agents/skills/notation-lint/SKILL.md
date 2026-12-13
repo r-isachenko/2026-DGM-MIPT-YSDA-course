@@ -6,7 +6,8 @@ description: Check course notation, citations, figures, reveal conventions, and 
 # Notation lint
 
 Read [shared context](../lecture-audit/references/formats.md)
-first. Use CLAUDE.md for course conventions. Read `lectures/theme/setup/macros.json` at runtime; do not hardcode the
+first. Follow the [course conventions](../../../AGENTS.md#notation-and-sources).
+Read `lectures/theme/setup/macros.json` at runtime instead of hardcoding the
 macro inventory. Shared definitions themselves are not raw-notation violations.
 
 ## Common checks
@@ -24,7 +25,8 @@ macro inventory. Shared definitions themselves are not raw-notation violations.
   ordered steps, imperative verbs, sentence punctuation, course loss/parameter
   notation, and whole-block reveals outside Recap. Recap slides are fully visible
   on entry, including Training/Sampling: no overlays or reveal directives; Slidev
-  frontmatter uses `clicks: 0`. Check changed steps against CLAUDE.md Training/Sampling and Recap rules.
+  frontmatter uses `clicks: 0`. Check changed steps against the Training/Sampling
+  and Recap rules in [AGENTS.md](../../../AGENTS.md).
   Do not invent a Training block absent from approved content.
 - Classify a preserved source defect separately from a regression introduced by
   the current edit. Approved terminology and equivalent KaTeX adaptations are not errors.

@@ -2,8 +2,8 @@
 
 Use this procedure when moving, splitting or deferring a topic between lectures.
 It supplements recap-sync; it is not a full-course audit. A transfer request
-covers necessary dependent edits under CLAUDE.md. A review remains report-only;
-a source-only request does not authorize PDF regeneration.
+covers the [necessary dependent edits](../../../../AGENTS.md#moving-topics-between-lectures).
+A review remains report-only. A source-only request does not authorize PDF regeneration.
 
 ## Establish what is moving
 

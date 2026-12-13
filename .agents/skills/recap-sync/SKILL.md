@@ -68,7 +68,8 @@ all existing formulas match.
    edits and inherited source issues. Keep mathematical
    inconsistency visible even if the source checker passes.
 6. When visual review is in scope, compare repeated notation/blocks in browser and
-   PDF using CLAUDE.md shared-style rules and the approved Lecture 1 reference.
+   PDF using the [shared style rules](../../../AGENTS.md#shared-visual-style-and-reveals)
+   and the approved Lecture 1 reference.
    Source agreement alone does not prove consistent rendered typography.
 
 ## Report or fix
